@@ -37,7 +37,7 @@ const near = [
   prev && { w: prev, en: 'Previous project', zh: '上一個作品', arrow: true },
   next && { w: next, en: 'Next project', zh: '下一個作品', arrow: false },
 ].filter(Boolean) as { w: Work; en: string; zh: string; arrow: boolean }[];
-const sizes = '(max-width: 760px) 100vw, 600px';
+const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
 ---
 <Base
   title={`${d.zh} ${d.en}`}
@@ -49,7 +49,7 @@ const sizes = '(max-width: 760px) 100vw, 600px';
   <SiteHeader current="works" />
 
   <main style="flex: 1; display: flex; flex-wrap: wrap">
-    <section class="p-info" aria-label="作品資料" style="flex: 5 1 400px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px; padding: 52px 80px 68px; border-right: 1px solid rgba(34,39,42,0.1)">
+    <section class="p-info" aria-label="作品資料" style="flex: 0 0 38.197%; min-width: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px; padding: 52px 64px 56px; border-right: 1px solid rgba(34,39,42,0.1)">
       <a href={url('/works/')} style="display: flex; align-items: center; gap: 10px; align-self: flex-start; padding: 10px 0; font-size: 13px; color: #5B6165; text-decoration: none">
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 1L3 6l5 5"></path></svg>
         <span class="en" style="font-size: 15px">All works</span><span class="zh" style="font-size: 12px; letter-spacing: 0.2em">作品列表</span>
@@ -78,7 +78,7 @@ const sizes = '(max-width: 760px) 100vw, 600px';
       )}
     </section>
 
-    <section class="p-photos" aria-label="作品照片" style="flex: 7 1 480px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 52px 80px 68px">
+    <section class="p-photos" aria-label="作品照片" style="flex: 1 1 0; min-width: 420px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 56px 40px">
       <figure class="p-fig" id="p-fig" tabindex="0" aria-label="作品照片，可用左右鍵切換" style="margin: 0; position: relative; flex: none; width: 100%; aspect-ratio: 1 / 1; background: #D6D4CD; overflow: hidden">
         {shots.map((s, k) => (
           <img
@@ -319,6 +319,9 @@ const sizes = '(max-width: 760px) 100vw, 600px';
   /* 正方形照片 */
   .p-fig{aspect-ratio:1/1!important}
   .p-thumb{flex:0 0 60px!important;width:60px!important;height:60px!important}
-  .p-photos{max-width:760px}
-  @media (max-width:760px){.p-thumbs{height:68px!important}}
+  /* 桌機：左欄：照片欄 = 1 : 1.618；照片盡量大，但整張加縮圖列不超出視窗高度 */
+  @media (min-width:761px){
+  .p-fig,.p-thumbs{width:min(100%,max(360px,calc(100vh - 220px)))!important}
+  }
+  @media (max-width:760px){.p-photos{min-width:0!important;align-items:stretch!important}.p-info{min-width:0!important}.p-thumbs{height:68px!important}}
 </style>

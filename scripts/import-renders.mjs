@@ -33,6 +33,9 @@ const MAP = args.includes('--map');
 const FIXES_FILE = path.join(PRIV, 'photo-fixes.json');
 const fixes = fs.existsSync(FIXES_FILE) ? JSON.parse(fs.readFileSync(FIXES_FILE, 'utf8')) : {};
 const SKIP = new Set([508]); // 美崙之星一期：網站上已有（照片附空間名稱），不重複匯入
+// 已從網站移除的案子（2008–2009 年、同空間的舊版本、照片不足兩張）：private/removed-works.json 是資料夾編號陣列
+const REMOVED_FILE = path.join(PRIV, 'removed-works.json');
+if (fs.existsSync(REMOVED_FILE)) for (const no of JSON.parse(fs.readFileSync(REMOVED_FILE, 'utf8'))) SKIP.add(no);
 if (!SRC || !fs.existsSync(SRC)) {
   console.error('用法：node scripts/import-renders.mjs <渲染圖資料夾>');
   process.exit(1);
