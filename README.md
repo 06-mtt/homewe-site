@@ -1,6 +1,13 @@
 # 宏暐設計官網（Astro 靜態網站）
 
+## 網址
+
+- 網站：https://06-mtt.github.io/homewe-site/
+- 原始碼：https://github.com/06-mtt/homewe-site
+
 ## 常用指令（在 `site` 資料夾執行）
+
+這台電腦的 PowerShell 不允許執行指令碼，請把 `npm` 換成 `npm.cmd`（例如 `npm.cmd run dev`）。
 
 | 指令 | 用途 |
 |---|---|
@@ -39,6 +46,20 @@
    - 檢查 `work-check/<slug>-overview.jpg` 的裁切結果。
 3. 打開 `src/content/works/<slug>.json` 補上英文名 `en`、類型 `type`（`residential` / `commercial`）、範圍 `scope`、年份 `yearLabel`、`yearField`（`Year` 或 `Completed`），確認無誤後把 `draft` 改成 `false`。
 4. `npm run build`。作品會依 `date` 自動排序與編號（越早編號越小、最新的排最前面），上一個／下一個作品連結自動接好。
+
+## 更新網站
+
+改完內容、在本機預覽沒問題後：
+
+```
+git add -A
+git commit -m "說明這次改了什麼"
+git push
+```
+
+推送後 GitHub 會自動建置並部署，約 1～2 分鐘後網站更新。進度可在 repository 的 Actions 頁籤查看。
+
+之後綁正式網域：在 repository 的 Settings → Pages 填入網域，並到 Settings → Secrets and variables → Actions → Variables 新增 `CUSTOM_DOMAIN`（例如 `www.homewe.com.tw`），網站路徑會自動改回根目錄。
 
 ## 待確認事項
 
