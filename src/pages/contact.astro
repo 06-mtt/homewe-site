@@ -16,7 +16,7 @@ if (COMPANY.line) info.push({ en: 'LINE', zh: '官方帳號', val: COMPANY.line,
 if (COMPANY.hours) info.push({ en: 'Office hours', zh: '辦公時間', val: COMPANY.hours });
 const showForm = !!COMPANY.email || !!FORM_ENDPOINT;
 const viaService = !!FORM_ENDPOINT;
-// 地圖：按下按鈕才載入 Google 地圖（之前不連線到 Google，不會產生 Google 的 cookie）
+// 地圖：直接嵌入 Google 地圖（畫面捲到附近才載入）；下方另有連結可在 Google 地圖開啟
 const mapSrc = COMPANY.address ? `https://www.google.com/maps?q=${encodeURIComponent(COMPANY.address)}&hl=zh-TW&z=16&output=embed` : '';
 const mapLink = COMPANY.address ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(COMPANY.address) : '';
 ---
@@ -102,14 +102,10 @@ const mapLink = COMPANY.address ? 'https://www.google.com/maps/search/?api=1&que
 
     {mapSrc && (
       <section class="ct-map" aria-label="地圖 Map">
-        <div class="ct-map-box" id="ct-map" data-src={mapSrc} data-title={`${COMPANY.zh}位置地圖`}>
-          <div class="ct-map-cover">
-            <svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M11 27s9-9.2 9-16A9 9 0 0 0 2 11c0 6.8 9 16 9 16z"></path><circle cx="11" cy="11" r="3.2"></circle></svg>
-            <p class="ct-map-addr">{COMPANY.address}</p>
-            <a class="ct-map-btn" id="ct-map-btn" href={mapLink} target="_blank" rel="noopener"><span class="en">Show map</span><span class="zh">顯示地圖</span></a>
-            <p class="ct-map-note">地圖由 Google 提供，按下後才會載入。</p>
-          </div>
+        <div class="ct-map-box">
+          <iframe src={mapSrc} title={`${COMPANY.zh}位置地圖`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
+        <a class="ct-map-link" href={mapLink} target="_blank" rel="noopener"><span class="en">Open in Google Maps</span><span class="zh">在 Google 地圖開啟</span></a>
       </section>
     )}
   </main>
@@ -159,20 +155,6 @@ const mapLink = COMPANY.address ? 'https://www.google.com/maps/search/?api=1&que
       form.hidden = false;
     });
   }
-
-  // 地圖：按下才載入 Google 地圖；沒有 JavaScript 時按鈕直接在新分頁開啟 Google 地圖
-  const map = document.getElementById('ct-map');
-  document.getElementById('ct-map-btn')?.addEventListener('click', (e) => {
-    if (!map?.dataset.src) return;
-    e.preventDefault();
-    const f = document.createElement('iframe');
-    f.src = map.dataset.src;
-    f.title = map.dataset.title || '地圖';
-    f.referrerPolicy = 'no-referrer-when-downgrade';
-    f.allowFullscreen = true;
-    map.replaceChildren(f);
-    f.focus();
-  });
 </script>
 
 <style is:global>
@@ -220,16 +202,13 @@ const mapLink = COMPANY.address ? 'https://www.google.com/maps/search/?api=1&que
   .ct-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
   .ct-privacy{margin:0;max-width:44em;font-size:13px;line-height:1.9;color:#5B6165}
   .ct-noscript{margin:0 0 24px;font-size:15px;line-height:1.9}
-  /* ---- 地圖（按下才載入） ---- */
+  /* ---- 地圖 ---- */
   .ct-map{border-top:1px solid rgba(34,39,42,0.16);padding-top:40px}
   .ct-map-box{position:relative;aspect-ratio:16/7;min-height:300px;background:#D6D4CD;overflow:hidden}
   .ct-map-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .ct-map-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#7A5C45}
-  .ct-map-addr{margin:0;font-size:15px;letter-spacing:.06em;color:#22272A}
-  .ct-map-btn{display:inline-flex;align-items:baseline;gap:10px;min-height:44px;box-sizing:border-box;padding:10px 22px;border:1px solid rgba(34,39,42,.4);color:#22272A;text-decoration:none;transition:border-color .3s ease,background .3s ease}
-  .ct-map-btn:hover{border-color:#22272A;background:rgba(34,39,42,.05);color:#22272A}
-  .ct-map-btn .en{font-size:17px}
-  .ct-map-btn .zh{font-size:13px;letter-spacing:.2em}
-  .ct-map-note{margin:0;font-size:13px;color:#5B6165}
+  .ct-map-link{display:inline-flex;align-items:baseline;gap:10px;margin-top:14px;color:#22272A;text-decoration:none}
+  .ct-map-link .en{font-size:15px}
+  .ct-map-link .zh{font-size:13px;letter-spacing:.12em;color:#5B6165}
+  .ct-map-link:hover .en{text-decoration:underline;text-underline-offset:4px}
 </style>
 </Base>

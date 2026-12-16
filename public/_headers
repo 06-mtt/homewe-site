@@ -22,7 +22,11 @@
   Cache-Control: public, max-age=604800
 
 # 全站安全性標頭
+# HSTS：瀏覽器記住這個網站只用 HTTPS 連線（一年），之後輸入 http:// 也不會先經過不加密的連線
+# X-Frame-Options：不讓其他網站把本站嵌在框架裡（防止點擊劫持）
 /*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()

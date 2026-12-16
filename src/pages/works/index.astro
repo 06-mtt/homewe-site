@@ -493,13 +493,15 @@ const years = [...new Set(works.map((w) => w.data.yearLabel))];
   .w-cardname-en{font-size:17px}
   .w-cardyear{font-size:14px}
   }
-  /* 年份導軌（桌機）：作品區左邊的細線上列出年份，捲動時標記滑到目前的年份 */
-  .w-rail{position:absolute;left:300px;top:98px;bottom:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;border-left:3px solid rgba(36,82,42,.5)}
-  .w-rail-mark{position:absolute;left:-3px;top:0;width:3px;height:24px;background:#24522A;transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-  .w-yr{display:block;height:24px;padding:0 0 0 11px;background:transparent;border:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:14px;line-height:24px;color:#24522A;cursor:pointer;text-align:left;transition:color .3s ease}
+  /* 年份導軌（桌機）：一條 3px 的品牌綠細線（50% 透明）從年份數字正中央穿過，靠近數字時漸淡（年份底色由透明漸變成頁面底色蓋住線段）；
+     目前的年份上下兩小段線條改為不透明的品牌綠，捲動時跟著移動 */
+  .w-rail{position:absolute;left:296px;top:98px;bottom:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+  .w-rail::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:rgba(36,82,42,.5);pointer-events:none}
+  .w-rail-mark{position:absolute;left:50%;top:-14px;z-index:2;width:3px;height:68px;margin-left:-1.5px;background:linear-gradient(to bottom,rgba(36,82,42,0) 0,#24522A 6px,#24522A 14px,rgba(36,82,42,0) 26px,rgba(36,82,42,0) 42px,#24522A 54px,#24522A 62px,rgba(36,82,42,0) 68px);transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  .w-yr{position:relative;z-index:1;display:block;height:40px;padding:0 3px;background:linear-gradient(to bottom,rgba(228,227,222,0) 0,#E4E3DE 38%,#E4E3DE 62%,rgba(228,227,222,0) 100%);border:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:14px;line-height:40px;color:#24522A;cursor:pointer;text-align:center;transition:color .3s ease}
   .w-yr:hover{color:#163A1B}
   .w-yr[aria-current="true"]{color:#24522A;font-weight:700}
-  .w-yr:disabled{opacity:.35;cursor:default}
+  .w-yr:disabled{color:rgba(36,82,42,.32);cursor:default}
   .w-yr:focus-visible{outline-offset:0}
   /* 1180px 以下側欄和列表之間的空間不夠，不顯示導軌 */
   @media (max-width:1179px){.w-rail{display:none}}
