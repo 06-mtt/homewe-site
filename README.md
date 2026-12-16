@@ -44,6 +44,8 @@
 - `renders-names.txt`：編號｜網站中文名｜英文名｜R（住宅）或 C（商業）｜地點（`!` = 待確認）
 - `renders-inventory.json`：資料夾內的圖片清單
 - `ocr-cache.json`：舊浮水印的文字辨識結果
+- `photo-fixes.json`：逐張檢查的修正紀錄（哪張要避開哪塊殘字、哪張不是渲染圖要拿掉）；重新匯入時會自動套用
+- `photo-sources.json`：網站上每張照片對應的原始檔與裁切範圍（`--map` 產生）
 
 改了 `renders-names.txt` 的名稱後，直接改對應的 `src/content/works/<slug>.json` 最快；
 要重新處理某幾案的照片：
@@ -54,7 +56,8 @@ node scripts/import-renders.mjs "C:/Users/06/我的雲端硬碟/99_公司/01_宏
 
 照片的挑選與裁切規則：
 - 不收「舊」「未採用」「現況」「照片」「平面」「配置」「貼圖」等資料夾與檔名；有「最終版／FINAL」資料夾就只用那些；同一張圖只收一次；短邊不到 360px 的不收。
-- 舊浮水印：97–107 年避開下方 28%；108 年以後避開右下角；另外用 Windows OCR 找「宏暐設計＋日期」文字一起避開（同一批圖共用位置）。淡色的舊浮水印 OCR 不一定認得出來，看到漏網的請記下作品與照片編號。
+- 舊浮水印：97–107 年避開下方 28%；108 年以後避開右下角；另外用 Windows OCR 找「宏暐設計＋日期」文字一起避開（同一批圖共用位置）。
+- 2018 年以前的照片已逐張檢查過，殘字與非渲染圖的修正記在 `private/photo-fixes.json`。之後看到漏網的，記下作品網址與第幾張照片，請 Claude 補進修正紀錄再重做該案。
 - 檢查裁切結果：`node scripts/sheet.mjs public/works work-check/sheet.jpg`
 
 ## 新增作品
@@ -108,7 +111,7 @@ git push
    git config user.name "06-mtt"
    git config user.email "253227183+06-mtt@users.noreply.github.com"
    ```
-4. 把舊電腦的 `site/private/` 整個資料夾複製到新電腦的 `site/private/`（案名對照表、OCR 結果；含屋主資料，不要放到公開的地方）。
+4. 把舊電腦的 `site/private/` 整個資料夾複製到新電腦的 `site/private/`（案名對照表、OCR 結果、逐張修正紀錄；含屋主資料，不要放到公開的地方）。少了它網站照樣能建置，但之後重新匯入渲染圖時，名稱與逐張修正都會不見。
 5. 只改文字、新增少量作品的話，到這裡就可以了。要再整批處理渲染圖的話：
    - 安裝 Google 雲端硬碟電腦版，確認看得到 `我的雲端硬碟/99_公司/01_宏暐室內裝修設計有限公司/03_渲染圖`；路徑和舊電腦不同時，指令裡的資料夾路徑要跟著改。
    - Windows 設定 → 時間與語言 → 語言與地區，要有「中文（繁體，台灣）」，OCR 才認得出舊浮水印（檢查：PowerShell 執行 `[Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime] > $null; [Windows.Media.Ocr.OcrEngine]::AvailableRecognizerLanguages` 要列出 `zh-Hant-TW`）。

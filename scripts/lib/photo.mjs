@@ -26,8 +26,8 @@ export function zonesForRocYear(roc) {
 }
 
 /**
- * 取不碰到任何避開區域的最大正方形，同樣大小時取最靠近中央的。
- * rects 為像素座標 { x, y, w, h }。
+ * 取不碰到任何避開區域的最大正方形（邊長至少短邊的 35%），同樣大小時取最靠近中央的。
+ * rects 為像素座標 { x, y, w, h }。找不到就回傳 null。
  */
 export function cropBox(W, H, rects = []) {
   const S = Math.min(W, H);
@@ -51,8 +51,7 @@ export function cropBox(W, H, rects = []) {
       }
     if (best) return { left: best.left, top: best.top, width: s, height: s };
   }
-  // 避不開就取正中央
-  return { left: Math.floor((W - S) / 2), top: Math.floor((H - S) / 2), width: S, height: S };
+  return null;
 }
 
 // ---- 讀圖：sharp 不支援 BMP，這裡自己解 24/32 位元未壓縮 BMP ----
@@ -124,24 +123,26 @@ export async function writeSizes(squareRgb, s, dir, id) {
  * 原始照片 → 裁切 → 新浮水印 → 三種尺寸
  * zones：比例區域（依年度固定避開）；tries：依序嘗試的像素區域組，裁出的邊長達到 min × 短邊就採用
  */
-export async function processSource(file, { zones = [], tries = [] }, dir, id, { watermark = true } = {}) {
+export async function processSource(file, opts, dir, id, { watermark = true } = {}) {
   const img = await loadImage(file);
   const W = img.width;
   const H = img.height;
-  const S = Math.min(W, H);
-  const z = zones.map((q) => ({ x: q.x * W, y: q.y * H, w: q.w * W, h: q.h * H }));
-  let box = null;
-  for (const t of tries) {
-    const b = cropBox(W, H, [...z, ...t.rects]);
-    if (b.width >= t.min * S) {
-      box = b;
-      break;
-    }
-  }
-  if (!box) box = cropBox(W, H, z);
+  const box = chooseBox(W, H, opts);
   let pipe = sharp(img.data, { raw: { width: W, height: H, channels: 3 } }).extract(box);
   if (watermark) pipe = pipe.composite([await watermarkFor(box.width)]);
   const { data } = await pipe.removeAlpha().raw().toBuffer({ resolveWithObject: true });
   await writeSizes(data, box.width, dir, id);
-  return { W, H, s: box.width };
+  return { W, H, s: box.width, box };
+}
+
+/** 依 zones（比例）與 tries（像素區域組，依序嘗試）決定裁切範圍 */
+export function chooseBox(W, H, { zones = [], tries = [] }) {
+  const S = Math.min(W, H);
+  const z = zones.map((q) => ({ x: q.x * W, y: q.y * H, w: q.w * W, h: q.h * H }));
+  for (const t of tries) {
+    const b = cropBox(W, H, [...z, ...t.rects]);
+    if (b && b.width >= t.min * S) return b;
+  }
+  // 只避開固定區域；連這樣都放不下就取正中央
+  return cropBox(W, H, z) || { left: Math.floor((W - S) / 2), top: Math.floor((H - S) / 2), width: S, height: S };
 }

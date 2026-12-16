@@ -1,6 +1,9 @@
 // 批次匯入「03_渲染圖」資料夾的所有作品
 //   node scripts/import-renders.mjs <渲染圖資料夾> [--only 12,13] [--jobs 4] [--force] [--meta]
 //   --meta：只依 renders-names.txt 更新名稱、類型、地點，不重做照片
+//   --map ：寫出 private/photo-sources.json（網站每張照片的原始檔與裁切範圍），不處理照片
+// 逐張修正寫在 private/photo-fixes.json：{ "<編號>|<原始檔相對路徑>": { "drop": true } 或 { "avoid": [[x0,y0,x1,y1], …] } }
+//   avoid 為原圖上要避開的範圍（0–1 比例）；修改後用 --only <編號> --force 重做該案
 // 需要 private/ 內的三個檔（含屋主資料，不進 git）：
 //   renders-list.txt       編號|民國年|資料夾名
 //   renders-names.txt      編號|中文名|英文名|R/C|地點(! = 待確認)
@@ -9,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { processSource, zonesForRocYear, PUBLIC_WORKS } from './lib/photo.mjs';
+import { processSource, chooseBox, zonesForRocYear, PUBLIC_WORKS } from './lib/photo.mjs';
 import { ocrAll, cacheKey, expand } from './lib/ocr.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,6 +29,9 @@ const ONLY = opt('--only') ? new Set(opt('--only').split(',').map(Number)) : nul
 const JOBS = Number(opt('--jobs') || 4);
 const FORCE = args.includes('--force');
 const META = args.includes('--meta');
+const MAP = args.includes('--map');
+const FIXES_FILE = path.join(PRIV, 'photo-fixes.json');
+const fixes = fs.existsSync(FIXES_FILE) ? JSON.parse(fs.readFileSync(FIXES_FILE, 'utf8')) : {};
 const SKIP = new Set([508]); // 美崙之星一期：網站上已有（照片附空間名稱），不重複匯入
 if (!SRC || !fs.existsSync(SRC)) {
   console.error('用法：node scripts/import-renders.mjs <渲染圖資料夾>');
@@ -109,6 +115,30 @@ for (const it of list) {
 // ---- 處理 ----
 const locationOf = (loc) => (loc === '!' ? '花蓮' : loc.replace('!', '') || '花蓮市');
 
+/** 每張照片的裁切設定（不讀圖，只用 OCR 記錄的尺寸就能算出裁切範圍） */
+function planJob(j) {
+  const base = zonesForRocYear(j.roc);
+  // 同一資料夾、同尺寸的圖通常是同一批輸出，浮水印位置相同 → 共用 OCR 找到的位置
+  const shared = new Map();
+  for (const im of j.imgs) {
+    const o = ocr[cacheKey(path.join(j.dir, im.rel), im.size)];
+    if (!o || !o.r.length) continue;
+    const g = `${path.dirname(im.rel)}|${o.W}x${o.H}`;
+    shared.set(g, [...(shared.get(g) || []), ...o.r.map((r) => expand(r, o.W, o.H))]);
+  }
+  return j.imgs.map((im) => {
+    const file = path.join(j.dir, im.rel);
+    const fix = fixes[`${j.no}|${im.rel}`] || {};
+    const o = ocr[cacheKey(file, im.size)];
+    const own = o ? o.r.map((r) => expand(r, o.W, o.H)) : [];
+    const group = o ? shared.get(`${path.dirname(im.rel)}|${o.W}x${o.H}`) || [] : [];
+    const zones = [...base, ...(fix.avoid || []).map(([x0, y0, x1, y1]) => ({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 }))];
+    // 先用同批共用的位置；裁得太小就只用這張自己的；再不行就只避開固定區域
+    const tries = [{ rects: group, min: 0.6 }, { rects: own, min: 0.45 }];
+    return { im, file, o, drop: !!fix.drop, opts: { zones, tries } };
+  });
+}
+
 async function runJob(j) {
   const outDir = path.join(PUBLIC_WORKS, j.slug);
   const jsonFile = path.join(CONTENT, `${j.slug}.json`);
@@ -119,28 +149,27 @@ async function runJob(j) {
     fs.writeFileSync(jsonFile, JSON.stringify(d, null, 2) + '\n');
     return 'meta';
   }
-  if (!FORCE && fs.existsSync(jsonFile)) return 'skip';
-  const zones = zonesForRocYear(j.roc);
-  // 同一資料夾、同尺寸的圖通常是同一批輸出，浮水印位置相同 → 共用 OCR 找到的位置
-  const shared = new Map();
-  for (const im of j.imgs) {
-    const o = ocr[cacheKey(path.join(j.dir, im.rel), im.size)];
-    if (!o || !o.r.length) continue;
-    const g = `${path.dirname(im.rel)}|${o.W}x${o.H}`;
-    shared.set(g, [...(shared.get(g) || []), ...o.r.map((r) => expand(r, o.W, o.H))]);
+  if (MAP) {
+    const out = {};
+    let k = 0;
+    for (const p of planJob(j)) {
+      if (p.drop || !p.o || !p.o.W) continue;
+      const box = chooseBox(p.o.W, p.o.H, p.opts);
+      if (box.width < 320) continue;
+      out[String(++k).padStart(2, '0')] = { no: j.no, rel: p.im.rel, W: p.o.W, H: p.o.H, box };
+    }
+    sources[j.slug] = out;
+    return 'map';
   }
+  if (!FORCE && fs.existsSync(jsonFile)) return 'skip';
+  fs.rmSync(outDir, { recursive: true, force: true });
   const photos = [];
   let k = 0;
-  for (const im of j.imgs) {
+  for (const p of planJob(j)) {
+    if (p.drop) continue;
     const id = String(k + 1).padStart(2, '0');
-    const file = path.join(j.dir, im.rel);
-    const o = ocr[cacheKey(file, im.size)];
-    const own = o ? o.r.map((r) => expand(r, o.W, o.H)) : [];
-    const group = o ? shared.get(`${path.dirname(im.rel)}|${o.W}x${o.H}`) || [] : [];
-    // 先用同批共用的位置；裁得太小就只用這張自己的；再不行就只避開固定區域
-    const tries = [{ rects: group, min: 0.6 }, { rects: own, min: 0.45 }];
     try {
-      const r = await processSource(file, { zones, tries }, outDir, id);
+      const r = await processSource(p.file, p.opts, outDir, id);
       if (r.s < 320) {
         // 太小的圖（縮圖、圖示）不收
         for (const s of ['l', 'm', 't']) fs.rmSync(path.join(outDir, `${id}-${s}.webp`), { force: true });
@@ -149,10 +178,13 @@ async function runJob(j) {
       photos.push({ file: id, s: r.s });
       k++;
     } catch (e) {
-      console.warn(`  ! ${j.no} ${im.rel}: ${e.message}`);
+      console.warn(`  ! ${j.no} ${p.im.rel}: ${e.message}`);
     }
   }
-  if (!photos.length) return 'empty';
+  if (!photos.length) {
+    fs.rmSync(jsonFile, { force: true });
+    return 'empty';
+  }
   const data = {
     draft: false,
     en: j.en,
@@ -170,7 +202,8 @@ async function runJob(j) {
 }
 
 const todo = ONLY ? jobs.filter((j) => ONLY.has(j.no)) : jobs;
-const pending = META ? [] : FORCE ? todo : todo.filter((j) => !fs.existsSync(path.join(CONTENT, `${j.slug}.json`)));
+const sources = {};
+const pending = META || MAP ? [] : FORCE ? todo : todo.filter((j) => !fs.existsSync(path.join(CONTENT, `${j.slug}.json`)));
 // 先用 OCR 找出舊浮水印（結果會存起來，下次不用重跑）
 const ocr = await ocrAll(pending.flatMap((j) => j.imgs.map((im) => ({ file: path.join(j.dir, im.rel), size: im.size }))));
 console.log(`共 ${todo.length} 案，${todo.reduce((a, j) => a + j.imgs.length, 0)} 張；${JOBS} 個同時處理`);
@@ -186,4 +219,5 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: JOBS }, worker));
+if (MAP) fs.writeFileSync(path.join(PRIV, 'photo-sources.json'), JSON.stringify(sources));
 console.log('完成');
