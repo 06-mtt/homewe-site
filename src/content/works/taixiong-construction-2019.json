@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Taixiong Construction",
+  "zh": "台雄建設",
+  "date": "2019",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1400
+    },
+    {
+      "file": "02",
+      "s": 1400
+    },
+    {
+      "file": "03",
+      "s": 1400
+    }
+  ]
+}

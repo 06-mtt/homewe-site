@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Shangyi Palace",
+  "zh": "上毅皇宮",
+  "date": "2010-09-10",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2010",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    },
+    {
+      "file": "04",
+      "s": 545
+    }
+  ]
+}

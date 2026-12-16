@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Kecheng, Yuli",
+  "zh": "玉里客城",
+  "date": "2013",
+  "type": "residential",
+  "location": "玉里鎮",
+  "yearLabel": "2013",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    }
+  ]
+}

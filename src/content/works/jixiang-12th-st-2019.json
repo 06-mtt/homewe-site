@@ -1,0 +1,41 @@
+{
+  "draft": false,
+  "en": "Jixiang 12th St.",
+  "zh": "吉祥十二街",
+  "date": "2019-08-27",
+  "type": "residential",
+  "location": "吉安鄉",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1317
+    },
+    {
+      "file": "02",
+      "s": 1317
+    },
+    {
+      "file": "03",
+      "s": 1317
+    },
+    {
+      "file": "04",
+      "s": 1317
+    },
+    {
+      "file": "05",
+      "s": 1317
+    },
+    {
+      "file": "06",
+      "s": 1317
+    },
+    {
+      "file": "07",
+      "s": 1317
+    }
+  ]
+}

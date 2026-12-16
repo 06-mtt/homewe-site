@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Doulan 6th St.",
+  "zh": "荳蘭六街",
+  "date": "2009-01-07",
+  "type": "residential",
+  "location": "吉安鄉",
+  "yearLabel": "2009",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    }
+  ]
+}

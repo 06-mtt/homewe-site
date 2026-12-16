@@ -1,0 +1,53 @@
+{
+  "draft": false,
+  "en": "Jichang 1st St.",
+  "zh": "吉昌一街",
+  "date": "2020-02-07",
+  "type": "residential",
+  "location": "吉安鄉",
+  "yearLabel": "2020",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1400
+    },
+    {
+      "file": "02",
+      "s": 1400
+    },
+    {
+      "file": "03",
+      "s": 1400
+    },
+    {
+      "file": "04",
+      "s": 1400
+    },
+    {
+      "file": "05",
+      "s": 1400
+    },
+    {
+      "file": "06",
+      "s": 1095
+    },
+    {
+      "file": "07",
+      "s": 1095
+    },
+    {
+      "file": "08",
+      "s": 1095
+    },
+    {
+      "file": "09",
+      "s": 1095
+    },
+    {
+      "file": "10",
+      "s": 1095
+    }
+  ]
+}

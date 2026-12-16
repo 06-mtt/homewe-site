@@ -1,0 +1,53 @@
+{
+  "draft": false,
+  "en": "Cihui 6th St.",
+  "zh": "慈惠六街",
+  "date": "2010-05-12",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2010",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    },
+    {
+      "file": "03",
+      "s": 425
+    },
+    {
+      "file": "04",
+      "s": 425
+    },
+    {
+      "file": "05",
+      "s": 425
+    },
+    {
+      "file": "06",
+      "s": 425
+    },
+    {
+      "file": "07",
+      "s": 427
+    },
+    {
+      "file": "08",
+      "s": 425
+    },
+    {
+      "file": "09",
+      "s": 425
+    },
+    {
+      "file": "10",
+      "s": 425
+    }
+  ]
+}

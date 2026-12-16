@@ -1,0 +1,45 @@
+{
+  "draft": false,
+  "en": "Zhongxing Rd.",
+  "zh": "中興路",
+  "date": "2020-07-28",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2020",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1440
+    },
+    {
+      "file": "02",
+      "s": 1440
+    },
+    {
+      "file": "03",
+      "s": 1440
+    },
+    {
+      "file": "04",
+      "s": 1440
+    },
+    {
+      "file": "05",
+      "s": 1440
+    },
+    {
+      "file": "06",
+      "s": 1440
+    },
+    {
+      "file": "07",
+      "s": 1440
+    },
+    {
+      "file": "08",
+      "s": 1440
+    }
+  ]
+}

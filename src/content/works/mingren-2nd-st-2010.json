@@ -1,0 +1,37 @@
+{
+  "draft": false,
+  "en": "Mingren 2nd St.",
+  "zh": "明仁二街",
+  "date": "2010-08-24",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2010",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    },
+    {
+      "file": "04",
+      "s": 545
+    },
+    {
+      "file": "05",
+      "s": 545
+    },
+    {
+      "file": "06",
+      "s": 545
+    }
+  ]
+}

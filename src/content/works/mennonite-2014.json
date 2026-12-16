@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Mennonite",
+  "zh": "門諾",
+  "date": "2014",
+  "type": "commercial",
+  "location": "花蓮",
+  "yearLabel": "2014",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 489
+    },
+    {
+      "file": "02",
+      "s": 489
+    }
+  ]
+}

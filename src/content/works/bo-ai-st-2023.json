@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Bo'ai St.",
+  "zh": "博愛街",
+  "date": "2023",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2023",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1810
+    },
+    {
+      "file": "02",
+      "s": 1810
+    }
+  ]
+}

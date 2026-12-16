@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Meilun Star",
+  "zh": "美崙之星",
+  "date": "2018",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2018",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1095
+    },
+    {
+      "file": "02",
+      "s": 1041
+    },
+    {
+      "file": "03",
+      "s": 787
+    },
+    {
+      "file": "04",
+      "s": 1041
+    }
+  ]
+}

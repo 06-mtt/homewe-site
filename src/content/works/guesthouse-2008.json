@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Guesthouse",
+  "zh": "民宿",
+  "date": "2008",
+  "type": "commercial",
+  "location": "花蓮",
+  "yearLabel": "2008",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Hongguofu Yipin",
+  "zh": "宏國福逸品",
+  "date": "2023-10-17",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2023",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1688
+    },
+    {
+      "file": "02",
+      "s": 1688
+    },
+    {
+      "file": "03",
+      "s": 1688
+    }
+  ]
+}

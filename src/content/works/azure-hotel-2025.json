@@ -1,0 +1,33 @@
+{
+  "draft": false,
+  "en": "Azure Hotel",
+  "zh": "藍天麗池飯店",
+  "date": "2025",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2025",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1074
+    },
+    {
+      "file": "02",
+      "s": 1030
+    },
+    {
+      "file": "03",
+      "s": 1074
+    },
+    {
+      "file": "04",
+      "s": 1074
+    },
+    {
+      "file": "05",
+      "s": 859
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Jixing 3rd St.",
+  "zh": "吉興三街",
+  "date": "2016",
+  "type": "residential",
+  "location": "吉安鄉",
+  "yearLabel": "2016",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 616
+    },
+    {
+      "file": "02",
+      "s": 616
+    },
+    {
+      "file": "03",
+      "s": 616
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Zhongzheng Rd.",
+  "zh": "中正路",
+  "date": "2014",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2014",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 963
+    },
+    {
+      "file": "02",
+      "s": 963
+    },
+    {
+      "file": "03",
+      "s": 963
+    }
+  ]
+}

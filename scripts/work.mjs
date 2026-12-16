@@ -8,9 +8,9 @@
  *       先看照片：產生縮圖總覽與「右下角放大」檢查圖，確認有沒有舊浮水印，
  *       再決定要用哪一種裁切方式。輸出到 work-check/。
  *
- *   npm run work -- add <作品資料夾> --slug <英文網址名> [--crop center|avoid-watermark] [--date YYYY-MM]
- *       裁成 1:1、避開舊浮水印、加上新浮水印，存到 src/works-photos/<slug>/，
- *       並建立（或更新照片清單）src/content/works/<slug>.json。
+ *   npm run work -- add <作品資料夾> --slug <英文網址名> [--crop avoid-watermark|center] [--date YYYY-MM]
+ *       裁成 1:1、避開舊浮水印、加上新浮水印，做成 1600／800／160px 三種 WebP，
+ *       存到 public/works/<slug>/，並建立（或更新照片清單）src/content/works/<slug>.json。
  *       新作品預設 draft: true，補完資料、把 draft 改成 false 後才會出現在網站上。
  *
  *   npm run work -- overview <slug>
@@ -20,22 +20,25 @@
  * 可以給 NNN-案名（會自動找最新的日期資料夾），也可以直接給日期資料夾。
  *
  * 裁切方式：
+ *   avoid-watermark（預設）原圖右下角有「(空間名稱) 日期＋小 logo」時用：避開右側 26%、底部 14%，
+ *                    另外用 Windows OCR 找出日期／空間名稱文字一起避開。
  *   center           置中取最大正方形（原圖沒有舊浮水印時用）。
- *   avoid-watermark  原圖右下角有「日期印＋小 logo」時用（美崙之星的規則）：
- *                    橫圖取置中整高正方形；方圖取頂端對齊、邊長 94% 高度、水平置中；直圖置中。
+ *
+ * 整批匯入「03_渲染圖」資料夾請用 scripts/import-renders.mjs。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { processSource, zonesForRocYear, PUBLIC_WORKS } from './lib/photo.mjs';
+import { ocrAll, cacheKey, expand } from './lib/ocr.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LOGO = path.join(ROOT, 'brand', 'homewe-lockup-original.png');
-const PHOTO_DIR = path.join(ROOT, 'src', 'works-photos');
+const PHOTO_DIR = PUBLIC_WORKS;
 const DATA_DIR = path.join(ROOT, 'src', 'content', 'works');
 const CHECK_DIR = path.join(ROOT, 'work-check');
 
-const IMG_RE = /\.(jpe?g|png|webp|tiff?)$/i;
+const IMG_RE = /\.(jpe?g|png|webp|tiff?|bmp)$/i;
 const DATE_RE = /^(\d{4})[.\-_](\d{1,2})[.\-_](\d{1,2})$/;
 
 // ---------- 小工具 ----------
@@ -79,52 +82,6 @@ function resolveSource(input) {
   const pm = projectFolder.match(/^(\d+)[-_ ]?(.*)$/);
   const zh = pm ? pm[2].trim() : projectFolder;
   return { photoDir, date, zh, files: listImages(photoDir) };
-}
-
-/** 依裁切方式算出正方形範圍 */
-function cropBox(W, H, mode) {
-  if (W > H) {
-    const s = H;
-    return { left: Math.floor((W - s) / 2), top: 0, width: s, height: s };
-  }
-  if (W === H) {
-    if (mode === 'avoid-watermark') {
-      const s = Math.floor(H * 0.94);
-      return { left: Math.floor((W - s) / 2), top: 0, width: s, height: s };
-    }
-    return { left: 0, top: 0, width: W, height: H };
-  }
-  const s = W;
-  return { left: 0, top: Math.floor((H - s) / 2), width: s, height: s };
-}
-
-/** 依邊長產生 50% 透明度的新浮水印（寬 20%） */
-async function watermarkFor(s) {
-  const lw = Math.round(s * 0.2);
-  const meta = await sharp(LOGO).metadata();
-  const lh = Math.round((lw * meta.height) / meta.width);
-  // 先在原尺寸把 alpha 乘 0.5（未預乘的資料），再縮放，與 Pillow 參考實作一致
-  const { data, info } = await sharp(LOGO).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  for (let i = 3; i < data.length; i += 4) data[i] = data[i] >> 1; // alpha × 0.5
-  const input = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
-    .resize(lw, lh, { kernel: 'lanczos3' })
-    .png()
-    .toBuffer();
-  return { input, left: Math.floor((s - lw) / 2), top: s - lh - Math.round(s * 0.03) };
-}
-
-async function processPhoto(src, dest, mode) {
-  const img = sharp(src).rotate(); // 依 EXIF 轉正
-  const { width: W, height: H } = await img.metadata();
-  const box = cropBox(W, H, mode);
-  const cropped = await sharp(src).rotate().extract(box).toBuffer();
-  const wm = await watermarkFor(box.width);
-  await sharp(cropped)
-    .composite([wm])
-    .flatten({ background: '#ffffff' })
-    .jpeg({ quality: 90, mozjpeg: true })
-    .toFile(dest);
-  return { W, H, s: box.width };
 }
 
 /** 把一組圖排成縮圖總覽 */
@@ -184,19 +141,23 @@ async function inspect(input) {
 async function add(input, opts) {
   const src = resolveSource(input);
   const slug = opts.slug;
-  if (!slug || slug === true || !/^[a-z0-9-]+$/.test(slug)) throw new Error('請用 --slug 指定英文網址名（小寫英數與連字號），例如 --slug meilun-star-8f-1');
-  const mode = opts.crop === 'avoid-watermark' ? 'avoid-watermark' : 'center';
+  if (!slug || slug === true || !/^[a-z0-9-]+$/.test(slug)) throw new Error('請用 --slug 指定英文網址名（小寫英數與連字號），例如 --slug meilun-star-phase-i-2026');
+  const mode = opts.crop === 'center' ? 'center' : 'avoid-watermark';
   const outDir = path.join(PHOTO_DIR, slug);
-  fs.mkdirSync(outDir, { recursive: true });
-  for (const old of listImages(outDir)) fs.unlinkSync(path.join(outDir, old));
+  fs.rmSync(outDir, { recursive: true, force: true });
 
-  console.log(`處理 ${src.files.length} 張（裁切：${mode}）→ ${path.relative(ROOT, outDir)}`);
+  const files = src.files.map((f) => ({ name: f, file: path.join(src.photoDir, f), size: fs.statSync(path.join(src.photoDir, f)).size }));
+  const ocr = mode === 'center' ? {} : await ocrAll(files);
+  const zones = mode === 'center' ? [] : zonesForRocYear(999);
+  console.log(`處理 ${files.length} 張（裁切：${mode}）→ ${path.relative(ROOT, outDir)}`);
   const photos = [];
-  for (const f of src.files) {
-    const out = path.parse(f).name.replace(/[^0-9A-Za-z_-]/g, '') + '.jpg';
-    const r = await processPhoto(path.join(src.photoDir, f), path.join(outDir, out), mode);
-    photos.push({ file: out });
-    console.log(`  ${f}  ${r.W}×${r.H} → ${out}  ${r.s}×${r.s}`);
+  for (const [k, f] of files.entries()) {
+    const id = String(k + 1).padStart(2, '0');
+    const o = ocr[cacheKey(f.file, f.size)];
+    const own = o ? o.r.map((r) => expand(r, o.W, o.H)) : [];
+    const r = await processSource(f.file, { zones, tries: [{ rects: own, min: 0.45 }] }, outDir, id);
+    photos.push({ file: id, s: r.s });
+    console.log(`  ${f.name}  ${r.W}×${r.H} → ${id}  ${r.s}×${r.s}`);
   }
 
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -205,7 +166,7 @@ async function add(input, opts) {
   if (fs.existsSync(jsonPath)) {
     data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
     const oldAlt = new Map((data.photos || []).map((p) => [p.file, p.alt]));
-    data.photos = photos.map((p) => (oldAlt.get(p.file) ? { file: p.file, alt: oldAlt.get(p.file) } : p));
+    data.photos = photos.map((p) => (oldAlt.get(p.file) ? { file: p.file, alt: oldAlt.get(p.file), s: p.s } : p));
     console.log('\n已更新照片清單：' + path.relative(ROOT, jsonPath));
   } else {
     data = {
@@ -214,18 +175,15 @@ async function add(input, opts) {
       zh: src.zh,
       date: opts.date && opts.date !== true ? opts.date : src.date || '',
       type: 'residential',
-      typeLabel: '',
       location: '花蓮市',
-      scope: '',
       yearLabel: (src.date || '').slice(0, 4),
       yearField: 'Year',
       rendering: true,
       photos,
     };
-    fs.writeFileSync(jsonPath, JSON.stringify(data, null, 2) + '\n');
     console.log('\n已建立作品資料：' + path.relative(ROOT, jsonPath));
-    console.log('請補上：en（英文名）、type（residential / commercial）、scope（範圍）、yearLabel、yearField（Year 或 Completed）；');
-    console.log('確認 zh、date、location、rendering（是否為 3D 渲染圖）後，把 draft 改成 false 才會上線。');
+    console.log('請補上：en（英文名）、type（residential / commercial）；可加 scope（範圍）、每張照片的 alt（空間名稱）。');
+    console.log('zh 只寫案名或路段（不要戶號、門牌、屋主姓名）；確認 date、location 後，把 draft 改成 false 才會上線。');
   }
   fs.writeFileSync(jsonPath, JSON.stringify(data, null, 2) + '\n');
   await overview(slug);
@@ -234,7 +192,7 @@ async function add(input, opts) {
 async function overview(slug) {
   const dir = path.join(PHOTO_DIR, slug);
   if (!fs.existsSync(dir)) throw new Error('沒有這個作品的照片：' + dir);
-  const items = listImages(dir).map((f) => ({ path: path.join(dir, f), label: f }));
+  const items = fs.readdirSync(dir).filter((f) => f.endsWith('-m.webp')).sort(natural).map((f) => ({ path: path.join(dir, f), label: f.replace('-m.webp', '') }));
   const dest = path.join(CHECK_DIR, `${slug}-overview.jpg`);
   await contactSheet(items, dest);
   console.log('裁切後縮圖總覽：' + dest);

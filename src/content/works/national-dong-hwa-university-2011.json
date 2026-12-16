@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "National Dong Hwa University",
+  "zh": "東華大學",
+  "date": "2011",
+  "type": "commercial",
+  "location": "壽豐鄉",
+  "yearLabel": "2011",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    }
+  ]
+}

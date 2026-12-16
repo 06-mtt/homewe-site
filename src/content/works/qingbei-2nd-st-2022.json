@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Qingbei 2nd St.",
+  "zh": "慶北二街",
+  "date": "2022",
+  "type": "residential",
+  "location": "吉安鄉",
+  "yearLabel": "2022",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 5068
+    },
+    {
+      "file": "02",
+      "s": 5068
+    },
+    {
+      "file": "03",
+      "s": 5068
+    }
+  ]
+}

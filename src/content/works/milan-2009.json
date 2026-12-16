@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Milan",
+  "zh": "米蘭",
+  "date": "2009-09-18",
+  "type": "commercial",
+  "location": "花蓮",
+  "yearLabel": "2009",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 425
+    }
+  ]
+}

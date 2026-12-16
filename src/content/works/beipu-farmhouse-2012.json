@@ -1,0 +1,53 @@
+{
+  "draft": false,
+  "en": "Beipu Farmhouse",
+  "zh": "北埔農舍",
+  "date": "2012",
+  "type": "residential",
+  "location": "新城鄉",
+  "yearLabel": "2012",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 2673
+    },
+    {
+      "file": "02",
+      "s": 2673
+    },
+    {
+      "file": "03",
+      "s": 2673
+    },
+    {
+      "file": "04",
+      "s": 2673
+    },
+    {
+      "file": "05",
+      "s": 2673
+    },
+    {
+      "file": "06",
+      "s": 2147
+    },
+    {
+      "file": "07",
+      "s": 2280
+    },
+    {
+      "file": "08",
+      "s": 2147
+    },
+    {
+      "file": "09",
+      "s": 2673
+    },
+    {
+      "file": "10",
+      "s": 2317
+    }
+  ]
+}

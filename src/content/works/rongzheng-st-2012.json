@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Rongzheng St.",
+  "zh": "榮正街",
+  "date": "2012",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2012",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 2673
+    },
+    {
+      "file": "02",
+      "s": 2673
+    }
+  ]
+}

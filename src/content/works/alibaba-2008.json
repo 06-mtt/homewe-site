@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Alibaba",
+  "zh": "阿里巴巴",
+  "date": "2008-01-08",
+  "type": "commercial",
+  "location": "花蓮",
+  "yearLabel": "2008",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    },
+    {
+      "file": "03",
+      "s": 425
+    }
+  ]
+}

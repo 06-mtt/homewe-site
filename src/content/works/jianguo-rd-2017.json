@@ -1,0 +1,17 @@
+{
+  "draft": false,
+  "en": "Jianguo Rd.",
+  "zh": "建國路",
+  "date": "2017",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2017",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1095
+    }
+  ]
+}

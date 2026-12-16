@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Ji'an Star",
+  "zh": "吉安之星",
+  "date": "2025-06-06",
+  "type": "residential",
+  "location": "吉安鄉",
+  "yearLabel": "2025",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1688
+    },
+    {
+      "file": "02",
+      "s": 1688
+    },
+    {
+      "file": "03",
+      "s": 1688
+    },
+    {
+      "file": "04",
+      "s": 1688
+    }
+  ]
+}

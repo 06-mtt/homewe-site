@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Songchenghao",
+  "zh": "松成號",
+  "date": "2012-12-17",
+  "type": "commercial",
+  "location": "花蓮",
+  "yearLabel": "2012",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    },
+    {
+      "file": "04",
+      "s": 545
+    }
+  ]
+}

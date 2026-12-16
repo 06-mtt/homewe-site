@@ -1,0 +1,49 @@
+{
+  "draft": false,
+  "en": "Zili Rd.",
+  "zh": "自立路",
+  "date": "2024-05-27",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2024",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1688
+    },
+    {
+      "file": "02",
+      "s": 1688
+    },
+    {
+      "file": "03",
+      "s": 1688
+    },
+    {
+      "file": "04",
+      "s": 1688
+    },
+    {
+      "file": "05",
+      "s": 1688
+    },
+    {
+      "file": "06",
+      "s": 1688
+    },
+    {
+      "file": "07",
+      "s": 1688
+    },
+    {
+      "file": "08",
+      "s": 1688
+    },
+    {
+      "file": "09",
+      "s": 1688
+    }
+  ]
+}

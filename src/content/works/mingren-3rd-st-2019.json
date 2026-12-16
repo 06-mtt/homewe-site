@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Mingren 3rd St.",
+  "zh": "明仁三街",
+  "date": "2019",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1489
+    },
+    {
+      "file": "02",
+      "s": 1489
+    },
+    {
+      "file": "03",
+      "s": 1489
+    }
+  ]
+}

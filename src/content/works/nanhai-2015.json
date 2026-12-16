@@ -1,0 +1,37 @@
+{
+  "draft": false,
+  "en": "Nanhai",
+  "zh": "南海",
+  "date": "2015",
+  "type": "residential",
+  "location": "吉安鄉",
+  "yearLabel": "2015",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 884
+    },
+    {
+      "file": "02",
+      "s": 884
+    },
+    {
+      "file": "03",
+      "s": 884
+    },
+    {
+      "file": "04",
+      "s": 884
+    },
+    {
+      "file": "05",
+      "s": 884
+    },
+    {
+      "file": "06",
+      "s": 884
+    }
+  ]
+}

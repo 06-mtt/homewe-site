@@ -1,0 +1,33 @@
+{
+  "draft": false,
+  "en": "Huagong 6th Rd.",
+  "zh": "華工六路",
+  "date": "2015",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2015",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 425
+    },
+    {
+      "file": "04",
+      "s": 425
+    },
+    {
+      "file": "05",
+      "s": 425
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Fude St.",
+  "zh": "福德街",
+  "date": "2013-04-25",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2013",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    }
+  ]
+}

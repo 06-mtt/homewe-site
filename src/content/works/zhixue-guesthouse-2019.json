@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Zhixue Guesthouse",
+  "zh": "志學民宿",
+  "date": "2019",
+  "type": "commercial",
+  "location": "壽豐鄉",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1238
+    },
+    {
+      "file": "02",
+      "s": 1238
+    },
+    {
+      "file": "03",
+      "s": 1238
+    },
+    {
+      "file": "04",
+      "s": 1238
+    }
+  ]
+}

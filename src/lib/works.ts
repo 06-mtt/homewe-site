@@ -8,15 +8,22 @@ export const TYPES = {
   commercial: { en: 'Commercial', zh: '商業空間' },
 } as const;
 
-// 所有作品照片（建置時由 Astro 產生各種尺寸）
-const photoFiles = import.meta.glob<{ default: ImageMetadata }>('/src/works-photos/*/*.{jpg,jpeg,png,webp}', {
-  eager: true,
-});
+type Photo = CollectionEntry<'works'>['data']['photos'][number];
 
-export function photoMeta(slug: string, file: string): ImageMetadata {
-  const m = photoFiles[`/src/works-photos/${slug}/${file}`];
-  if (!m) throw new Error(`找不到作品照片：src/works-photos/${slug}/${file}`);
-  return m.default;
+/** 與 scripts/lib/photo.mjs 的 HAS_L 相同：正方形邊長超過才有 l（1600px）大圖 */
+const HAS_L = 920;
+
+/** 作品照片的網址（照片已預先做成 WebP：l 1600、m 800、t 160） */
+export function photoSrc(slug: string, p: Photo) {
+  const b = url(`/works/${slug}/${p.file}`);
+  const mw = Math.min(800, p.s);
+  const hasL = p.s > HAS_L;
+  return {
+    t: `${b}-t.webp`,
+    m: `${b}-m.webp`,
+    l: hasL ? `${b}-l.webp` : `${b}-m.webp`,
+    srcset: hasL ? `${b}-m.webp ${mw}w, ${b}-l.webp ${Math.min(1600, p.s)}w` : `${b}-m.webp ${mw}w`,
+  };
 }
 
 export type Work = CollectionEntry<'works'> & {
@@ -25,7 +32,7 @@ export type Work = CollectionEntry<'works'> & {
   href: string;
   typeEn: string;
   typeZh: string;
-  coverFile: string;
+  cover: Photo;
 };
 
 /** 已上線作品，最新的在最前面；編號依日期由舊到新自動產生 */
@@ -41,7 +48,7 @@ export async function getWorks(): Promise<Work[]> {
       href: url(`/works/${w.id}/`),
       typeEn: TYPES[w.data.type].en,
       typeZh: TYPES[w.data.type].zh,
-      coverFile: w.data.cover || w.data.photos[0].file,
+      cover: w.data.photos.find((p) => p.file === w.data.cover) ?? w.data.photos[0],
     }))
     .reverse();
 }
@@ -50,7 +57,7 @@ export function photoAlt(work: Work, alt?: string) {
   return `${work.data.zh}${alt ? ' ' + alt : ''}${work.data.rendering ? '（3D 渲染圖）' : ''}`;
 }
 
-/** 產生某張照片的多個寬度（WebP），回傳 src 與 srcset */
+/** 首頁輪播等 src/assets 內的圖：產生多個寬度（WebP），回傳 src 與 srcset */
 export async function responsive(img: ImageMetadata, widths: number[], quality = 82) {
   const ws = [...new Set(widths.map((w) => Math.min(w, img.width)))].sort((a, b) => a - b);
   const out = await Promise.all(ws.map((w) => getImage({ src: img, width: w, format: 'webp', quality })));
@@ -60,9 +67,4 @@ export async function responsive(img: ImageMetadata, widths: number[], quality =
     widths: ws,
     urls: out.map((o) => o.src),
   };
-}
-
-export async function single(img: ImageMetadata, width: number, quality = 82) {
-  const r = await getImage({ src: img, width: Math.min(width, img.width), format: 'webp', quality });
-  return r.src;
 }

@@ -1,0 +1,17 @@
+{
+  "draft": false,
+  "en": "Showroom Display",
+  "zh": "公司擺樣",
+  "date": "2012",
+  "type": "commercial",
+  "location": "花蓮",
+  "yearLabel": "2012",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 2673
+    }
+  ]
+}

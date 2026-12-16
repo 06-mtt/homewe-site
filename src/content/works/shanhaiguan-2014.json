@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Shanhaiguan",
+  "zh": "山海關",
+  "date": "2014",
+  "type": "residential",
+  "location": "花蓮",
+  "yearLabel": "2014",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 928
+    },
+    {
+      "file": "02",
+      "s": 928
+    },
+    {
+      "file": "03",
+      "s": 928
+    }
+  ]
+}

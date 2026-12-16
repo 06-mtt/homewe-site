@@ -1,0 +1,41 @@
+{
+  "draft": false,
+  "en": "Guofu 15th St.",
+  "zh": "國富十五街",
+  "date": "2013-06-28",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2013",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 2673
+    },
+    {
+      "file": "02",
+      "s": 2673
+    },
+    {
+      "file": "03",
+      "s": 2673
+    },
+    {
+      "file": "04",
+      "s": 2673
+    },
+    {
+      "file": "05",
+      "s": 2673
+    },
+    {
+      "file": "06",
+      "s": 2673
+    },
+    {
+      "file": "07",
+      "s": 2673
+    }
+  ]
+}

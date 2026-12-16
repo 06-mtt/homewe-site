@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Zhongxiao St.",
+  "zh": "忠孝街",
+  "date": "2011",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2011",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    },
+    {
+      "file": "04",
+      "s": 545
+    }
+  ]
+}

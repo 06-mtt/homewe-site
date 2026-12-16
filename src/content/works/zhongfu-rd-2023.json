@@ -1,0 +1,37 @@
+{
+  "draft": false,
+  "en": "Zhongfu Rd.",
+  "zh": "中福路",
+  "date": "2023",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2023",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 2252
+    },
+    {
+      "file": "02",
+      "s": 2252
+    },
+    {
+      "file": "03",
+      "s": 1539
+    },
+    {
+      "file": "04",
+      "s": 1539
+    },
+    {
+      "file": "05",
+      "s": 1539
+    },
+    {
+      "file": "06",
+      "s": 1539
+    }
+  ]
+}

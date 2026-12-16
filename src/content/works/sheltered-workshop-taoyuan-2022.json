@@ -1,0 +1,41 @@
+{
+  "draft": false,
+  "en": "Sheltered Workshop, Taoyuan",
+  "zh": "桃園庇護工廠",
+  "date": "2022",
+  "type": "commercial",
+  "location": "桃園市",
+  "yearLabel": "2022",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1637
+    },
+    {
+      "file": "02",
+      "s": 1637
+    },
+    {
+      "file": "03",
+      "s": 1637
+    },
+    {
+      "file": "04",
+      "s": 1637
+    },
+    {
+      "file": "05",
+      "s": 1637
+    },
+    {
+      "file": "06",
+      "s": 1637
+    },
+    {
+      "file": "07",
+      "s": 1637
+    }
+  ]
+}

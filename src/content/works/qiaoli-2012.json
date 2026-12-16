@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Qiaoli",
+  "zh": "喬麗",
+  "date": "2012",
+  "type": "residential",
+  "location": "花蓮",
+  "yearLabel": "2012",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 2673
+    },
+    {
+      "file": "02",
+      "s": 2673
+    }
+  ]
+}

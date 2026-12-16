@@ -1,0 +1,61 @@
+{
+  "draft": false,
+  "en": "Vocational Training Center",
+  "zh": "職訓局",
+  "date": "2019",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1238
+    },
+    {
+      "file": "02",
+      "s": 1238
+    },
+    {
+      "file": "03",
+      "s": 1238
+    },
+    {
+      "file": "04",
+      "s": 1238
+    },
+    {
+      "file": "05",
+      "s": 1238
+    },
+    {
+      "file": "06",
+      "s": 1238
+    },
+    {
+      "file": "07",
+      "s": 1238
+    },
+    {
+      "file": "08",
+      "s": 1238
+    },
+    {
+      "file": "09",
+      "s": 1238
+    },
+    {
+      "file": "10",
+      "s": 1238
+    },
+    {
+      "file": "11",
+      "s": 1238
+    },
+    {
+      "file": "12",
+      "s": 1238
+    }
+  ]
+}

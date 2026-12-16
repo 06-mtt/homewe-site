@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Lizhiting",
+  "zh": "黎之庭",
+  "date": "2019",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 3198
+    },
+    {
+      "file": "02",
+      "s": 3198
+    }
+  ]
+}

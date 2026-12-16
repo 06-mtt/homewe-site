@@ -1,0 +1,41 @@
+{
+  "draft": false,
+  "en": "Linzheng St.",
+  "zh": "林政街",
+  "date": "2021-04-24",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2021",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1440
+    },
+    {
+      "file": "02",
+      "s": 1445
+    },
+    {
+      "file": "03",
+      "s": 1440
+    },
+    {
+      "file": "04",
+      "s": 1440
+    },
+    {
+      "file": "05",
+      "s": 1440
+    },
+    {
+      "file": "06",
+      "s": 1440
+    },
+    {
+      "file": "07",
+      "s": 1440
+    }
+  ]
+}

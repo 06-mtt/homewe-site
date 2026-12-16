@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Mingtai Rd.",
+  "zh": "明太路",
+  "date": "2020",
+  "type": "residential",
+  "location": "花蓮",
+  "yearLabel": "2020",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1080
+    },
+    {
+      "file": "02",
+      "s": 1080
+    }
+  ]
+}

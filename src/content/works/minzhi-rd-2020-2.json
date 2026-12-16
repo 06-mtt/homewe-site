@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Minzhi Rd.",
+  "zh": "民治路",
+  "date": "2020",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2020",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1688
+    },
+    {
+      "file": "02",
+      "s": 1688
+    }
+  ]
+}

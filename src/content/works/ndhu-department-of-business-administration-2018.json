@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "NDHU Department of Business Administration",
+  "zh": "東華大學企管系",
+  "date": "2018-07-30",
+  "type": "commercial",
+  "location": "壽豐鄉",
+  "yearLabel": "2018",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1095
+    },
+    {
+      "file": "02",
+      "s": 1095
+    }
+  ]
+}

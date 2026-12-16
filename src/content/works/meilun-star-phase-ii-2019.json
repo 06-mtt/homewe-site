@@ -1,0 +1,41 @@
+{
+  "draft": false,
+  "en": "Meilun Star Phase II",
+  "zh": "美崙之星二期",
+  "date": "2019-08-23",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1238
+    },
+    {
+      "file": "02",
+      "s": 1238
+    },
+    {
+      "file": "03",
+      "s": 1238
+    },
+    {
+      "file": "04",
+      "s": 1238
+    },
+    {
+      "file": "05",
+      "s": 1238
+    },
+    {
+      "file": "06",
+      "s": 1238
+    },
+    {
+      "file": "07",
+      "s": 1238
+    }
+  ]
+}

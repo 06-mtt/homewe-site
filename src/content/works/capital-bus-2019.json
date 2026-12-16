@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Capital Bus",
+  "zh": "首都客運",
+  "date": "2019",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1280
+    },
+    {
+      "file": "02",
+      "s": 1280
+    }
+  ]
+}

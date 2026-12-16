@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Renzhou Pediatric Clinic",
+  "zh": "仁洲內兒科",
+  "date": "2012",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2012",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 705
+    },
+    {
+      "file": "02",
+      "s": 904
+    },
+    {
+      "file": "03",
+      "s": 904
+    },
+    {
+      "file": "04",
+      "s": 904
+    }
+  ]
+}

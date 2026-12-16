@@ -1,0 +1,53 @@
+{
+  "draft": false,
+  "en": "Fudu Garden",
+  "zh": "富都苑",
+  "date": "2018-04-23",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2018",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    },
+    {
+      "file": "04",
+      "s": 545
+    },
+    {
+      "file": "05",
+      "s": 545
+    },
+    {
+      "file": "06",
+      "s": 545
+    },
+    {
+      "file": "07",
+      "s": 545
+    },
+    {
+      "file": "08",
+      "s": 545
+    },
+    {
+      "file": "09",
+      "s": 545
+    },
+    {
+      "file": "10",
+      "s": 545
+    }
+  ]
+}

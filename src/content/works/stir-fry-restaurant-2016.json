@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Stir-fry Restaurant",
+  "zh": "熱炒店",
+  "date": "2016",
+  "type": "commercial",
+  "location": "花蓮",
+  "yearLabel": "2016",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    }
+  ]
+}

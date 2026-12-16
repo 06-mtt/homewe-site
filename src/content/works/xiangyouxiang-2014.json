@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Xiangyouxiang",
+  "zh": "香又香",
+  "date": "2014-06-14",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2014",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 546
+    },
+    {
+      "file": "02",
+      "s": 546
+    }
+  ]
+}

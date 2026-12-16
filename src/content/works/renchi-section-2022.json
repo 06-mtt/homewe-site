@@ -1,0 +1,57 @@
+{
+  "draft": false,
+  "en": "Renchi Section",
+  "zh": "仁恥段",
+  "date": "2022-12-02",
+  "type": "residential",
+  "location": "花蓮",
+  "yearLabel": "2022",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1440
+    },
+    {
+      "file": "02",
+      "s": 1440
+    },
+    {
+      "file": "03",
+      "s": 1440
+    },
+    {
+      "file": "04",
+      "s": 1440
+    },
+    {
+      "file": "05",
+      "s": 1440
+    },
+    {
+      "file": "06",
+      "s": 1440
+    },
+    {
+      "file": "07",
+      "s": 1440
+    },
+    {
+      "file": "08",
+      "s": 1440
+    },
+    {
+      "file": "09",
+      "s": 1440
+    },
+    {
+      "file": "10",
+      "s": 1440
+    },
+    {
+      "file": "11",
+      "s": 1440
+    }
+  ]
+}

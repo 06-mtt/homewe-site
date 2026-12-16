@@ -1,0 +1,45 @@
+{
+  "draft": false,
+  "en": "Chiayi",
+  "zh": "嘉義",
+  "date": "2017-01-06",
+  "type": "residential",
+  "location": "嘉義縣",
+  "yearLabel": "2017",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1095
+    },
+    {
+      "file": "02",
+      "s": 1095
+    },
+    {
+      "file": "03",
+      "s": 545
+    },
+    {
+      "file": "04",
+      "s": 545
+    },
+    {
+      "file": "05",
+      "s": 545
+    },
+    {
+      "file": "06",
+      "s": 545
+    },
+    {
+      "file": "07",
+      "s": 545
+    },
+    {
+      "file": "08",
+      "s": 545
+    }
+  ]
+}

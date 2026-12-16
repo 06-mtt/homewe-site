@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Private Residence",
+  "zh": "私人住宅",
+  "date": "2010-01-20",
+  "type": "residential",
+  "location": "花蓮",
+  "yearLabel": "2010",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    },
+    {
+      "file": "03",
+      "s": 425
+    }
+  ]
+}

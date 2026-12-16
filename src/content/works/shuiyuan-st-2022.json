@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Shuiyuan St.",
+  "zh": "水源街",
+  "date": "2022-07-18",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2022",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1930
+    },
+    {
+      "file": "02",
+      "s": 1930
+    }
+  ]
+}

@@ -1,16 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
-import { getWorks, photoMeta, photoAlt, responsive, TYPES } from '../../lib/works';
+import { getWorks, photoSrc, photoAlt, TYPES } from '../../lib/works';
 
 const works = await getWorks();
-const items = await Promise.all(
-  works.map(async (w) => {
-    const cover = w.data.photos.find((p) => p.file === w.coverFile);
-    const img = await responsive(photoMeta(w.slug, w.coverFile), [480, 800, 1200]);
-    return { w, img, alt: photoAlt(w, cover?.alt) };
-  }),
-);
+const items = works.map((w) => ({ w, img: photoSrc(w.slug, w.cover), alt: photoAlt(w, w.cover.alt) }));
 // 類型篩選：全部 + 有作品的類型
 const filters = [
   { key: 'All', en: 'All', zh: '全部' },
@@ -70,7 +64,7 @@ const filters = [
         <figure class="w-pvfig" style="flex: 0 1 340px; min-width: 260px; margin: 0; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 14px">
           <a id="w-pvlink" href={items[0]?.w.href} tabindex="-1" style="display: block; position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #D6D4CD">
             {items.map(({ img, alt }, i) => (
-              <img class="w-pv" src={img.src} srcset={img.srcset} sizes="340px" alt={i === 0 ? alt : ''} data-alt={alt} data-i={i} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={`opacity: ${i === 0 ? 1 : 0}; transform: ${i === 0 ? 'scale(1)' : 'scale(1.06)'}`} />
+              <img class="w-pv" src={i === 0 ? img.m : undefined} data-src={img.m} alt={i === 0 ? alt : ''} data-alt={alt} data-i={i} decoding="async" style={`opacity: ${i === 0 ? 1 : 0}; transform: ${i === 0 ? 'scale(1)' : 'scale(1.06)'}`} />
             ))}
           </a>
         </figure>
@@ -79,9 +73,9 @@ const filters = [
       <ul id="w-grid" hidden style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; gap: 72px 40px">
         {items.map(({ w, img, alt }, i) => (
           <li data-type={w.typeEn}>
-            <a class="w-card ra" href={w.href} style={`animation-delay: ${(i * 0.08).toFixed(2)}s`}>
+            <a class="w-card ra" href={w.href} style={`animation-delay: ${(Math.min(i, 12) * 0.08).toFixed(2)}s`}>
               <div style="aspect-ratio: 1 / 1; overflow: hidden; background: #D6D4CD">
-                <img class="w-ph" src={img.src} srcset={img.srcset} sizes="(max-width: 760px) 100vw, (max-width: 1400px) 45vw, 33vw" alt={alt} loading="lazy" decoding="async" />
+                <img class="w-ph" src={img.m} alt={alt} loading="lazy" decoding="async" width="800" height="800" />
               </div>
               <div style="display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 12px">
                 <span class="en" style="font-size: 14px; color: #5B6165">{w.no}</span>
@@ -137,7 +131,8 @@ const filters = [
     });
     pvs.forEach((img, i) => {
       const on = i === active;
-      if (on) img.loading = 'eager';
+      // 預覽圖只在滑到那一列時才下載
+      if (on && !img.getAttribute('src')) img.src = img.dataset.src || '';
       img.style.opacity = on ? '1' : '0';
       img.style.transform = on ? 'scale(1)' : 'scale(1.06)';
       img.alt = on ? img.dataset.alt || '' : '';
@@ -147,15 +142,17 @@ const filters = [
 
   function render() {
     const vis = visible();
-    rowLis.forEach((li, i) => (li.hidden = !vis.includes(i)));
-    cardLis.forEach((li, i) => (li.hidden = !vis.includes(i)));
+    const shown = new Set(vis);
+    rowLis.forEach((li, i) => (li.hidden = !shown.has(i)));
+    cardLis.forEach((li, i) => (li.hidden = !shown.has(i)));
     // 圖庫卡片依序上移淡入（重新播放動畫：在兩組同樣的 keyframes 之間切換）
     const cls = run % 2 ? 'rb' : 'ra';
     let k = 0;
     cards.forEach((c, i) => {
       c.classList.remove('ra', 'rb');
       c.classList.add(cls);
-      if (vis.includes(i)) c.style.animationDelay = (k++ * 0.08).toFixed(2) + 's';
+      // 只有最前面 12 張依序延遲，後面的（捲動才看得到）直接一起出現
+      if (shown.has(i)) c.style.animationDelay = (Math.min(k++, 12) * 0.08).toFixed(2) + 's';
     });
     empty.hidden = vis.length > 0;
     list.hidden = view !== 'list' || vis.length === 0;

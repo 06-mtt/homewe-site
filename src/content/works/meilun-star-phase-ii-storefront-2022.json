@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Meilun Star Phase II Storefront",
+  "zh": "美崙之星二期店面",
+  "date": "2022-06-21",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2022",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1688
+    },
+    {
+      "file": "02",
+      "s": 1688
+    },
+    {
+      "file": "03",
+      "s": 1688
+    },
+    {
+      "file": "04",
+      "s": 1688
+    }
+  ]
+}

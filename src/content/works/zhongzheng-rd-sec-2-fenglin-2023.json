@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Zhongzheng Rd. Sec. 2, Fenglin",
+  "zh": "鳳林中正路二段",
+  "date": "2023-11-07",
+  "type": "residential",
+  "location": "鳳林鎮",
+  "yearLabel": "2023",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1587
+    },
+    {
+      "file": "02",
+      "s": 1587
+    },
+    {
+      "file": "03",
+      "s": 1587
+    },
+    {
+      "file": "04",
+      "s": 1587
+    }
+  ]
+}

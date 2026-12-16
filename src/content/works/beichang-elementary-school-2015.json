@@ -1,0 +1,41 @@
+{
+  "draft": false,
+  "en": "Beichang Elementary School",
+  "zh": "北昌國小",
+  "date": "2015",
+  "type": "commercial",
+  "location": "吉安鄉",
+  "yearLabel": "2015",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 768
+    },
+    {
+      "file": "02",
+      "s": 768
+    },
+    {
+      "file": "03",
+      "s": 768
+    },
+    {
+      "file": "04",
+      "s": 768
+    },
+    {
+      "file": "05",
+      "s": 768
+    },
+    {
+      "file": "06",
+      "s": 768
+    },
+    {
+      "file": "07",
+      "s": 768
+    }
+  ]
+}

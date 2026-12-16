@@ -1,0 +1,17 @@
+{
+  "draft": false,
+  "en": "Zhushangyi",
+  "zh": "鑄上逸",
+  "date": "2020-03-28",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2020",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1440
+    }
+  ]
+}

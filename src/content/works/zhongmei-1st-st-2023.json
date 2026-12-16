@@ -1,0 +1,33 @@
+{
+  "draft": false,
+  "en": "Zhongmei 1st St.",
+  "zh": "中美一街",
+  "date": "2023-11-01",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2023",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1130
+    },
+    {
+      "file": "02",
+      "s": 1130
+    },
+    {
+      "file": "03",
+      "s": 1130
+    },
+    {
+      "file": "04",
+      "s": 1130
+    },
+    {
+      "file": "05",
+      "s": 1130
+    }
+  ]
+}

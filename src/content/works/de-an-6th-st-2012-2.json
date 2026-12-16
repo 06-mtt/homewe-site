@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "De'an 6th St.",
+  "zh": "德安六街",
+  "date": "2012",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2012",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 398
+    },
+    {
+      "file": "02",
+      "s": 374
+    },
+    {
+      "file": "03",
+      "s": 528
+    },
+    {
+      "file": "04",
+      "s": 545
+    }
+  ]
+}

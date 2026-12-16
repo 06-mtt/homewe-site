@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Minyou 5th St., Jialin",
+  "zh": "佳林村民有五街",
+  "date": "2020-03-16",
+  "type": "residential",
+  "location": "新城鄉",
+  "yearLabel": "2020",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1688
+    },
+    {
+      "file": "02",
+      "s": 1688
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "NDHU Affiliated Elementary School",
+  "zh": "華大附小",
+  "date": "2009-03-13",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2009",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    },
+    {
+      "file": "03",
+      "s": 425
+    },
+    {
+      "file": "04",
+      "s": 425
+    }
+  ]
+}

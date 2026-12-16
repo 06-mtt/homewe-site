@@ -1,0 +1,33 @@
+{
+  "draft": false,
+  "en": "Xiangyouxiang Foods",
+  "zh": "香又香食品",
+  "date": "2013-07-30",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2013",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1326
+    },
+    {
+      "file": "02",
+      "s": 1326
+    },
+    {
+      "file": "03",
+      "s": 1326
+    },
+    {
+      "file": "04",
+      "s": 1326
+    },
+    {
+      "file": "05",
+      "s": 1326
+    }
+  ]
+}

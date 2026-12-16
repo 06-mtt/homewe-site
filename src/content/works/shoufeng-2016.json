@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Shoufeng",
+  "zh": "壽豐",
+  "date": "2016",
+  "type": "residential",
+  "location": "壽豐鄉",
+  "yearLabel": "2016",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 616
+    },
+    {
+      "file": "02",
+      "s": 616
+    }
+  ]
+}

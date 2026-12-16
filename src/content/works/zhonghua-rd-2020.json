@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Zhonghua Rd.",
+  "zh": "中華路",
+  "date": "2020",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2020",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1697
+    },
+    {
+      "file": "02",
+      "s": 1697
+    }
+  ]
+}

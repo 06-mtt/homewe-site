@@ -1,0 +1,45 @@
+{
+  "draft": false,
+  "en": "Guofu 1st St.",
+  "zh": "國富一街",
+  "date": "2017-01-11",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2017",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    },
+    {
+      "file": "04",
+      "s": 545
+    },
+    {
+      "file": "05",
+      "s": 545
+    },
+    {
+      "file": "06",
+      "s": 545
+    },
+    {
+      "file": "07",
+      "s": 545
+    },
+    {
+      "file": "08",
+      "s": 545
+    }
+  ]
+}

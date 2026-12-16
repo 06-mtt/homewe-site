@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Huadao Rd.",
+  "zh": "化道路",
+  "date": "2022",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2022",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1688
+    },
+    {
+      "file": "02",
+      "s": 1688
+    }
+  ]
+}

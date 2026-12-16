@@ -2,7 +2,7 @@
 import { url } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
-import { getWorks, photoMeta, photoAlt, responsive, single, type Work } from '../../lib/works';
+import { getWorks, photoSrc, photoAlt, type Work } from '../../lib/works';
 
 export async function getStaticPaths() {
   const works = await getWorks();
@@ -21,15 +21,10 @@ interface Props {
 const { work, prev, next } = Astro.props;
 const d = work.data;
 
-const shots = await Promise.all(
-  d.photos.map(async (p, k) => {
-    const meta = photoMeta(work.slug, p.file);
-    const main = await responsive(meta, [800, 1400, 2000]);
-    const full = await single(meta, 2000, 86);
-    const thumb = await single(meta, 160, 75);
-    return { ...main, full, thumb, alt: photoAlt(work, p.alt), label: `顯示第 ${k + 1} 張` };
-  }),
-);
+const shots = d.photos.map((p, k) => {
+  const u = photoSrc(work.slug, p);
+  return { src: u.m, srcset: u.srcset, full: u.l, thumb: u.t, alt: photoAlt(work, p.alt), label: `顯示第 ${k + 1} 張` };
+});
 const typeLabel = d.typeLabel || work.typeZh;
 const yearZh = d.yearField === 'Completed' ? '完工' : '年份';
 const fields = [
@@ -37,7 +32,7 @@ const fields = [
   { en: 'Type', zh: '類型', val: typeLabel },
   { en: 'Scope', zh: '範圍', val: d.scope },
   { en: d.yearField, zh: yearZh, val: d.yearLabel },
-];
+].filter((f) => f.val);
 const near = [
   prev && { w: prev, en: 'Previous project', zh: '上一個作品', arrow: true },
   next && { w: next, en: 'Next project', zh: '下一個作品', arrow: false },
@@ -46,7 +41,7 @@ const sizes = '(max-width: 760px) 100vw, 600px';
 ---
 <Base
   title={`${d.zh} ${d.en}`}
-  description={`${d.zh}（${d.en}）｜${d.location}・${typeLabel}・${d.scope}。宏暐設計作品。`}
+  description={`${d.zh}（${d.en}）｜${[d.location, typeLabel, d.scope, d.yearLabel].filter(Boolean).join('・')}。宏暐設計作品。`}
   rootClass="p-dark"
   bodyBg="#1E2224"
   rootStyle="width: 100%; min-height: 100vh; box-sizing: border-box; background: #E4E3DE; color: #22272A; display: flex; flex-direction: column; font-family: 'Chiron Hei HK', sans-serif; font-weight: 300"

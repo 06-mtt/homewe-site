@@ -1,0 +1,17 @@
+{
+  "draft": false,
+  "en": "Nanpu 13th St.",
+  "zh": "南埔十三街",
+  "date": "2020-02-10",
+  "type": "residential",
+  "location": "吉安鄉",
+  "yearLabel": "2020",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1277
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Jiali 3rd St.",
+  "zh": "嘉里三街",
+  "date": "2019",
+  "type": "residential",
+  "location": "新城鄉",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1095
+    },
+    {
+      "file": "02",
+      "s": 1095
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "draft": false,
+  "en": "Yuli Ren'ai",
+  "zh": "玉里仁愛",
+  "date": "2010-05-15",
+  "type": "residential",
+  "location": "玉里鎮",
+  "yearLabel": "2010",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    },
+    {
+      "file": "03",
+      "s": 425
+    },
+    {
+      "file": "04",
+      "s": 425
+    },
+    {
+      "file": "05",
+      "s": 425
+    },
+    {
+      "file": "06",
+      "s": 425
+    }
+  ]
+}

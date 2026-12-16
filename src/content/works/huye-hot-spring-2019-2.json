@@ -1,0 +1,53 @@
+{
+  "draft": false,
+  "en": "Huye Hot Spring",
+  "zh": "虎爺溫泉",
+  "date": "2019-08-31",
+  "type": "commercial",
+  "location": "花蓮",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1129
+    },
+    {
+      "file": "02",
+      "s": 1129
+    },
+    {
+      "file": "03",
+      "s": 1129
+    },
+    {
+      "file": "04",
+      "s": 1129
+    },
+    {
+      "file": "05",
+      "s": 1129
+    },
+    {
+      "file": "06",
+      "s": 1164
+    },
+    {
+      "file": "07",
+      "s": 1164
+    },
+    {
+      "file": "08",
+      "s": 1164
+    },
+    {
+      "file": "09",
+      "s": 1164
+    },
+    {
+      "file": "10",
+      "s": 1164
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "draft": false,
+  "en": "Rongzheng St.",
+  "zh": "榮正街",
+  "date": "2015",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2015",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    },
+    {
+      "file": "04",
+      "s": 545
+    },
+    {
+      "file": "05",
+      "s": 545
+    },
+    {
+      "file": "06",
+      "s": 616
+    },
+    {
+      "file": "07",
+      "s": 616
+    },
+    {
+      "file": "08",
+      "s": 616
+    },
+    {
+      "file": "09",
+      "s": 616
+    }
+  ]
+}

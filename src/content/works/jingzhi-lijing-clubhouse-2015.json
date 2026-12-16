@@ -1,0 +1,33 @@
+{
+  "draft": false,
+  "en": "Jingzhi Lijing Clubhouse",
+  "zh": "晶緻麗景會館",
+  "date": "2015",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2015",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 481
+    },
+    {
+      "file": "02",
+      "s": 481
+    },
+    {
+      "file": "03",
+      "s": 481
+    },
+    {
+      "file": "04",
+      "s": 481
+    },
+    {
+      "file": "05",
+      "s": 481
+    }
+  ]
+}

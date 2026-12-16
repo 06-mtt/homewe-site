@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "LUXGEN Showroom",
+  "zh": "LUXGEN",
+  "date": "2011",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2011",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    }
+  ]
+}

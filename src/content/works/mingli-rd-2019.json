@@ -1,0 +1,17 @@
+{
+  "draft": false,
+  "en": "Mingli Rd.",
+  "zh": "明禮路",
+  "date": "2019-11-20",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1489
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "draft": false,
+  "en": "Huadao Rd.",
+  "zh": "化道路",
+  "date": "2021",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2021",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1587
+    },
+    {
+      "file": "02",
+      "s": 1587
+    },
+    {
+      "file": "03",
+      "s": 1587
+    },
+    {
+      "file": "04",
+      "s": 1587
+    },
+    {
+      "file": "05",
+      "s": 1587
+    }
+  ]
+}

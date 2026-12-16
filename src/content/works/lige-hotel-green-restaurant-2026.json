@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Lige Hotel Green Restaurant",
+  "zh": "麗格飯店綠映餐廳",
+  "date": "2026",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2026",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1688
+    },
+    {
+      "file": "02",
+      "s": 1688
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "draft": false,
+  "en": "Zhongyong Rd., Yuli",
+  "zh": "玉里忠勇路",
+  "date": "2012-11-02",
+  "type": "residential",
+  "location": "玉里鎮",
+  "yearLabel": "2012",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 2816
+    },
+    {
+      "file": "02",
+      "s": 1355
+    },
+    {
+      "file": "03",
+      "s": 1356
+    },
+    {
+      "file": "04",
+      "s": 545
+    },
+    {
+      "file": "05",
+      "s": 362
+    },
+    {
+      "file": "06",
+      "s": 528
+    },
+    {
+      "file": "07",
+      "s": 545
+    },
+    {
+      "file": "08",
+      "s": 481
+    },
+    {
+      "file": "09",
+      "s": 545
+    },
+    {
+      "file": "10",
+      "s": 528
+    },
+    {
+      "file": "11",
+      "s": 545
+    },
+    {
+      "file": "12",
+      "s": 545
+    }
+  ]
+}

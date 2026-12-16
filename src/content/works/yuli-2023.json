@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Yuli",
+  "zh": "玉里",
+  "date": "2023-08-18",
+  "type": "residential",
+  "location": "玉里鎮",
+  "yearLabel": "2023",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 2184
+    },
+    {
+      "file": "02",
+      "s": 2184
+    },
+    {
+      "file": "03",
+      "s": 1875
+    },
+    {
+      "file": "04",
+      "s": 1875
+    }
+  ]
+}

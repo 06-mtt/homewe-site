@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Breakfast Shop",
+  "zh": "早餐店",
+  "date": "2017",
+  "type": "commercial",
+  "location": "花蓮",
+  "yearLabel": "2017",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    }
+  ]
+}

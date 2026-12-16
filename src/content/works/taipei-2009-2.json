@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Taipei",
+  "zh": "台北",
+  "date": "2009-09-23",
+  "type": "residential",
+  "location": "台北市",
+  "yearLabel": "2009",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    },
+    {
+      "file": "03",
+      "s": 425
+    },
+    {
+      "file": "04",
+      "s": 425
+    }
+  ]
+}

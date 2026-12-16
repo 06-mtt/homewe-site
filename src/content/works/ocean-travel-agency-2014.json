@@ -1,0 +1,33 @@
+{
+  "draft": false,
+  "en": "Ocean Travel Agency",
+  "zh": "海洋旅行社",
+  "date": "2014",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2014",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 496
+    },
+    {
+      "file": "02",
+      "s": 496
+    },
+    {
+      "file": "03",
+      "s": 496
+    },
+    {
+      "file": "04",
+      "s": 496
+    },
+    {
+      "file": "05",
+      "s": 496
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Shoufeng",
+  "zh": "壽豐",
+  "date": "2022",
+  "type": "residential",
+  "location": "壽豐鄉",
+  "yearLabel": "2022",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1688
+    },
+    {
+      "file": "02",
+      "s": 1688
+    },
+    {
+      "file": "03",
+      "s": 1688
+    },
+    {
+      "file": "04",
+      "s": 1688
+    }
+  ]
+}

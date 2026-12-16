@@ -1,0 +1,37 @@
+{
+  "draft": false,
+  "en": "Jianguo St., Yuli",
+  "zh": "玉里建國街",
+  "date": "2022-05-03",
+  "type": "residential",
+  "location": "玉里鎮",
+  "yearLabel": "2022",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1440
+    },
+    {
+      "file": "02",
+      "s": 1440
+    },
+    {
+      "file": "03",
+      "s": 2737
+    },
+    {
+      "file": "04",
+      "s": 1440
+    },
+    {
+      "file": "05",
+      "s": 1440
+    },
+    {
+      "file": "06",
+      "s": 1440
+    }
+  ]
+}

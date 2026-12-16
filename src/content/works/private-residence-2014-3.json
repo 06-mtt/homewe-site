@@ -1,0 +1,61 @@
+{
+  "draft": false,
+  "en": "Private Residence",
+  "zh": "私人住宅",
+  "date": "2014",
+  "type": "residential",
+  "location": "花蓮",
+  "yearLabel": "2014",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    },
+    {
+      "file": "04",
+      "s": 545
+    },
+    {
+      "file": "05",
+      "s": 438
+    },
+    {
+      "file": "06",
+      "s": 545
+    },
+    {
+      "file": "07",
+      "s": 528
+    },
+    {
+      "file": "08",
+      "s": 545
+    },
+    {
+      "file": "09",
+      "s": 545
+    },
+    {
+      "file": "10",
+      "s": 963
+    },
+    {
+      "file": "11",
+      "s": 963
+    },
+    {
+      "file": "12",
+      "s": 963
+    }
+  ]
+}

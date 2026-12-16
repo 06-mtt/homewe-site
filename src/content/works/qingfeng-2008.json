@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Qingfeng",
+  "zh": "慶豐",
+  "date": "2008-10-03",
+  "type": "residential",
+  "location": "吉安鄉",
+  "yearLabel": "2008",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    },
+    {
+      "file": "03",
+      "s": 425
+    }
+  ]
+}

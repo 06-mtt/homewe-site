@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Linsen Rd.",
+  "zh": "林森路",
+  "date": "2018-07-07",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2018",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1095
+    },
+    {
+      "file": "02",
+      "s": 1095
+    },
+    {
+      "file": "03",
+      "s": 1095
+    }
+  ]
+}

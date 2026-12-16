@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Fuxing St., Beipu",
+  "zh": "北埔復興街",
+  "date": "2021-04-02",
+  "type": "residential",
+  "location": "新城鄉",
+  "yearLabel": "2021",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1440
+    },
+    {
+      "file": "02",
+      "s": 1440
+    }
+  ]
+}

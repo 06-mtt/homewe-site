@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Yonghua 2nd St.",
+  "zh": "永華二街",
+  "date": "2016",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2016",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    },
+    {
+      "file": "04",
+      "s": 545
+    }
+  ]
+}

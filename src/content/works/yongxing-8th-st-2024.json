@@ -1,0 +1,33 @@
+{
+  "draft": false,
+  "en": "Yongxing 8th St.",
+  "zh": "永興八街",
+  "date": "2024",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2024",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1688
+    },
+    {
+      "file": "02",
+      "s": 1688
+    },
+    {
+      "file": "03",
+      "s": 1688
+    },
+    {
+      "file": "04",
+      "s": 1688
+    },
+    {
+      "file": "05",
+      "s": 1688
+    }
+  ]
+}

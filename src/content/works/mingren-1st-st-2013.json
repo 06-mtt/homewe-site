@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "Mingren 1st St.",
+  "zh": "明仁一街",
+  "date": "2013",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2013",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1326
+    },
+    {
+      "file": "02",
+      "s": 3055
+    },
+    {
+      "file": "03",
+      "s": 1326
+    }
+  ]
+}

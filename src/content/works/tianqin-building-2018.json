@@ -1,0 +1,17 @@
+{
+  "draft": false,
+  "en": "Tianqin Building",
+  "zh": "天琴大樓",
+  "date": "2018",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2018",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    }
+  ]
+}

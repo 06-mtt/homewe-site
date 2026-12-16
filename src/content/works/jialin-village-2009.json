@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Jialin Village",
+  "zh": "佳林村",
+  "date": "2009-09-30",
+  "type": "residential",
+  "location": "新城鄉",
+  "yearLabel": "2009",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    }
+  ]
+}

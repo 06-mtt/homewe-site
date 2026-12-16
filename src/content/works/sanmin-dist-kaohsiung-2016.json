@@ -1,0 +1,57 @@
+{
+  "draft": false,
+  "en": "Sanmin Dist., Kaohsiung",
+  "zh": "高雄三民區",
+  "date": "2016-08-10",
+  "type": "residential",
+  "location": "高雄市",
+  "yearLabel": "2016",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 655
+    },
+    {
+      "file": "03",
+      "s": 655
+    },
+    {
+      "file": "04",
+      "s": 655
+    },
+    {
+      "file": "05",
+      "s": 655
+    },
+    {
+      "file": "06",
+      "s": 655
+    },
+    {
+      "file": "07",
+      "s": 545
+    },
+    {
+      "file": "08",
+      "s": 545
+    },
+    {
+      "file": "09",
+      "s": 655
+    },
+    {
+      "file": "10",
+      "s": 655
+    },
+    {
+      "file": "11",
+      "s": 655
+    }
+  ]
+}

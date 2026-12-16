@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Yongxing 6th St.",
+  "zh": "永興六街",
+  "date": "2017",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2017",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 771
+    },
+    {
+      "file": "02",
+      "s": 771
+    }
+  ]
+}

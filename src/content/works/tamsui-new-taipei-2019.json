@@ -1,0 +1,45 @@
+{
+  "draft": false,
+  "en": "Tamsui, New Taipei",
+  "zh": "新北淡水",
+  "date": "2019",
+  "type": "residential",
+  "location": "新北市",
+  "yearLabel": "2019",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1444
+    },
+    {
+      "file": "02",
+      "s": 1444
+    },
+    {
+      "file": "03",
+      "s": 1444
+    },
+    {
+      "file": "04",
+      "s": 1444
+    },
+    {
+      "file": "05",
+      "s": 1444
+    },
+    {
+      "file": "06",
+      "s": 1444
+    },
+    {
+      "file": "07",
+      "s": 1444
+    },
+    {
+      "file": "08",
+      "s": 1444
+    }
+  ]
+}

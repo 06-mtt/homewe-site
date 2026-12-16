@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Guangfeng St.",
+  "zh": "廣豐街",
+  "date": "2013-01-04",
+  "type": "residential",
+  "location": "花蓮市",
+  "yearLabel": "2013",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 2673
+    },
+    {
+      "file": "02",
+      "s": 2673
+    },
+    {
+      "file": "03",
+      "s": 2673
+    },
+    {
+      "file": "04",
+      "s": 2673
+    }
+  ]
+}

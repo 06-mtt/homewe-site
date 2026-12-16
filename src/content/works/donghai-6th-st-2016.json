@@ -1,0 +1,33 @@
+{
+  "draft": false,
+  "en": "Donghai 6th St.",
+  "zh": "東海六街",
+  "date": "2016",
+  "type": "residential",
+  "location": "吉安鄉",
+  "yearLabel": "2016",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    },
+    {
+      "file": "04",
+      "s": 545
+    },
+    {
+      "file": "05",
+      "s": 545
+    }
+  ]
+}

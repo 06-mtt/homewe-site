@@ -1,0 +1,25 @@
+{
+  "draft": false,
+  "en": "NDHU Suxintun",
+  "zh": "東華素心屯",
+  "date": "2008-08-19",
+  "type": "commercial",
+  "location": "壽豐鄉",
+  "yearLabel": "2008",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    },
+    {
+      "file": "02",
+      "s": 545
+    },
+    {
+      "file": "03",
+      "s": 545
+    }
+  ]
+}

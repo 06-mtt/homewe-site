@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Eastern Taiwan Senior Home",
+  "zh": "東區老人之家",
+  "date": "2010-03-05",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2010",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    }
+  ]
+}

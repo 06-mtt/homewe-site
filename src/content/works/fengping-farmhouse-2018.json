@@ -1,0 +1,17 @@
+{
+  "draft": false,
+  "en": "Fengping Farmhouse",
+  "zh": "豐坪農舍",
+  "date": "2018-03-17",
+  "type": "residential",
+  "location": "花蓮",
+  "yearLabel": "2018",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 545
+    }
+  ]
+}

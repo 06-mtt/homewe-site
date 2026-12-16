@@ -1,0 +1,61 @@
+{
+  "draft": false,
+  "en": "Ruixiong Hot Spring",
+  "zh": "瑞雄溫泉",
+  "date": "2011",
+  "type": "commercial",
+  "location": "瑞穗鄉",
+  "yearLabel": "2011",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 768
+    },
+    {
+      "file": "02",
+      "s": 768
+    },
+    {
+      "file": "03",
+      "s": 768
+    },
+    {
+      "file": "04",
+      "s": 768
+    },
+    {
+      "file": "05",
+      "s": 768
+    },
+    {
+      "file": "06",
+      "s": 768
+    },
+    {
+      "file": "07",
+      "s": 768
+    },
+    {
+      "file": "08",
+      "s": 768
+    },
+    {
+      "file": "09",
+      "s": 768
+    },
+    {
+      "file": "10",
+      "s": 768
+    },
+    {
+      "file": "11",
+      "s": 768
+    },
+    {
+      "file": "12",
+      "s": 768
+    }
+  ]
+}

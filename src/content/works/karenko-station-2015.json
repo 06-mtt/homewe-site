@@ -1,0 +1,21 @@
+{
+  "draft": false,
+  "en": "Karenko Station",
+  "zh": "花蓮港驛",
+  "date": "2015-06-05",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2015",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 711
+    },
+    {
+      "file": "02",
+      "s": 711
+    }
+  ]
+}

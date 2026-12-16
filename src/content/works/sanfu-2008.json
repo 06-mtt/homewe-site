@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Sanfu",
+  "zh": "三福",
+  "date": "2008",
+  "type": "residential",
+  "location": "花蓮",
+  "yearLabel": "2008",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 425
+    },
+    {
+      "file": "02",
+      "s": 425
+    },
+    {
+      "file": "03",
+      "s": 425
+    },
+    {
+      "file": "04",
+      "s": 682
+    }
+  ]
+}

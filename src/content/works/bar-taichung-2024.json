@@ -1,0 +1,57 @@
+{
+  "draft": false,
+  "en": "Bar, Taichung",
+  "zh": "台中酒吧",
+  "date": "2024",
+  "type": "commercial",
+  "location": "台中市",
+  "yearLabel": "2024",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 711
+    },
+    {
+      "file": "02",
+      "s": 711
+    },
+    {
+      "file": "03",
+      "s": 711
+    },
+    {
+      "file": "04",
+      "s": 711
+    },
+    {
+      "file": "05",
+      "s": 711
+    },
+    {
+      "file": "06",
+      "s": 711
+    },
+    {
+      "file": "07",
+      "s": 711
+    },
+    {
+      "file": "08",
+      "s": 711
+    },
+    {
+      "file": "09",
+      "s": 711
+    },
+    {
+      "file": "10",
+      "s": 711
+    },
+    {
+      "file": "11",
+      "s": 711
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "draft": false,
+  "en": "Mingli Elementary School",
+  "zh": "明禮國小",
+  "date": "2018-09-22",
+  "type": "commercial",
+  "location": "花蓮市",
+  "yearLabel": "2018",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1095
+    },
+    {
+      "file": "02",
+      "s": 1095
+    },
+    {
+      "file": "03",
+      "s": 1095
+    },
+    {
+      "file": "04",
+      "s": 1095
+    },
+    {
+      "file": "05",
+      "s": 1095
+    },
+    {
+      "file": "06",
+      "s": 1095
+    },
+    {
+      "file": "07",
+      "s": 1095
+    }
+  ]
+}

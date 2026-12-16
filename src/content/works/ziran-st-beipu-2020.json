@@ -1,0 +1,29 @@
+{
+  "draft": false,
+  "en": "Ziran St., Beipu",
+  "zh": "北埔自然街",
+  "date": "2020-02-13",
+  "type": "residential",
+  "location": "新城鄉",
+  "yearLabel": "2020",
+  "yearField": "Year",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01",
+      "s": 1440
+    },
+    {
+      "file": "02",
+      "s": 1440
+    },
+    {
+      "file": "03",
+      "s": 1440
+    },
+    {
+      "file": "04",
+      "s": 1440
+    }
+  ]
+}
