@@ -140,12 +140,37 @@ const slides = await Promise.all(
     pauseBtn.setAttribute('aria-label', userPaused ? '繼續播放輪播 Play' : '暫停輪播 Pause');
     sync();
   });
-  photo.addEventListener('mouseenter', () => {
+  // 只算真正的滑鼠（手機點一下也會觸發 mouseenter，之前會讓輪播一直停住）
+  photo.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse') return;
     hovering = true;
     sync();
   });
-  photo.addEventListener('mouseleave', () => {
+  photo.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
     hovering = false;
+    sync();
+  });
+  // 手機：在照片上左右滑動切換上一張／下一張
+  let tx: number | null = null;
+  let ty = 0;
+  photo.addEventListener(
+    'touchstart',
+    (e) => {
+      const t = e.touches[0];
+      tx = e.touches.length === 1 && t ? t.clientX : null;
+      ty = t ? t.clientY : 0;
+    },
+    { passive: true },
+  );
+  photo.addEventListener('touchend', (e) => {
+    const t = e.changedTouches[0];
+    if (tx == null || !t || n < 2) return;
+    const dx = t.clientX - tx;
+    const dy = t.clientY - ty;
+    tx = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    show((s + (dx < 0 ? 1 : n - 1)) % n);
     sync();
   });
   photo.addEventListener('focusin', (e) => {
@@ -194,15 +219,28 @@ const slides = await Promise.all(
   .i-dot span{display:block;width:100%;height:2px;background:rgba(228,227,222,.45);transition:background .3s ease}
   .i-dot[aria-pressed="true"] span{background:#C9A27E}
   .i-item .en{transition:color .3s ease}
-  .i-item:hover .en,.i-item:focus-visible .en{color:#6B4F3B}
+  .i-item:focus-visible .en{color:#6B4F3B}
   .i-mark{display:inline-block;width:0;height:1px;background:#7A5C45;transition:width .4s ease;align-self:center}
-  .i-item:hover .i-mark,.i-item:focus-visible .i-mark{width:28px}
+  .i-item:focus-visible .i-mark{width:28px}
+  /* 滑過效果只給滑鼠（手機點過後不會卡在滑過的樣子） */
+  @media (hover:hover){.i-item:hover .en{color:#6B4F3B}.i-item:hover .i-mark{width:28px}}
   @media (prefers-reduced-motion:reduce){.i-slide,.i-mark,.i-item .en{transition:none}.i-pause{display:none}}
+  /* 手機：照片在上、名稱與選單在下，整頁剛好一個畫面高（照片自動填滿剩下的高度）；
+     Logo 與公司名稱改成橫排，省下高度給照片 */
   @media (max-width:760px){
-  .i-root{height:auto!important;min-height:100vh!important;min-height:100dvh!important}
-  .i-photo{order:-1;flex:1 1 100%!important;height:56vh;min-height:320px!important}
-  .i-left{flex:1 1 100%!important;padding:32px 24px 32px!important;gap:32px!important}
-  .i-dots{right:12px!important;bottom:auto!important;top:4px}
+  .i-root{height:auto!important;min-height:100vh!important;min-height:100dvh!important;flex-direction:column!important;flex-wrap:nowrap!important}
+  .i-photo{order:-1;flex:1 1 auto!important;height:auto;min-height:max(260px,40vh)!important}
+  .i-photo::before{content:"";position:absolute;left:0;right:0;top:0;z-index:1;height:72px;background:linear-gradient(rgba(20,22,24,.38),rgba(20,22,24,0));pointer-events:none}
+  .i-dots{z-index:2;right:12px!important;bottom:auto!important;top:4px}
+  .i-left{flex:none!important;justify-content:flex-start!important;padding:24px 24px 20px!important;gap:20px!important}
+  .i-title{display:grid!important;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:6px 16px!important}
+  .i-logo{grid-row:1 / span 2;width:56px!important;margin:0!important}
+  .i-title-en{align-self:end;font-size:17px!important;white-space:normal!important}
+  .i-title-zh{align-self:start;font-size:15px!important}
+  .i-item{padding:10px 0!important}
+  .i-mark{display:none!important}
+  .i-item-en{font-size:28px!important}
+  .i-copy{font-size:12px!important}
   }
   /* ---- 版面（原本寫在各元素 style 屬性上） ---- */
   .i-root{position:relative;overflow:hidden;height:100vh;height:100dvh;min-height:700px;flex-direction:row;flex-wrap:wrap}

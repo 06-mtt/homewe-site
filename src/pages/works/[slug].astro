@@ -390,7 +390,7 @@ const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
   .p-main.is-on{opacity:1;pointer-events:auto}
   @media (prefers-reduced-motion:reduce){.p-thumb,.p-main{transition:none}}
   .p-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:rgba(228,227,222,.82);color:#22272A;cursor:pointer;opacity:.85;transition:opacity .3s ease}
-  .p-arrow:hover{opacity:1}
+  @media (hover:hover){.p-arrow:hover{opacity:1}}
   .p-main{cursor:zoom-in}
   .p-lb{position:fixed;inset:0;z-index:50;color:#E4E3DE;display:flex;flex-direction:column;outline:none}
   .p-lb::before{content:"";position:absolute;inset:0;background:rgba(20,22,24,.96)}
@@ -424,7 +424,11 @@ const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
   @media (max-width:760px){
   .p-info{flex:1 1 100%!important;padding:24px 20px 8px!important;border-right:0!important;gap:24px!important}
   .p-info h1 .en{font-size:32px!important}
-  .p-dl{grid-template-columns:3.4em minmax(0,1fr)!important}
+  /* 標籤欄寬度依最長的標籤（例：預計完工），不會斷成兩行 */
+  .p-dl{grid-template-columns:max-content minmax(0,1fr)!important;gap:12px 20px!important}
+  .p-back{min-height:44px;box-sizing:border-box}
+  .p-near-name{flex-wrap:wrap;row-gap:4px}
+  .p-near{padding-bottom:4px}
   .p-dl dt{grid-template-columns:auto!important}
   .p-dl .dt-en{display:none}
   .p-photos{flex:1 1 100%!important;padding:8px 20px 48px!important}

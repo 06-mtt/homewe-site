@@ -11,7 +11,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* 選單按鈕與全螢幕選單 */
 .menu-btn{display:flex;align-items:center;gap:12px;min-height:44px;background:transparent;border:0;padding:0;font:inherit;color:#22272A;cursor:pointer}
 .menu-btn svg{transition:transform .4s ease}
-.menu-btn:hover svg{transform:translateX(-4px)}
+@media (hover:hover){.menu-btn:hover svg{transform:translateX(-4px)}}
 .menu-ov{animation:menu-in .45s ease both}
 .menu-ov[hidden]{display:none!important}
 .menu-item{display:grid;grid-template-columns:minmax(0,1fr);align-items:baseline;gap:8px 32px;padding:22px 0;border-bottom:1px solid rgba(34,39,42,.08);text-decoration:none;color:#5B6165;opacity:0;animation:menu-item .7s cubic-bezier(.2,.7,.2,1) forwards;transition:color .3s ease}
@@ -26,6 +26,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .menu-ov{padding-inline:20px!important}
 .menu-item{padding:18px 0!important}
 .menu-item .en{font-size:28px!important}
+.hd-home{min-height:44px}
 }
 a:hover{color:#6B4F3B}
 .menu-ov{background:#1E2224!important;color:#E4E3DE!important}
@@ -80,3 +81,13 @@ a:hover{color:#6B4F3B}
 .pg-title{margin:0;display:flex;align-items:baseline;gap:18px;font-weight:400}
 .pg-title-en{font-size:50px;line-height:1}
 .pg-title-zh{font-size:15px;letter-spacing:0.42em}
+
+/* ===== 手機與觸控 ===== */
+/* 點擊時不顯示系統的灰色色塊，改成按下時稍微變淡 */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (hover:none){
+a:active,button:active{opacity:.6;transition:opacity 0s}
+}
+/* 選單開啟時，背後的頁面不會跟著捲動 */
+html:has(.menu-ov:not([hidden])){overflow:hidden}
+.menu-ov{overscroll-behavior:contain}

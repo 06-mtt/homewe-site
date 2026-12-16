@@ -166,7 +166,8 @@ const mapLink = COMPANY.address ? 'https://www.google.com/maps/search/?api=1&que
   .ct-field input:focus,.ct-field textarea:focus{border-bottom-color:#22272A}
   .ct-field textarea{resize:vertical;min-height:120px;line-height:1.8}
   .ct-send{align-self:flex-start;display:flex;align-items:baseline;gap:10px;font:inherit;min-height:48px;padding:12px 44px;background:#22272A;color:#E4E3DE;border:0;cursor:pointer;transition:background .3s ease}
-  .ct-send:hover{background:#000000}
+  @media (hover:hover){.ct-send:hover{background:#000000}}
+  .ct-send:active{background:#000000}
   .ct-send:disabled{opacity:.5;cursor:wait}
   #ct-form[hidden],#ct-sent[hidden]{display:none!important}
   @media (max-width:760px){
@@ -174,6 +175,17 @@ const mapLink = COMPANY.address ? 'https://www.google.com/maps/search/?api=1&que
   .ct-main h1 .en{font-size:40px!important}
   .ct-body{height:auto!important}
   .ct-map-box{aspect-ratio:4/3!important;min-height:0!important}
+  .ct-map{padding-top:32px!important}
+  /* 輸入框 16px：iPhone 點輸入框時不會自動放大畫面 */
+  .ct-field input,.ct-field textarea{font-size:16px!important}
+  .ct-field input{padding:11px 0}
+  /* 聯絡資訊兩欄：地址、Email 佔整行，電話與傳真並排 */
+  .ct-info{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px!important}
+  .ct-info > div:first-child,.ct-info > div:has(.js-mail){grid-column:1 / -1}
+  /* 地址、電話、Email 連結：點擊範圍加高到 44px（版面不變） */
+  .ct-info dd a{display:inline-block;padding:13px 0;margin:-13px 0}
+  .ct-map-link{padding:13px 0;margin-top:1px!important}
+  .ct-send{width:100%;justify-content:center}
   }
   /* ---- 版面（原本寫在各元素 style 屬性上） ---- */
   .ct-main{flex:1;box-sizing:border-box;width:100%;max-width:1280px;margin:0 auto;padding:72px 80px 96px;display:flex;flex-direction:column;gap:56px}
