@@ -3,7 +3,7 @@
   "en": "Meilun Mennonite Church",
   "zh": "美崙門諾教會",
   "date": "2024",
-  "type": "commercial",
+  "type": "public",
   "location": "花蓮市",
   "yearLabel": "2024",
   "yearField": "Year",
@@ -33,5 +33,6 @@
       "file": "06",
       "s": 1688
     }
-  ]
+  ],
+  "cover": "05"
 }

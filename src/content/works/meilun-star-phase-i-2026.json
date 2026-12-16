@@ -3,7 +3,6 @@
   "en": "Meilun Star Phase I",
   "zh": "美崙之星一期",
   "date": "2026-09",
-  "note": "原名「美崙之星一期 8F-1」，依需求只顯示案名。範圍、年份是看照片判斷的，待確認。",
   "type": "residential",
   "typeLabel": "住宅空間",
   "location": "花蓮市",
@@ -11,6 +10,7 @@
   "yearLabel": "2026",
   "yearField": "Year",
   "rendering": true,
+  "series": "美崙之星",
   "photos": [
     {
       "file": "01",
@@ -109,11 +109,6 @@
     },
     {
       "file": "23",
-      "alt": "臥室",
-      "s": 1688
-    },
-    {
-      "file": "24",
       "alt": "臥室",
       "s": 1688
     },

@@ -3,11 +3,12 @@
   "en": "Hongguofu Yipin",
   "zh": "宏國福逸品",
   "date": "2023-11-30",
-  "type": "commercial",
+  "type": "architecture",
   "location": "花蓮市",
   "yearLabel": "2023",
   "yearField": "Year",
   "rendering": true,
+  "series": "宏國福逸品",
   "photos": [
     {
       "file": "02",

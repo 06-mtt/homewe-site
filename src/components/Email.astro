@@ -1,0 +1,25 @@
+---
+// 顯示公司 email，但 HTML 原始碼裡沒有完整地址（降低被垃圾信程式收集）：
+// 原始碼是「名稱<span class="js-at"></span>網域」＋編碼過的 data-m，「@」由 CSS 補上；
+// 瀏覽器執行時再換成正常文字與 mailto 連結。
+import { COMPANY } from '../site.config';
+import { encodeMail } from '../lib/mail';
+
+interface Props {
+  email?: string;
+  link?: boolean; // true：可點的 mailto 連結
+}
+const { email = COMPANY.email, link = true } = Astro.props;
+const [user, domain] = email.split('@');
+const Tag = link ? 'a' : 'span';
+---
+<Tag class="js-mail" data-m={encodeMail(email)}>{user}<span class="js-at"></span>{domain}</Tag>
+
+<script>
+  import { decodeMail } from '../lib/mail';
+  document.querySelectorAll<HTMLElement>('.js-mail[data-m]').forEach((el) => {
+    const m = decodeMail(el.dataset.m || '');
+    el.textContent = m;
+    if (el instanceof HTMLAnchorElement) el.href = 'mailto:' + m;
+  });
+</script>

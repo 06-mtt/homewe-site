@@ -8,6 +8,7 @@
   "yearLabel": "2022",
   "yearField": "Year",
   "rendering": true,
+  "series": "吉安之星",
   "photos": [
     {
       "file": "01",
@@ -89,5 +90,6 @@
       "file": "20",
       "s": 1688
     }
-  ]
+  ],
+  "cover": "07"
 }

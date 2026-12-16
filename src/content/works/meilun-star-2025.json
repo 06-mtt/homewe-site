@@ -8,6 +8,7 @@
   "yearLabel": "2025",
   "yearField": "Year",
   "rendering": true,
+  "series": "美崙之星",
   "photos": [
     {
       "file": "01",
@@ -33,5 +34,6 @@
       "file": "07",
       "s": 1688
     }
-  ]
+  ],
+  "cover": "02"
 }

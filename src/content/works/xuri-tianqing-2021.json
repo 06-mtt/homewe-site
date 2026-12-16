@@ -8,6 +8,7 @@
   "yearLabel": "2021",
   "yearField": "Year",
   "rendering": true,
+  "series": "旭日天擎",
   "photos": [
     {
       "file": "01",
@@ -81,5 +82,6 @@
       "file": "18",
       "s": 1688
     }
-  ]
+  ],
+  "cover": "02"
 }

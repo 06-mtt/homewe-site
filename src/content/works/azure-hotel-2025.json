@@ -7,7 +7,7 @@
   "location": "花蓮市",
   "yearLabel": "2025",
   "yearField": "Year",
-  "rendering": true,
+  "rendering": false,
   "photos": [
     {
       "file": "01",

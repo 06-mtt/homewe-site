@@ -6,6 +6,7 @@ export const COMPANY = {
   en: 'Homewe Interior Design',
   taxId: '16924866', // 只在聯絡頁顯示
   address: '花蓮縣吉安鄉中華路二段105之1號',
+  postalCode: '973', // 郵遞區號（只用在給搜尋引擎的公司資料）
   phone: '03-8526107',
   fax: '03-8527107',
   email: 'homewe.mail@msa.hinet.net',

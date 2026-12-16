@@ -4,10 +4,11 @@
   "zh": "虎爺溫泉",
   "date": "2020-12-25",
   "type": "commercial",
-  "location": "花蓮",
+  "location": "花蓮縣",
   "yearLabel": "2020",
   "yearField": "Year",
   "rendering": true,
+  "series": "虎爺溫泉",
   "photos": [
     {
       "file": "01",
@@ -85,5 +86,6 @@
       "file": "19",
       "s": 1440
     }
-  ]
+  ],
+  "cover": "12"
 }

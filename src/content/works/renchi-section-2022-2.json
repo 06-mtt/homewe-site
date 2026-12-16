@@ -4,7 +4,7 @@
   "zh": "仁恥段",
   "date": "2022-12-02",
   "type": "residential",
-  "location": "花蓮",
+  "location": "花蓮縣",
   "yearLabel": "2022",
   "yearField": "Year",
   "rendering": true,
@@ -57,5 +57,6 @@
       "file": "12",
       "s": 1440
     }
-  ]
+  ],
+  "cover": "06"
 }

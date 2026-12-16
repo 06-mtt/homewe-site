@@ -12,13 +12,23 @@
     },
     {
       "image": "03.jpg",
-      "work": "lixin-construction-2025",
-      "alt": "建案接待中心展示與洽談區（3D 渲染圖）"
+      "work": "lige-hotel-2026",
+      "alt": "麗格飯店親子客房，小熊造型牆與圓窗（3D 渲染圖）"
     },
     {
       "image": "04.jpg",
-      "work": "residential-lobby",
-      "alt": "集合住宅大廳落地窗（3D 渲染圖）"
+      "work": "shanhaiwan-2024",
+      "alt": "山海灣住宅客廳，橘色沙發與海景窗（3D 渲染圖）"
+    },
+    {
+      "image": "05.jpg",
+      "work": "azure-hotel-2025",
+      "alt": "藍天麗池飯店自助餐檯與用餐區（完工實景照）"
+    },
+    {
+      "image": "06.jpg",
+      "work": "private-residence-2022",
+      "alt": "私人住宅客廳與金色吊燈（3D 渲染圖）"
     }
   ]
 }

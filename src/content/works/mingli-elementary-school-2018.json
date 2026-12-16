@@ -3,7 +3,7 @@
   "en": "Mingli Elementary School",
   "zh": "明禮國小",
   "date": "2018-09-22",
-  "type": "commercial",
+  "type": "public",
   "location": "花蓮市",
   "yearLabel": "2018",
   "yearField": "Year",
@@ -37,5 +37,6 @@
       "file": "07",
       "s": 1095
     }
-  ]
+  ],
+  "cover": "03"
 }

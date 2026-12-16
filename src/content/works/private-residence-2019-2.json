@@ -4,7 +4,7 @@
   "zh": "私人住宅",
   "date": "2019-05-07",
   "type": "residential",
-  "location": "花蓮",
+  "location": "花蓮縣",
   "yearLabel": "2019",
   "yearField": "Year",
   "rendering": true,
@@ -33,5 +33,6 @@
       "file": "06",
       "s": 1358
     }
-  ]
+  ],
+  "cover": "04"
 }

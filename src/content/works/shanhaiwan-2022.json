@@ -8,6 +8,7 @@
   "yearLabel": "2022",
   "yearField": "Year",
   "rendering": true,
+  "series": "山海灣",
   "photos": [
     {
       "file": "01",
@@ -65,5 +66,6 @@
       "file": "14",
       "s": 1688
     }
-  ]
+  ],
+  "cover": "04"
 }

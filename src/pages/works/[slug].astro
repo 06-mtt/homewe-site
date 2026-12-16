@@ -2,14 +2,22 @@
 import { url } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
-import { getWorks, photoSrc, photoAlt, type Work } from '../../lib/works';
+import WorkSeries from '../../components/WorkSeries.astro';
+import { getWorks, photoSrc, photoAlt, ogSize, YEAR_FIELD, type Work } from '../../lib/works';
+import { breadcrumb } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const works = await getWorks();
+  // 同名、同年份的作品，頁面標題再加編號區別
+  const key = (w: Work) => `${w.data.zh}|${w.data.yearLabel}`;
+  const count = new Map<string, number>();
+  for (const w of works) count.set(key(w), (count.get(key(w)) ?? 0) + 1);
+  // 同建案（series 相同）的其他作品，由新到舊最多 12 件
+  const series = (w: Work) => (w.data.series ? works.filter((o) => o !== w && o.data.series === w.data.series).slice(0, 12) : []);
   return works.map((w, k) => ({
     params: { slug: w.slug },
     // 列表由新到舊：上一個作品 = 列表中的前一個（較新），下一個作品 = 後一個（較舊）
-    props: { work: w, prev: works[k - 1] ?? null, next: works[k + 1] ?? null },
+    props: { work: w, prev: works[k - 1] ?? null, next: works[k + 1] ?? null, dup: (count.get(key(w)) ?? 0) > 1, series: series(w) },
   }));
 }
 
@@ -17,8 +25,10 @@ interface Props {
   work: Work;
   prev: Work | null;
   next: Work | null;
+  dup: boolean;
+  series: Work[];
 }
-const { work, prev, next } = Astro.props;
+const { work, prev, next, dup, series } = Astro.props;
 const d = work.data;
 
 const shots = d.photos.map((p, k) => {
@@ -26,63 +36,71 @@ const shots = d.photos.map((p, k) => {
   return { src: u.m, srcset: u.srcset, full: u.l, thumb: u.t, alt: photoAlt(work, p.alt), label: `顯示第 ${k + 1} 張` };
 });
 const typeLabel = d.typeLabel || work.typeZh;
-const yearZh = d.yearField === 'Completed' ? '完工' : '年份';
 const fields = [
   { en: 'Location', zh: '地點', val: d.location },
   { en: 'Type', zh: '類型', val: typeLabel },
   { en: 'Scope', zh: '範圍', val: d.scope },
-  { en: d.yearField, zh: yearZh, val: d.yearLabel },
+  { en: d.yearField, zh: YEAR_FIELD[d.yearField], val: d.yearLabel },
+  { en: 'Images', zh: '圖片', val: d.rendering ? '3D 設計模擬圖' : '完工實景照' },
 ].filter((f) => f.val);
 const near = [
   prev && { w: prev, en: 'Previous project', zh: '上一個作品', arrow: true },
   next && { w: next, en: 'Next project', zh: '下一個作品', arrow: false },
 ].filter(Boolean) as { w: Work; en: string; zh: string; arrow: boolean }[];
 const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
+// 頁面標題：作品名＋地點＋年份（同名同年再加編號）
+const yearText = d.yearField === 'Expected' ? `預計 ${d.yearLabel} 完工` : d.yearLabel;
+const pageTitle = `${d.zh} ${d.en}｜${[d.location, yearText].filter(Boolean).join(' ')}${dup ? ` No.${work.no}` : ''}`;
+const shareSize = ogSize(work.cover.s);
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
 ---
 <Base
-  title={`${d.zh} ${d.en}`}
-  description={`${d.zh}（${d.en}）｜${[d.location, typeLabel, d.scope, d.yearLabel].filter(Boolean).join('・')}。宏暐設計作品。`}
+  title={pageTitle}
+  description={`${d.zh}（${d.en}）｜${[d.location, typeLabel, d.scope, yearText].filter(Boolean).join('・')}。${d.rendering ? '3D 設計模擬圖。' : ''}宏暐設計作品。`}
+  image={{ src: url(`/works/${work.slug}/og.jpg`), width: shareSize, height: shareSize, alt: photoAlt(work, work.cover.alt) }}
+  jsonLd={breadcrumb([{ name: '首頁 Home', url: abs(url('/')) }, { name: '作品 Works', url: abs(url('/works/')) }, { name: `${d.zh} ${d.en}` }])}
   rootClass="p-dark"
   bodyBg="#1E2224"
-  rootStyle="width: 100%; min-height: 100vh; box-sizing: border-box; background: #E4E3DE; color: #22272A; display: flex; flex-direction: column; font-family: 'Chiron Hei HK', sans-serif; font-weight: 300"
+ 
 >
   <SiteHeader current="works" />
 
-  <main style="flex: 1; display: flex; flex-wrap: wrap">
-    <section class="p-info" aria-label="作品資料" style="flex: 0 0 38.197%; min-width: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px; padding: 52px 64px 56px; border-right: 1px solid rgba(34,39,42,0.1)">
-      <a href={url('/works/')} style="display: flex; align-items: center; gap: 10px; align-self: flex-start; padding: 10px 0; font-size: 13px; color: #5B6165; text-decoration: none">
+  <main class="p-layout">
+    <section class="p-info" aria-label="作品資料">
+      <a class="p-back" href={url('/works/')}>
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 1L3 6l5 5"></path></svg>
-        <span class="en" style="font-size: 15px">All works</span><span class="zh" style="font-size: 12px; letter-spacing: 0.2em">作品列表</span>
+        <span class="en p-back-en">All works</span><span class="zh p-back-zh">作品列表</span>
       </a>
 
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h1 style="margin: 0; display: flex; flex-direction: column; gap: 10px; font-weight: 400">
-          <span class="en" style="font-size: 37px; line-height: 1">{d.en}</span>
-          <span class="zh" style="font-size: 15px; letter-spacing: 0.24em">{d.zh}</span>
+      <div class="p-titlewrap">
+        <h1 class="p-title">
+          <span class="en p-title-en">{d.en}</span>
+          <span class="zh p-title-zh">{d.zh}</span>
         </h1>
       </div>
 
-      <dl class="p-dl" style="margin: 0; display: grid; grid-template-columns: 10.5em minmax(0, 1fr); align-items: baseline; gap: 12px 16px; font-size: 14px; font-weight: 300">
+      <dl class="p-dl">
         {fields.map((f) => (
           <Fragment>
-            <dt style="display: grid; grid-template-columns: 6.5em auto; align-items: baseline; color: #5B6165"><span class="en dt-en" style="font-size: 14px">{f.en}</span><span class="zh" style="font-size: 13px; letter-spacing: 0.12em">{f.zh}</span></dt><dd style="margin: 0">{f.val}</dd>
+            <dt class="p-dt"><span class="en dt-en">{f.en}</span><span class="zh p-dt-zh">{f.zh}</span></dt><dd class="p-dd">{f.val}</dd>
           </Fragment>
         ))}
       </dl>
+      <WorkSeries items={series} current={work} />
       {near.length > 0 && (
-        <div class="p-nearwrap" style="margin-top: auto; display: flex; flex-direction: column; gap: 20px">
+        <div class="p-nearwrap">
           {near.map((n) => (
-            <a class="p-near" href={n.w.href}><span style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #5B6165">{n.arrow && <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg>}<span class="en" style="font-size: 14px">{n.en}</span><span style="letter-spacing: 0.16em">{n.zh}</span></span><span style="display: flex; align-items: baseline; gap: 10px"><span class="en" style="font-size: 22px">{n.w.data.en}</span><span class="zh" style="font-size: 13px; letter-spacing: 0.2em">{n.w.data.zh}</span></span></a>
+            <a class="p-near" href={n.w.href}><span class="p-near-label">{n.arrow && <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg>}<span class="en p-near-label-en">{n.en}</span><span class="p-near-label-zh">{n.zh}</span></span><span class="p-near-name"><span class="en p-near-en">{n.w.data.en}</span><span class="zh p-near-zh">{n.w.data.zh}</span></span></a>
           ))}
         </div>
       )}
     </section>
 
-    <section class="p-photos" aria-label="作品照片" style="flex: 1 1 0; min-width: 420px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 56px 40px">
-      <figure class="p-fig" id="p-fig" tabindex="0" aria-label="作品照片，可用左右鍵切換" style="margin: 0; position: relative; flex: none; width: 100%; aspect-ratio: 1 / 1; background: #D6D4CD; overflow: hidden">
+    <section class="p-photos" aria-label="作品照片">
+      <figure class="p-fig" id="p-fig" tabindex="0" aria-label="作品照片：左右鍵切換，Enter 放大">
         {shots.map((s, k) => (
           <img
-            class="p-main"
+            class:list={['p-main', k === 0 && 'is-on pre']}
             src={k === 0 ? s.src : undefined}
             srcset={k === 0 ? s.srcset : undefined}
             data-src={s.src}
@@ -92,27 +110,27 @@ const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
             alt={k === 0 ? s.alt : ''}
             decoding="async"
             fetchpriority={k === 0 ? 'high' : undefined}
-            style={`opacity: ${k === 0 ? 1 : 0}; pointer-events: ${k === 0 ? 'auto' : 'none'}`}
           />
         ))}
         {shots.length > 1 && (
           <Fragment>
-            <button class="p-arrow" id="p-prev" type="button" aria-label="上一張 Previous" style="left: 16px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg></button>
-            <button class="p-arrow" id="p-next" type="button" aria-label="下一張 Next" style="right: 16px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 2l5 5-5 5"></path></svg></button>
+            <button class="p-arrow p-arrow-l" id="p-prev" type="button" aria-label="上一張 Previous"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg></button>
+            <button class="p-arrow p-arrow-r" id="p-next" type="button" aria-label="下一張 Next"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 2l5 5-5 5"></path></svg></button>
           </Fragment>
         )}
       </figure>
-      <div class="p-thumbs" id="p-thumbs" role="group" aria-label="選擇照片" style="display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 8px; height: 68px; box-sizing: border-box; flex: none; overflow-x: auto; overflow-y: hidden">
+      <div class="p-thumbs" id="p-thumbs" role="group" aria-label="選擇照片">
         {shots.map((t, k) => (
-          <button class="p-thumb" type="button" aria-label={t.label} aria-pressed={k === 0 ? 'true' : 'false'} data-i={k} style={`opacity: ${k === 0 ? 1 : 0.55}`}>
-            <img src={t.thumb} alt="" loading="lazy" decoding="async" width="160" height="160" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" />
+          <button class="p-thumb" type="button" aria-label={t.label} aria-pressed={k === 0 ? 'true' : 'false'} data-i={k}>
+            <img class="p-thumb-img" src={t.thumb} alt="" loading="lazy" decoding="async" width="160" height="160" />
           </button>
         ))}
       </div>
+      <WorkSeries items={series} current={work} mobile />
       {near.length > 0 && (
-        <div class="p-nearwrap-m" style="display: none; flex-direction: column; gap: 20px; margin-top: 24px">
+        <div class="p-nearwrap-m">
           {near.map((n) => (
-            <a class="p-near" href={n.w.href}><span style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #5B6165">{n.arrow && <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg>}<span class="en" style="font-size: 14px">{n.en}</span><span style="letter-spacing: 0.16em">{n.zh}</span></span><span style="display: flex; align-items: baseline; gap: 10px"><span class="en" style="font-size: 22px">{n.w.data.en}</span><span class="zh" style="font-size: 13px; letter-spacing: 0.2em">{n.w.data.zh}</span></span></a>
+            <a class="p-near" href={n.w.href}><span class="p-near-label">{n.arrow && <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg>}<span class="en p-near-label-en">{n.en}</span><span class="p-near-label-zh">{n.zh}</span></span><span class="p-near-name"><span class="en p-near-en">{n.w.data.en}</span><span class="zh p-near-zh">{n.w.data.zh}</span></span></a>
           ))}
         </div>
       )}
@@ -120,20 +138,19 @@ const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
   </main>
 
   <div class="p-lb" id="p-lb" role="dialog" aria-modal="true" aria-label={`放大檢視 ${d.zh}`} tabindex="-1" hidden>
-    <div style="position: absolute; top: 8px; right: 8px; z-index: 1"><button class="p-lbbtn" id="p-lb-close" type="button" aria-label="關閉 Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 2l14 14M16 2L2 16"></path></svg></button></div>
+    <div class="p-lb-top"><button class="p-lbbtn" id="p-lb-close" type="button" aria-label="關閉 Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 2l14 14M16 2L2 16"></path></svg></button></div>
     <div class="p-lb-stage">
       {shots.map((z) => (
-        <img data-src={z.full} data-alt={z.alt} alt="" decoding="async" style="opacity: 0" />
+        <img class="p-lb-img" data-src={z.full} data-alt={z.alt} alt="" decoding="async" />
       ))}
     </div>
-    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 16px 20px">
-      <button class="p-lbbtn" id="p-lb-prev" type="button" aria-label="上一張 Previous"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg></button>
-      <span aria-hidden="true"></span>
-      <button class="p-lbbtn" id="p-lb-next" type="button" aria-label="下一張 Next"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 2l5 5-5 5"></path></svg></button>
-    </div>
+    {shots.length > 1 && (
+      <Fragment>
+        <button class="p-lbbtn p-lb-arrow p-lb-prev" id="p-lb-prev" type="button" aria-label="上一張 Previous"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg></button>
+        <button class="p-lbbtn p-lb-arrow p-lb-next" id="p-lb-next" type="button" aria-label="下一張 Next"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 2l5 5-5 5"></path></svg></button>
+      </Fragment>
+    )}
   </div>
-</Base>
-
 <script>
   const fig = document.getElementById('p-fig')!;
   const mains = [...fig.querySelectorAll<HTMLImageElement>('.p-main')];
@@ -158,14 +175,10 @@ const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
     mains.forEach((img, k) => {
       const on = k === i;
       if (seen.has(k) || Math.abs(k - i) <= 1) ensure(img);
-      img.style.opacity = on ? '1' : '0';
-      img.style.pointerEvents = on ? 'auto' : 'none';
+      img.classList.toggle('is-on', on);
       img.alt = on ? img.dataset.alt || '' : '';
     });
-    thumbs.forEach((t, k) => {
-      t.setAttribute('aria-pressed', k === i ? 'true' : 'false');
-      t.style.opacity = k === i ? '1' : '0.55';
-    });
+    thumbs.forEach((t, k) => t.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
     if (lbOpen) paintLb();
     // 縮圖列自動捲到目前那張
     const t = thumbs[i];
@@ -179,7 +192,7 @@ const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
   function paintLb() {
     lbImgs.forEach((img, k) => {
       if (seen.has(k) || Math.abs(k - i) <= 1) ensure(img);
-      img.style.opacity = k === i ? '1' : '0';
+      img.classList.toggle('is-on', k === i);
       img.alt = k === i ? img.dataset.alt || '' : '';
     });
   }
@@ -207,13 +220,64 @@ const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
     if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
   };
 
-  // ---- 放大檢視：點主圖開啟 ----
+  // ---- 縮圖列：不顯示捲軸；左右還有縮圖時邊緣淡出；滑鼠滾輪改成左右捲動 ----
+  function edges() {
+    const max = row.scrollWidth - row.clientWidth;
+    row.classList.toggle('more-l', row.scrollLeft > 2);
+    row.classList.toggle('more-r', row.scrollLeft < max - 2);
+  }
+  row.addEventListener('scroll', edges, { passive: true });
+  window.addEventListener('resize', edges);
+  row.addEventListener(
+    'wheel',
+    (e) => {
+      const max = row.scrollWidth - row.clientWidth;
+      if (max <= 0 || e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      if ((d < 0 && row.scrollLeft <= 0) || (d > 0 && row.scrollLeft >= max - 1)) return;
+      row.scrollBy({ left: d, behavior: 'instant' as ScrollBehavior });
+      e.preventDefault();
+    },
+    { passive: false },
+  );
+
+  // ---- 放大檢視：點主圖或在主圖上按 Enter／空白鍵開啟；開啟時頁面其他部分設為 inert（焦點不會跑出去） ----
+  let inerted: HTMLElement[] = [];
+  function setInert(on: boolean) {
+    if (on && !inerted.length) {
+      inerted = [...lb.parentElement!.children].filter(
+        (el): el is HTMLElement => el !== lb && el instanceof HTMLElement && !(el instanceof HTMLScriptElement) && !el.inert,
+      );
+      inerted.forEach((el) => (el.inert = true));
+    } else if (!on) {
+      inerted.forEach((el) => (el.inert = false));
+      inerted = [];
+    }
+  }
+  // 照片從主圖的位置放大到放大檢視的位置（關閉時反過來）。照片都是正方形，放大後的大小 = 舞台的短邊
+  const stage = lb.querySelector<HTMLElement>('.p-lb-stage')!;
+  function flip(open: boolean) {
+    stage.getAnimations().forEach((a) => a.cancel());
+    if (reduce()) return;
+    const f = fig.getBoundingClientRect();
+    const st = stage.getBoundingClientRect();
+    const side = Math.min(st.width, st.height);
+    if (!f.width || !side) return;
+    const from = `translate(${f.left + f.width / 2 - (st.left + st.width / 2)}px, ${f.top + f.height / 2 - (st.top + st.height / 2)}px) scale(${f.width / side})`;
+    stage.animate(open ? [{ transform: from }, { transform: 'none' }] : [{ transform: 'none' }, { transform: from }], {
+      duration: open ? 500 : 340,
+      easing: open ? 'cubic-bezier(.2,.7,.2,1)' : 'cubic-bezier(.4,0,.6,1)',
+      fill: open ? 'backwards' : 'forwards',
+    });
+  }
   function openLb() {
     clearTimeout(lbTimer);
     lbOpen = true;
     lb.classList.remove('is-closing');
     lb.hidden = false;
+    setInert(true);
     paintLb();
+    flip(true);
     lb.focus();
   }
   function closeLb() {
@@ -222,10 +286,13 @@ const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
     const done = () => {
       lb.hidden = true;
       lb.classList.remove('is-closing');
+      stage.getAnimations().forEach((a) => a.cancel());
+      setInert(false);
       fig.focus({ preventScroll: true });
     };
     if (reduce()) return done();
     lb.classList.add('is-closing');
+    flip(false);
     lbTimer = window.setTimeout(done, 340);
   }
 
@@ -238,7 +305,13 @@ const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
       paint();
     }),
   );
-  fig.addEventListener('keydown', keyNav);
+  fig.addEventListener('keydown', (e) => {
+    // 焦點在主圖本身（不是左右箭頭按鈕）時，Enter／空白鍵開啟放大檢視
+    if ((e.key === 'Enter' || e.key === ' ') && e.target === fig) {
+      e.preventDefault();
+      openLb();
+    } else keyNav(e);
+  });
   fig.addEventListener('touchstart', touchStart, { passive: true });
   fig.addEventListener('touchend', touchEnd);
   lb.addEventListener('keydown', (e) => {
@@ -248,42 +321,103 @@ const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
   lb.addEventListener('touchstart', touchStart, { passive: true });
   lb.addEventListener('touchend', touchEnd);
   document.getElementById('p-lb-close')!.addEventListener('click', closeLb);
-  document.getElementById('p-lb-prev')!.addEventListener('click', () => go(-1));
-  document.getElementById('p-lb-next')!.addEventListener('click', () => go(1));
+  document.getElementById('p-lb-prev')?.addEventListener('click', () => go(-1));
+  document.getElementById('p-lb-next')?.addEventListener('click', () => go(1));
   window.addEventListener('pageshow', (e) => {
     if (e.persisted && lbOpen) {
       lbOpen = false;
       lb.hidden = true;
+      setInert(false);
     }
   });
+  // 換頁動畫：點「同建案其他作品」的縮圖時，由那張縮圖放大成下一頁的主圖（不是由目前的主圖變過去）
+  const clearSeriesVt = () => {
+    document.querySelectorAll<HTMLElement>('.p-series-img').forEach((im) => (im.style.viewTransitionName = ''));
+    mains.forEach((m) => (m.style.viewTransitionName = ''));
+  };
+  window.addEventListener('pageswap', (e: any) => {
+    clearSeriesVt();
+    const to = e.viewTransition && e.activation?.entry?.url;
+    if (!to) return;
+    const path = new URL(to).pathname;
+    const a = [...document.querySelectorAll<HTMLAnchorElement>('.p-series-item')].find((x) => x.offsetParent !== null && new URL(x.href).pathname === path);
+    if (!a) return;
+    mains.forEach((m) => (m.style.viewTransitionName = 'none'));
+    a.querySelector<HTMLElement>('.p-series-img')!.style.viewTransitionName = 'work-photo';
+  });
+  window.addEventListener('pagereveal', clearSeriesVt);
+
+  // 滑鼠移到主圖上（或鍵盤聚焦）時先載入放大檢視用的大圖，按下去時已經準備好
+  const preload = () => ensure(lbImgs[i]);
+  fig.addEventListener('pointerenter', preload);
+  fig.addEventListener('focus', preload);
+
+  // 主圖第一次載入：圖片載好後由下往上展開（換頁動畫進來、或減少動態效果時直接顯示）
+  const first = mains[0];
+  if (first?.classList.contains('pre')) {
+    let doneReveal = false;
+    // 用 requestAnimationFrame 等到第一次繪製（pagereveal 之後），才知道是不是換頁動畫進來的
+    const reveal = () => {
+      if (doneReveal) return;
+      doneReveal = true;
+      requestAnimationFrame(() => {
+        first.classList.remove('pre');
+        if (!reduce() && !document.documentElement.classList.contains('vt-in')) first.classList.add('reveal');
+      });
+    };
+    if (first.complete) reveal();
+    else {
+      first.addEventListener('load', reveal, { once: true });
+      first.addEventListener('error', reveal, { once: true });
+      window.setTimeout(reveal, 4000);
+    }
+  }
   paint();
+  edges();
 </script>
 
 <style is:global>
-  .p-thumb{position:relative;flex:0 0 76px;width:76px;height:56px;padding:0;border:1px solid transparent;background:#D6D4CD;cursor:pointer;overflow:hidden;transition:opacity .3s ease}
+  .p-thumb{position:relative;flex:0 0 76px;width:76px;height:56px;padding:0;border:1px solid transparent;background:#D6D4CD;cursor:pointer;overflow:hidden;opacity:.55;transition:opacity .3s ease}
+  .p-thumb[aria-pressed="true"]{opacity:1}
+  .p-thumb:focus-visible{outline-offset:-3px}
   .p-thumb[aria-pressed="true"]{border-color:#22272A}
-  .p-thumbs{scrollbar-width:thin;scrollbar-color:rgba(34,39,42,.3) transparent;scroll-behavior:smooth}
-  .p-thumbs::-webkit-scrollbar{height:4px}
-  .p-thumbs::-webkit-scrollbar-thumb{background:rgba(34,39,42,.3)}
-  .p-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
+  /* 縮圖列：不顯示捲軸；左右還有縮圖時邊緣淡出提示（more-l／more-r 由程式依捲動位置切換） */
+  .p-thumbs{scrollbar-width:none;scroll-behavior:smooth;--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+  .p-thumbs::-webkit-scrollbar{display:none}
+  .p-thumbs.more-l{--fl:48px}
+  .p-thumbs.more-r{--fr:48px}
+  .p-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .7s ease}
+  .p-main.is-on{opacity:1;pointer-events:auto}
   @media (prefers-reduced-motion:reduce){.p-thumb,.p-main{transition:none}}
   .p-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:rgba(228,227,222,.82);color:#22272A;cursor:pointer;opacity:.85;transition:opacity .3s ease}
   .p-arrow:hover{opacity:1}
   .p-main{cursor:zoom-in}
-  .p-lb{position:fixed;inset:0;z-index:50;background:rgba(20,22,24,.96);color:#E4E3DE;display:flex;flex-direction:column;outline:none}
+  .p-lb{position:fixed;inset:0;z-index:50;color:#E4E3DE;display:flex;flex-direction:column;outline:none}
+  .p-lb::before{content:"";position:absolute;inset:0;background:rgba(20,22,24,.96)}
   .p-lb[hidden]{display:none}
-  .p-lb-stage{position:relative;flex:1;min-height:0;margin:64px 72px 16px}
+  .p-lb-stage{position:relative;flex:1;min-height:0;margin:64px 72px}
   .p-lb-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s ease}
-  .p-lb{animation:lb-in .4s ease both}
-  .p-lb .p-lb-stage{animation:lb-zoom .5s cubic-bezier(.2,.7,.2,1) both}
-  .p-lb.is-closing{animation:lb-out .34s ease both}
-  .p-lb.is-closing .p-lb-stage{animation:lb-unzoom .34s ease both}
-  @keyframes lb-in{from{opacity:0}to{opacity:1}}
-  @keyframes lb-out{from{opacity:1}to{opacity:0}}
-  @keyframes lb-zoom{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-  @keyframes lb-unzoom{from{opacity:1;transform:none}to{opacity:0;transform:scale(.96)}}
-  @media (prefers-reduced-motion:reduce){.p-lb,.p-lb .p-lb-stage,.p-lb.is-closing,.p-lb.is-closing .p-lb-stage{animation:none}.p-lb-stage img{transition:none}}
+  /* 放大檢視：背景與按鈕淡入淡出；照片由程式從主圖的位置放大展開、關閉時縮回 */
+  .p-lb::before,.p-lb-top,.p-lb-arrow{animation:lb-in .4s ease backwards}
+  .p-lb.is-closing::before,.p-lb.is-closing .p-lb-top,.p-lb.is-closing .p-lb-arrow{animation:lb-out .34s ease forwards}
+  @keyframes lb-in{from{opacity:0}}
+  @keyframes lb-out{to{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.p-lb::before,.p-lb-top,.p-lb-arrow,.p-lb.is-closing::before,.p-lb.is-closing .p-lb-top,.p-lb.is-closing .p-lb-arrow{animation:none}.p-lb-stage img{transition:none}}
+  /* 主圖第一次載入：0.8 秒由下往上的遮罩展開（有 JavaScript 才先遮住；換頁動畫進來時不遮） */
+  .js .p-main.pre{clip-path:inset(100% 0 0 0);animation:p-unclip 0s 5s forwards}
+  @keyframes p-unclip{to{clip-path:inset(0 0 0 0)}}
+  .vt-in .p-main.pre{clip-path:none}
+  .p-main.reveal{animation:p-reveal .8s cubic-bezier(.6,0,.2,1) both}
+  @keyframes p-reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @media (prefers-reduced-motion:reduce){.js .p-main.pre{clip-path:none}.p-main.reveal{animation:none}}
+  /* 換頁動畫：列表的卡片／預覽圖放大成這張主圖 */
+  .p-main.is-on{view-transition-name:work-photo}
   .p-lbbtn{width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:#E4E3DE;cursor:pointer}
+  /* 上一張／下一張在圖片左右兩側、垂直置中 */
+  .p-lb-arrow{position:absolute;top:50%;z-index:1;transform:translateY(-50%);opacity:.8;transition:opacity .3s ease}
+  .p-lb-arrow:hover{opacity:1}
+  .p-lb-prev{left:12px}
+  .p-lb-next{right:12px}
   .p-lbbtn:focus-visible,.p-arrow:focus-visible{outline:1px solid currentColor;outline-offset:2px}
   .p-near{display:flex;flex-direction:column;gap:6px;padding:20px 0 0;border-top:1px solid rgba(34,39,42,.12);text-decoration:none;color:#22272A}
   .p-near:hover{color:#000}
@@ -297,8 +431,10 @@ const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
   .p-fig{flex:none!important;min-height:0!important}
   .p-thumb{flex:0 0 56px!important;width:56px!important;height:42px!important}
   .p-thumbs{height:54px!important}
-  .p-arrow{width:36px;height:36px}
-  .p-lb-stage{margin:56px 8px 8px}
+  .p-lb-stage{margin:56px 8px}
+  .p-lb-arrow{background:rgba(20,22,24,.55)}
+  .p-lb-prev{left:8px}
+  .p-lb-next{right:8px}
   .p-nearwrap{display:none!important}
   .p-nearwrap-m{display:flex!important}
   }
@@ -306,22 +442,53 @@ const sizes = '(max-width: 760px) 100vw, min(62vw, calc(100vh - 220px))';
   .p-dark a{color:#E4E3DE}
   .p-dark a:hover{color:#FFFFFF}
   .p-dark .menu-btn{color:#E4E3DE}
-  .p-dark [style*="color: #5B6165"]{color:#A3A6A4!important}
+  .p-dark .p-back,.p-dark .p-dt,.p-dark .p-near-label{color:#A3A6A4!important}
   .p-info{border-right-color:rgba(228,227,222,.1)!important}
   .p-near{border-top-color:rgba(228,227,222,.14)!important;color:#E4E3DE}
   .p-near:hover{color:#C9A27E}
   .p-dark .p-fig{background:#2A2F31!important}
   .p-thumb{background:#2A2F31}
   .p-thumb[aria-pressed="true"]{border-color:#C9A27E}
-  .p-thumbs{scrollbar-color:rgba(228,227,222,.3) transparent}
-  .p-thumbs::-webkit-scrollbar-thumb{background:rgba(228,227,222,.3)}
   .p-dark a:focus-visible,.p-dark button:focus-visible,.p-dark figure:focus-visible{outline-color:#E4E3DE}
   /* 正方形照片 */
   .p-fig{aspect-ratio:1/1!important}
   .p-thumb{flex:0 0 60px!important;width:60px!important;height:60px!important}
   /* 桌機：左欄：照片欄 = 1 : 1.618；照片盡量大，但整張加縮圖列不超出視窗高度 */
   @media (min-width:761px){
-  .p-fig,.p-thumbs{width:min(100%,max(360px,calc(100vh - 220px)))!important}
+  .p-fig,.p-thumbs{width:min(100%,max(360px,calc(100vh - 220px)))!important;width:min(100%,max(360px,calc(100dvh - 220px)))!important}
   }
   @media (max-width:760px){.p-photos{min-width:0!important;align-items:stretch!important}.p-info{min-width:0!important}.p-thumbs{height:68px!important}}
+  /* ---- 版面（原本寫在各元素 style 屬性上） ---- */
+  .p-layout{flex:1;display:flex;flex-wrap:wrap}
+  .p-info{flex:0 0 38.197%;min-width:300px;box-sizing:border-box;display:flex;flex-direction:column;gap:40px;padding:52px 64px 56px;border-right:1px solid rgba(34,39,42,0.1)}
+  .p-back{display:flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 0;font-size:13px;color:#5B6165;text-decoration:none}
+  .p-back-en{font-size:15px}
+  .p-back-zh{font-size:13px;letter-spacing:0.2em}
+  .p-titlewrap{display:flex;flex-direction:column;gap:10px}
+  .p-title{margin:0;display:flex;flex-direction:column;gap:10px;font-weight:400}
+  .p-title-en{font-size:37px;line-height:1}
+  .p-title-zh{font-size:15px;letter-spacing:0.24em}
+  .p-dl{margin:0;display:grid;grid-template-columns:10.5em minmax(0, 1fr);align-items:baseline;gap:12px 16px;font-size:14px;font-weight:400}
+  .p-dt{display:grid;grid-template-columns:6.5em auto;align-items:baseline;color:#5B6165}
+  .dt-en{font-size:14px}
+  .p-dt-zh{font-size:13px;letter-spacing:0.12em}
+  .p-dd{margin:0}
+  .p-nearwrap{display:flex;flex-direction:column;gap:20px}
+  .p-near-label{display:flex;align-items:center;gap:10px;font-size:13px;color:#5B6165}
+  .p-near-label-en{font-size:14px}
+  .p-near-label-zh{letter-spacing:0.16em}
+  .p-near-name{display:flex;align-items:baseline;gap:10px}
+  .p-near-en{font-size:22px}
+  .p-near-zh{font-size:13px;letter-spacing:0.2em}
+  .p-photos{flex:1 1 0;min-width:420px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:16px;padding:40px 56px 40px}
+  .p-fig{margin:0;position:relative;flex:none;width:100%;aspect-ratio:1 / 1;background:#D6D4CD;overflow:hidden}
+  .p-arrow-l{left:16px}
+  .p-arrow-r{right:16px}
+  .p-thumbs{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:8px;height:68px;box-sizing:border-box;flex:none;overflow-x:auto;overflow-y:hidden}
+  .p-thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .p-nearwrap-m{display:none;flex-direction:column;gap:20px;margin-top:24px}
+  .p-lb-top{position:absolute;top:8px;right:8px;z-index:1}
+  .p-lb-img{opacity:0}
+  .p-lb-img.is-on{opacity:1}
 </style>
+</Base>

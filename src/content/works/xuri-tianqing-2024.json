@@ -8,6 +8,7 @@
   "yearLabel": "2024",
   "yearField": "Year",
   "rendering": true,
+  "series": "旭日天擎",
   "photos": [
     {
       "file": "01",
@@ -97,5 +98,6 @@
       "file": "22",
       "s": 1688
     }
-  ]
+  ],
+  "cover": "05"
 }

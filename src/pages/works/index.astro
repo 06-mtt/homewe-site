@@ -12,93 +12,102 @@ const filters = [
     .filter((t) => works.some((w) => w.data.type === t))
     .map((t) => ({ key: TYPES[t].en, en: TYPES[t].en, zh: TYPES[t].zh })),
 ];
+// 年份導軌：有作品的年份（新到舊）
+const years = [...new Set(works.map((w) => w.data.yearLabel))];
 ---
 <Base
   title="Works 作品"
   description="宏暐設計作品集：花蓮住宅空間與商業空間室內設計作品。"
   rootClass="w-page"
-  rootStyle="width: 100%; min-height: 100vh; box-sizing: border-box; background: #E4E3DE; color: #22272A; display: flex; flex-direction: column; font-family: 'Chiron Hei HK', sans-serif; font-weight: 300"
+ 
 >
   <SiteHeader current="works" />
 
-  <main style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
-    <aside class="w-aside" style="flex: 0 0 280px; box-sizing: border-box; padding: 60px 56px; border-right: 1px solid rgba(34,39,42,0.1); display: flex; flex-direction: column; gap: 52px; position: relative">
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h1 style="margin: 0; display: flex; flex-direction: column; gap: 8px">
-          <span class="en" style="font-size: 58px; line-height: 0.9; font-weight: 400">Works</span>
-          <span class="zh" style="font-size: 15px; letter-spacing: 0.42em; font-weight: 400">作品</span>
+  <main class="w-layout">
+    <aside class="w-aside">
+      <div class="w-titlewrap">
+        <h1 class="w-title">
+          <span class="en w-title-en">Works</span>
+          <span class="zh w-title-zh">作品</span>
         </h1>
       </div>
 
-      <div class="w-filter" role="group" aria-label="依類型篩選 Filter by type" style="display: flex; flex-direction: column; gap: 2px">
-        <span class="w-flabel" style="font-size: 12px; color: #5B6165; letter-spacing: 0.1em; margin-bottom: 6px">Type　類型</span>
+      <div class="w-filter" role="group" aria-label="依類型篩選 Filter by type">
+        <span class="w-flabel">Type　類型</span>
         {filters.map((f, i) => (
-          <button class="w-opt" type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.key}><span class="en" style="font-size: 17px">{f.en}</span><span class="zh" style="font-size: 12px; letter-spacing: 0.2em">{f.zh}</span></button>
+          <button class="w-opt" type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.key}><span class="en w-opt-en">{f.en}</span><span class="zh w-opt-zh">{f.zh}</span></button>
         ))}
       </div>
     </aside>
 
-    <section class="w-main" style="flex: 1 1 600px; min-width: 0; box-sizing: border-box; padding: 60px 80px 100px">
-      <p id="w-empty" hidden style="margin: 0; padding: 22px 0; border-top: 1px solid rgba(34,39,42,0.1); border-bottom: 1px solid rgba(34,39,42,0.1); font-size: 14px; font-weight: 300; color: #5B6165">此類別尚無作品　No projects in this category yet</p>
+    <section class="w-main">
+      <div class="w-view" role="group" aria-label="顯示方式 View">
+        <button class="w-vbtn" id="w-vlist" type="button" aria-label="列表 Index" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 5h16M2 10h16M2 15h16"></path></svg></button>
+        <button class="w-vbtn" id="w-vgrid" type="button" aria-label="圖庫 Gallery" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="3.5" width="13" height="13"></rect></svg></button>
+      </div>
+      <nav class="w-rail" id="w-rail" aria-label="依年份跳到 Jump to year">
+        <span class="w-rail-mark" aria-hidden="true"></span>
+        {years.map((y) => (
+          <button class="w-yr" type="button" data-year={y}>{y}</button>
+        ))}
+      </nav>
+      <p class="w-empty" id="w-empty" hidden>此類別尚無作品　No projects in this category yet</p>
 
-      <div id="w-list" style="display: flex; flex-wrap: wrap; gap: 52px 64px; align-items: flex-start">
-        <div class="w-listcol" style="flex: 1 1 420px; min-width: 0">
-          <div class="w-head" aria-hidden="true" style="display: grid; grid-template-columns: 3.4em minmax(0, 1fr) 9em 4.5em; gap: 20px; padding-bottom: 10px; border-bottom: 1px solid rgba(34,39,42,0.28); font-size: 12px; color: #5B6165; letter-spacing: 0.06em">
+      <div class="w-listwrap" id="w-list">
+        <div class="w-listcol">
+          <div class="w-head" aria-hidden="true">
             <span>No.</span><span>Project　名稱</span><span>Type　類型</span><span>Year</span>
           </div>
-          <ul class="w-scroll" style="list-style: none; margin: 0; padding: 0">
+          <ul class="w-scroll">
             {items.map(({ w }, i) => (
-              <li data-type={w.typeEn}>
-                <a class="w-row" href={w.href} data-i={i} style={`opacity: ${i === 0 ? 1 : 0.42}; padding-left: ${i === 0 ? '14px' : '0px'}`}>
-                  <span class="en" style="font-size: 15px; color: #5B6165">{w.no}</span>
-                  <span style="display: flex; flex-direction: column; gap: 4px">
-                    <span class="en" style="font-size: 19px; line-height: 1.1">{w.data.en}</span>
-                    <span class="zh" style="font-size: 13px; letter-spacing: 0.16em">{w.data.zh}</span>
+              <li data-type={w.typeEn} data-year={w.data.yearLabel}>
+                <a class:list={['w-row', i === 0 && 'is-on']} href={w.href} data-i={i}>
+                  <span class="en w-no">{w.no}</span>
+                  <span class="w-name">
+                    <span class="en w-name-en">{w.data.en}</span>
+                    <span class="zh w-name-zh">{w.data.zh}</span>
                   </span>
-                  <span class="w-type" style="font-size: 13px; font-weight: 300; color: #5B6165">{w.typeEn}　{w.typeZh}</span>
-                  <span class="en" style="font-size: 15px; color: #5B6165">{w.data.yearLabel}</span>
+                  <span class="w-type">{w.typeEn}　{w.typeZh}</span>
+                  <span class="en w-year">{w.data.yearLabel}</span>
                 </a>
               </li>
             ))}
           </ul>
         </div>
-        <figure class="w-pvfig" style="flex: 0 1 340px; min-width: 260px; margin: 0; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 14px">
-          <a id="w-pvlink" href={items[0]?.w.href} tabindex="-1" style="display: block; position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #D6D4CD">
+        <figure class="w-pvfig">
+          <a class="w-pvlink" id="w-pvlink" href={items[0]?.w.href} tabindex="-1">
             {items.map(({ img, alt }, i) => (
-              <img class="w-pv" src={i === 0 ? img.m : undefined} data-src={img.m} alt={i === 0 ? alt : ''} data-alt={alt} data-i={i} decoding="async" style={`opacity: ${i === 0 ? 1 : 0}; transform: ${i === 0 ? 'scale(1)' : 'scale(1.06)'}`} />
+              <img class:list={['w-pv', i === 0 && 'is-on']} src={i === 0 ? img.m : undefined} data-src={img.m} alt={i === 0 ? alt : ''} data-alt={alt} data-i={i} decoding="async" />
             ))}
           </a>
         </figure>
       </div>
 
-      <ul id="w-grid" hidden style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; gap: 72px 40px">
+      <ul class="w-grid" id="w-grid" hidden>
         {items.map(({ w, img, alt }, i) => (
-          <li data-type={w.typeEn}>
-            <a class="w-card ra" href={w.href} style={`animation-delay: ${(Math.min(i, 12) * 0.08).toFixed(2)}s`}>
-              <div style="aspect-ratio: 1 / 1; overflow: hidden; background: #D6D4CD">
+          <li data-type={w.typeEn} data-year={w.data.yearLabel}>
+            <a class="w-card ra" href={w.href}>
+              <div class="w-cardimg">
                 <img class="w-ph" src={img.m} alt={alt} loading="lazy" decoding="async" width="800" height="800" />
               </div>
-              <div style="display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 12px">
-                <span class="en" style="font-size: 14px; color: #5B6165">{w.no}</span>
-                <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-                  <span class="en" style="font-size: 19px; line-height: 1.15">{w.data.en}</span>
-                  <span class="zh" style="font-size: 12px; letter-spacing: 0.16em">{w.data.zh}</span>
+              <div class="w-cardmeta">
+                <span class="en w-cardno">{w.no}</span>
+                <span class="w-cardname">
+                  <span class="en w-cardname-en">{w.data.en}</span>
+                  <span class="zh w-cardname-zh">{w.data.zh}</span>
                 </span>
-                <span style="font-size: 12px; font-weight: 300; color: #5B6165">{w.typeEn}　{w.typeZh}</span>
+                <span class="w-cardside">
+                  <span class="w-cardtype">{w.typeEn}　{w.typeZh}</span>
+                  <span class="en w-cardyear">{w.data.yearLabel}</span>
+                </span>
               </div>
             </a>
           </li>
         ))}
       </ul>
+      <div class="w-more" id="w-more" aria-hidden="true" hidden></div>
     </section>
-
-    <div class="w-view" role="group" aria-label="顯示方式 View">
-      <button class="w-vbtn" id="w-vlist" type="button" aria-label="列表 Index" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 5h16M2 10h16M2 15h16"></path></svg></button>
-      <button class="w-vbtn" id="w-vgrid" type="button" aria-label="圖庫 Gallery" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="3.5" width="13" height="13"></rect></svg></button>
-    </div>
   </main>
-</Base>
-
 <script>
   const $ = (id: string) => document.getElementById(id)!;
   const list = $('w-list');
@@ -114,28 +123,66 @@ const filters = [
   const cardLis = cards.map((c) => c.parentElement as HTMLElement);
   const opts = [...document.querySelectorAll<HTMLButtonElement>('.w-opt')];
 
-  let view: 'list' | 'grid' = window.matchMedia('(max-width: 760px)').matches ? 'grid' : 'list';
-  let filter = 'All';
+  // 篩選與顯示方式記在網址上（例：?type=residential&view=grid），重新整理、返回或分享連結時維持
+  const params = new URLSearchParams(location.search);
+  const wantType = (params.get('type') || '').toLowerCase();
+  const wantView = params.get('view');
+  let viewChosen = wantView === 'list' || wantView === 'grid';
+  let view: 'list' | 'grid' = viewChosen ? (wantView as 'list' | 'grid') : window.matchMedia('(max-width: 760px)').matches ? 'grid' : 'list';
+  let filter = opts.find((o) => (o.dataset.filter || '').toLowerCase() === wantType)?.dataset.filter || 'All';
   let cur = 0; // 目前（篩選後清單中的）第幾個
   let run = 0;
+
+  // 手機圖庫分段顯示：先顯示 24 件，捲到接近底部時再接著顯示下一段（桌機一次全部顯示）
+  const BATCH = 24;
+  const phone = window.matchMedia('(max-width: 760px)');
+  const more = $('w-more');
+  let limit = BATCH;
+  const io = new IntersectionObserver(
+    (es) => {
+      if (more.hidden || !es.some((e) => e.isIntersecting)) return;
+      limit += BATCH;
+      reveal();
+    },
+    { rootMargin: '0px 0px 1200px 0px' },
+  );
+  // 依目前的 limit 顯示圖庫卡片（新顯示的卡片直接淡入，不重播已顯示的）
+  function reveal() {
+    const cap = phone.matches ? limit : Infinity;
+    const vis = visible();
+    vis.forEach((i, r) => {
+      const li = cardLis[i];
+      if (r < cap && li.hidden) {
+        cards[i].style.animationDelay = '0s';
+        li.hidden = false;
+      }
+    });
+    more.hidden = view !== 'grid' || vis.length <= cap;
+    // 重新觀察：若觸發點仍在範圍內，會再觸發一次
+    io.unobserve(more);
+    if (!more.hidden) io.observe(more);
+  }
+
+  function saveUrl() {
+    const u = new URL(location.href);
+    if (filter === 'All') u.searchParams.delete('type');
+    else u.searchParams.set('type', filter.toLowerCase());
+    if (viewChosen) u.searchParams.set('view', view);
+    history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+  }
 
   const visible = () => rowLis.map((li, i) => (filter === 'All' || li.dataset.type === filter ? i : -1)).filter((i) => i >= 0);
 
   function paintList() {
     const vis = visible();
-    const c = Math.min(cur, vis.length - 1);
-    const active = vis[c];
-    rows.forEach((r, i) => {
-      const on = i === active;
-      r.style.opacity = on ? '1' : '0.42';
-      r.style.paddingLeft = on ? '14px' : '0px';
-    });
+    const active = vis[Math.min(cur, vis.length - 1)];
+    // 目前那列加 is-on：滑鼠在清單上時內縮、其他列淡化（CSS）；右側預覽換成這件
+    rows.forEach((r, i) => r.classList.toggle('is-on', i === active));
     pvs.forEach((img, i) => {
       const on = i === active;
       // 預覽圖只在滑到那一列時才下載
       if (on && !img.getAttribute('src')) img.src = img.dataset.src || '';
-      img.style.opacity = on ? '1' : '0';
-      img.style.transform = on ? 'scale(1)' : 'scale(1.06)';
+      img.classList.toggle('is-on', on);
       img.alt = on ? img.dataset.alt || '' : '';
     });
     if (active != null) pvLink.href = rows[active].href;
@@ -144,17 +191,12 @@ const filters = [
   function render() {
     const vis = visible();
     const shown = new Set(vis);
+    const cap = phone.matches ? limit : Infinity;
+    const rank = new Map(vis.map((i, r) => [i, r]));
+    const inBatch = (i: number) => shown.has(i) && (rank.get(i) ?? 0) < cap;
     rowLis.forEach((li, i) => (li.hidden = !shown.has(i)));
-    cardLis.forEach((li, i) => (li.hidden = !shown.has(i)));
-    // 圖庫卡片依序上移淡入（重新播放動畫：在兩組同樣的 keyframes 之間切換）
-    const cls = run % 2 ? 'rb' : 'ra';
-    let k = 0;
-    cards.forEach((c, i) => {
-      c.classList.remove('ra', 'rb');
-      c.classList.add(cls);
-      // 只有最前面 12 張依序延遲，後面的（捲動才看得到）直接一起出現
-      if (shown.has(i)) c.style.animationDelay = (Math.min(k++, 12) * 0.08).toFixed(2) + 's';
-    });
+    cardLis.forEach((li, i) => (li.hidden = !inBatch(i)));
+    more.hidden = view !== 'grid' || vis.length <= cap;
     empty.hidden = vis.length > 0;
     list.hidden = view !== 'list' || vis.length === 0;
     grid.hidden = view !== 'grid' || vis.length === 0;
@@ -162,6 +204,23 @@ const filters = [
     vGrid.setAttribute('aria-pressed', view === 'grid' ? 'true' : 'false');
     opts.forEach((o) => o.setAttribute('aria-pressed', o.dataset.filter === filter ? 'true' : 'false'));
     paintList();
+    io.unobserve(more);
+    if (!more.hidden) io.observe(more);
+    syncYears();
+    if (grid.hidden) return;
+    // 圖庫卡片依序上移淡入（在兩組同樣的 keyframes 之間切換，重新播放動畫）：
+    // 只有畫面內的前 12 張依序延遲，畫面外的不延遲，捲下去時已經出現
+    const cls = run % 2 ? 'rb' : 'ra';
+    cards.forEach((c) => c.classList.remove('ra', 'rb'));
+    const vh = window.innerHeight;
+    const boxes = cards.map((c, i) => (inBatch(i) ? c.getBoundingClientRect() : null));
+    let k = 0;
+    cards.forEach((c, i) => {
+      const b = boxes[i];
+      const inView = !!b && b.bottom > 0 && b.top < vh;
+      c.style.animationDelay = inView && k < 12 ? (k++ * 0.08).toFixed(2) + 's' : '0s';
+      c.classList.add(cls);
+    });
   }
 
   rows.forEach((r) => {
@@ -197,37 +256,127 @@ const filters = [
     o.addEventListener('click', () => {
       filter = o.dataset.filter || 'All';
       cur = 0;
+      limit = BATCH;
       run++;
       render();
+      saveUrl();
       const sc = scroller();
       if (sc) sc.scrollTop = 0;
     }),
   );
   vList.addEventListener('click', () => {
     view = 'list';
+    viewChosen = true;
     render();
+    saveUrl();
   });
   vGrid.addEventListener('click', () => {
     view = 'grid';
+    viewChosen = true;
     run++;
     render();
+    saveUrl();
   });
+  // ---- 年份導軌（桌機）：捲動時標記滑到目前看到的年份；按年份跳到該年第一件 ----
+  const rail = $('w-rail');
+  const yrs = [...rail.querySelectorAll<HTMLButtonElement>('.w-yr')];
+  const mark = rail.querySelector<HTMLElement>('.w-rail-mark')!;
+  let curYear = '';
+  const items = () => (view === 'grid' ? cardLis : rowLis).filter((li) => !li.hidden);
+  function markYear(y: string) {
+    if (y === curYear) return;
+    curYear = y;
+    yrs.forEach((b) => (b.dataset.year === y ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    const b = yrs.find((b) => b.dataset.year === y);
+    if (b) mark.style.transform = `translateY(${b.offsetTop}px)`;
+  }
+  function trackYear() {
+    const sc = scroller();
+    if (!desk.matches || !sc) return;
+    const t = sc.getBoundingClientRect().top + 24;
+    const li = items().find((li) => li.getBoundingClientRect().bottom > t);
+    if (li?.dataset.year) markYear(li.dataset.year);
+  }
+  function syncYears() {
+    const have = new Set(items().map((li) => li.dataset.year));
+    yrs.forEach((b) => (b.disabled = !have.has(b.dataset.year)));
+    curYear = '';
+    trackYear();
+  }
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      trackYear();
+    });
+  };
+  list.querySelector('.w-scroll')!.addEventListener('scroll', onScroll, { passive: true });
+  grid.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  yrs.forEach((b) =>
+    b.addEventListener('click', () => {
+      const sc = scroller();
+      const li = items().find((li) => li.dataset.year === b.dataset.year);
+      if (!sc || !li) return;
+      const top = li.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - (view === 'grid' ? 60 : 0);
+      sc.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      markYear(b.dataset.year || '');
+    }),
+  );
+
+  // ---- 換頁動畫（View Transitions）：點進作品時，那張卡片（或右側預覽圖）放大成內頁主圖；返回時縮回 ----
+  const clearVt = () => document.querySelectorAll<HTMLElement>('.w-ph, .w-pv').forEach((el) => (el.style.viewTransitionName = ''));
+  const photoFor = (href: string) => {
+    const path = new URL(href, location.href).pathname;
+    if (view === 'grid') return cards.find((c) => new URL(c.href).pathname === path)?.querySelector<HTMLElement>('.w-ph') ?? null;
+    return new URL(pvLink.href).pathname === path ? (pvs.find((p) => p.classList.contains('is-on')) ?? null) : null;
+  };
+  window.addEventListener('pageswap', (e: any) => {
+    if (!e.viewTransition) return;
+    clearVt();
+    const el = e.activation?.entry?.url ? photoFor(e.activation.entry.url) : null;
+    if (el) el.style.viewTransitionName = 'work-photo';
+  });
+  // 返回列表時：那件作品的照片還在畫面內才縮回去，不在畫面內就只淡入淡出
+  const inView = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  };
+  window.addEventListener('pagereveal', (e: any) => {
+    clearVt();
+    if (!e.viewTransition) return;
+    const from = (window as any).navigation?.activation?.from?.url;
+    const el = from ? photoFor(from) : null;
+    if (el && inView(el)) el.style.viewTransitionName = 'work-photo';
+  });
+
+  // 手機、桌機寬度切換時（例如平板轉向），調整分段
+  phone.addEventListener('change', reveal);
   render();
+  if (wantType || viewChosen) saveUrl();
 </script>
 
 <style is:global>
-  .w-opt{display:flex;align-items:baseline;gap:10px;background:transparent;border:0;padding:8px 0;font:inherit;color:#5B6165;cursor:pointer;text-align:left;transition:color .3s ease}
-  .w-opt::before{content:"";display:inline-block;width:0;height:1px;background:#22272A;transition:width .4s cubic-bezier(.2,.7,.2,1);align-self:center}
+  .w-opt{position:relative;display:flex;align-items:baseline;gap:10px;background:transparent;border:0;padding:8px 0;font:inherit;color:#5B6165;cursor:pointer;text-align:left;white-space:nowrap;transition:color .3s ease}
+  /* 選中的短線畫在文字左邊的留白裡（手機改成底線），按鈕寬度不變，選中時不會換行 */
+  .w-opt::before{content:"";position:absolute;left:-32px;top:50%;width:22px;height:1px;background:#22272A;transform:scaleX(0);transform-origin:left center;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
   .w-opt[aria-pressed="true"]{color:#22272A}
-  .w-opt[aria-pressed="true"]::before{width:22px}
+  .w-opt[aria-pressed="true"]::before{transform:scaleX(1)}
   .w-opt:hover{color:#22272A}
-  .w-view{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:4px;background:rgba(228,227,222,.92);border:1px solid rgba(34,39,42,.12)}
-  .w-vbtn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#8A8F92;cursor:pointer;transition:color .3s ease,background .3s ease}
+  /* 列表／圖庫切換：作品區右上（手機在標題右邊） */
+  .w-view{position:absolute;top:4px;right:80px;z-index:2;display:flex;gap:4px}
+  .w-vbtn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#5B6165;cursor:pointer;transition:color .3s ease,background .3s ease}
   .w-vbtn:hover{color:#22272A}
   .w-vbtn[aria-pressed="true"]{color:#22272A;background:rgba(34,39,42,.08)}
   .w-vbtn:focus-visible{outline:1px solid #22272A;outline-offset:2px}
-  .w-row{display:grid;grid-template-columns:3.4em minmax(0,1fr) 9em 4.5em;align-items:baseline;gap:20px;padding:20px 0;text-decoration:none;border-bottom:1px solid rgba(34,39,42,.08);transition:opacity .35s ease,padding .45s cubic-bezier(.2,.7,.2,1)}
-  .w-pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .w-row{display:grid;grid-template-columns:54px minmax(0,1fr) 144px 72px;align-items:baseline;gap:20px;padding:20px 0;text-decoration:none;border-bottom:1px solid rgba(34,39,42,.08);transition:opacity .35s ease,padding .45s cubic-bezier(.2,.7,.2,1)}
+  .w-pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .w-pv.is-on{opacity:1;transform:scale(1)}
+  /* 列表平常全部正常顯示；滑鼠移到清單上時，目前那列內縮、其他列淡化（鍵盤操作時只內縮） */
+  @media (hover:hover){.w-scroll:hover .w-row{opacity:.42}.w-scroll:hover .w-row.is-on{opacity:1;padding-left:14px}}
+  .w-scroll:has(.w-row:focus-visible) .w-row.is-on{padding-left:14px}
   .w-card{display:flex;flex-direction:column;gap:12px;text-decoration:none;opacity:0}
   .w-card.ra{animation:w-rise-a .9s cubic-bezier(.2,.7,.2,1) forwards}
   .w-card.rb{animation:w-rise-b .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -244,13 +393,18 @@ const filters = [
   .w-main{flex:1 1 100%!important;padding:20px 20px 120px!important}
   .w-head,.w-type,.w-pvfig{display:none!important}
   .w-row{grid-template-columns:2.2em minmax(0,1fr) auto!important;gap:12px!important}
-  .w-view{bottom:20px}
+  .w-view{top:21px;right:20px}
+  .w-opt::before{left:0;right:0;top:auto;bottom:4px;width:auto}
   }
   .w-opt::before{background:#7A5C45}
   .w-vbtn[aria-pressed="true"]{color:#6B4F3B;background:rgba(122,92,69,.14)}
-  .w-row:hover .en,.w-card:hover .en{color:#6B4F3B}
+  .w-row:hover .en:not(.w-no,.w-year),.w-card:hover .en:not(.w-cardno,.w-cardyear){color:#6B4F3B}
   .w-pvfig{top:72px!important}
-  #w-list[hidden],#w-grid[hidden],li[hidden]{display:none!important}
+  #w-list[hidden],#w-grid[hidden],li[hidden],.w-more[hidden]{display:none!important}
+  .w-more{height:1px}
+  /* 畫面外的列與卡片先不繪製（content-visibility），捲到附近才繪製 */
+  .w-row{content-visibility:auto;contain-intrinsic-block-size:auto 86px}
+  .w-card{content-visibility:auto;contain-intrinsic-block-size:auto 400px}
   /* 桌機：整頁固定一個畫面高，只有中間的作品清單（或圖庫）捲動；左欄與右側預覽不動，預覽垂直置中 */
   @media (min-width:761px){
   .w-page{height:100vh;height:100dvh;min-height:0!important;overflow:hidden}
@@ -271,5 +425,65 @@ const filters = [
   @media (min-width:761px) and (max-width:1179px){
   .w-pvfig{display:none!important}
   .w-main{padding-left:48px!important;padding-right:48px!important}
+  .w-view{right:48px}
   }
+  /* ---- 版面（原本寫在各元素 style 屬性上） ---- */
+  .w-layout{position:relative;flex:1;display:flex;flex-wrap:wrap;align-items:stretch}
+  .w-aside{flex:0 0 280px;box-sizing:border-box;padding:60px 56px;border-right:1px solid rgba(34,39,42,0.1);display:flex;flex-direction:column;gap:52px;position:relative}
+  .w-titlewrap{display:flex;flex-direction:column;gap:10px}
+  .w-title{margin:0;display:flex;flex-direction:column;gap:8px}
+  .w-title-en{font-size:58px;line-height:0.9;font-weight:400}
+  .w-title-zh{font-size:15px;letter-spacing:0.42em;font-weight:400}
+  .w-filter{display:flex;flex-direction:column;gap:2px}
+  .w-flabel{font-size:13px;color:#5B6165;letter-spacing:0.1em;margin-bottom:6px}
+  .w-opt-en{font-size:17px}
+  .w-opt-zh{font-size:13px;letter-spacing:0.2em}
+  .w-main{flex:1 1 600px;min-width:0;box-sizing:border-box;padding:60px 80px 100px}
+  .w-empty{margin:0;padding:22px 0;border-top:1px solid rgba(34,39,42,0.1);border-bottom:1px solid rgba(34,39,42,0.1);font-size:14px;font-weight:400;color:#5B6165}
+  .w-listwrap{display:flex;flex-wrap:wrap;gap:52px 64px;align-items:flex-start}
+  .w-listcol{flex:1 1 420px;min-width:0}
+  .w-head{display:grid;grid-template-columns:54px minmax(0,1fr) 144px 72px;gap:20px;padding-bottom:10px;border-bottom:1px solid rgba(34,39,42,0.28);font-size:13px;color:#5B6165;letter-spacing:0.06em}
+  .w-scroll{list-style:none;margin:0;padding:0}
+  .w-no{font-size:15px;color:#5B6165}
+  .w-name{display:flex;flex-direction:column;gap:4px}
+  .w-name-en{font-size:19px;line-height:1.1}
+  .w-name-zh{font-size:13px;letter-spacing:0.16em}
+  .w-type{font-size:13px;font-weight:400;color:#5B6165}
+  .w-year{font-size:15px;color:#5B6165}
+  .w-pvfig{flex:0 1 340px;min-width:260px;margin:0;position:sticky;top:24px;display:flex;flex-direction:column;gap:14px}
+  .w-pvlink{display:block;position:relative;aspect-ratio:1 / 1;overflow:hidden;background:#D6D4CD}
+  .w-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));align-items:start;gap:72px 40px}
+  .w-cardimg{aspect-ratio:1 / 1;overflow:hidden;background:#D6D4CD}
+  .w-cardmeta{display:grid;grid-template-columns:auto minmax(0, 1fr) auto;align-items:baseline;gap:12px}
+  .w-cardno{font-size:14px;color:#5B6165}
+  .w-cardname{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .w-cardname-en{font-size:19px;line-height:1.15}
+  .w-cardname-zh{font-size:13px;letter-spacing:0.16em}
+  .w-cardtype{font-size:13px;color:#5B6165}
+  .w-cardside{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+  .w-cardyear{font-size:15px;color:#5B6165}
+  /* 手機圖庫：兩欄；卡片資訊改成「編號、年份」一行＋名稱，不顯示類型 */
+  @media (max-width:760px){
+  #w-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}
+  .w-card{gap:10px;contain-intrinsic-block-size:auto 240px}
+  .w-cardmeta{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"no side" "name name";gap:4px 8px}
+  .w-cardno{grid-area:no;font-size:14px}
+  .w-cardside{grid-area:side}
+  .w-cardname{grid-area:name}
+  .w-cardtype{display:none}
+  .w-cardname-en{font-size:17px}
+  .w-cardyear{font-size:14px}
+  }
+  /* 年份導軌（桌機）：作品區左邊的細線上列出年份，捲動時標記滑到目前的年份 */
+  .w-rail{position:absolute;left:300px;top:60px;z-index:1;display:flex;flex-direction:column;border-left:1px solid rgba(34,39,42,.14)}
+  .w-rail-mark{position:absolute;left:-1px;top:0;width:1px;height:24px;background:#7A5C45;transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  .w-yr{display:block;height:24px;padding:0 0 0 9px;background:transparent;border:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:14px;line-height:24px;color:#5B6165;cursor:pointer;text-align:left;transition:color .3s ease}
+  .w-yr:hover{color:#22272A}
+  .w-yr[aria-current="true"]{color:#6B4F3B}
+  .w-yr:disabled{opacity:.35;cursor:default}
+  .w-yr:focus-visible{outline-offset:0}
+  /* 1180px 以下側欄和列表之間的空間不夠，不顯示導軌 */
+  @media (max-width:1179px){.w-rail{display:none}}
+  @media (prefers-reduced-motion:reduce){.w-rail-mark,.w-yr{transition:none}}
 </style>
+</Base>

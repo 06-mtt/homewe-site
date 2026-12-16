@@ -6,12 +6,24 @@ import type { ImageMetadata } from 'astro';
 export const TYPES = {
   residential: { en: 'Residential', zh: '住宅空間' },
   commercial: { en: 'Commercial', zh: '商業空間' },
+  public: { en: 'Public', zh: '公共空間' },
+  architecture: { en: 'Architecture', zh: '建築外觀' },
+} as const;
+
+/** 年份欄的標題 */
+export const YEAR_FIELD = {
+  Year: '年份',
+  Completed: '完工',
+  Expected: '預計完工',
 } as const;
 
 type Photo = CollectionEntry<'works'>['data']['photos'][number];
 
 /** 與 scripts/lib/photo.mjs 的 HAS_L 相同：正方形邊長超過才有 l（1600px）大圖 */
 const HAS_L = 920;
+
+/** 分享預覽圖（og.jpg）的邊長：有大圖用 1200，沒有就用 800 */
+export const ogSize = (s: number) => (s > HAS_L ? 1200 : Math.min(800, s));
 
 /** 作品照片的網址（照片已預先做成 WebP：l 1600、m 800、t 160） */
 export function photoSrc(slug: string, p: Photo) {

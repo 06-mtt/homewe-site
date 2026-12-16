@@ -8,6 +8,7 @@
   "yearLabel": "2018",
   "yearField": "Year",
   "rendering": true,
+  "series": "富都苑",
   "photos": [
     {
       "file": "01",
@@ -45,5 +46,6 @@
       "file": "09",
       "s": 1095
     }
-  ]
+  ],
+  "cover": "03"
 }

@@ -3,7 +3,7 @@
   "en": "Minde 4th St.",
   "zh": "民德四街",
   "date": "2022-05-18",
-  "type": "residential",
+  "type": "architecture",
   "location": "花蓮市",
   "yearLabel": "2022",
   "yearField": "Year",
@@ -11,27 +11,27 @@
   "photos": [
     {
       "file": "01",
-      "s": 4800
+      "s": 6400
     },
     {
       "file": "02",
-      "s": 4800
+      "s": 6400
     },
     {
       "file": "03",
-      "s": 4800
+      "s": 6400
     },
     {
       "file": "04",
-      "s": 4800
+      "s": 6400
     },
     {
       "file": "05",
-      "s": 4800
+      "s": 6400
     },
     {
       "file": "06",
-      "s": 4800
+      "s": 6400
     }
   ]
 }

@@ -1,0 +1,50 @@
+---
+// 作品內頁「同建案其他作品」：作品 JSON 有相同 series 的作品互相連結（最多 12 件，由新到舊）。
+// 桌機放在左欄資料下方，手機（mobile）放在照片縮圖列下方。
+import { photoSrc, type Work } from '../lib/works';
+
+interface Props {
+  items: Work[];
+  current: Work;
+  mobile?: boolean;
+}
+const { items, current, mobile = false } = Astro.props;
+---
+{items.length > 0 && (
+  <nav class:list={['p-series', mobile && 'p-series-m']} aria-label={`同建案其他作品：${current.data.series}`}>
+    <p class="p-near-label"><span class="en p-near-label-en">Same project</span><span class="p-near-label-zh">同建案其他作品</span></p>
+    <ul class="p-series-list">
+      {items.map((w) => (
+        <li>
+          <a class="p-series-item" href={w.href} aria-label={`${w.data.zh} ${w.data.en} ${w.data.yearLabel}`}>
+            <img class="p-series-img" src={photoSrc(w.slug, w.cover).t} alt="" width="160" height="160" loading="lazy" decoding="async" />
+            <span class="en p-series-year">{w.data.yearLabel}</span>
+            {w.data.zh !== current.data.zh && <span class="zh p-series-name">{w.data.zh}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .p-series{display:flex;flex-direction:column;gap:14px}
+  .p-series-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,64px);gap:18px 12px}
+  .p-series-item{display:flex;flex-direction:column;gap:7px;text-decoration:none;color:#5B6165}
+  .p-series-img{display:block;width:64px;height:64px;object-fit:cover;background:#D6D4CD;opacity:.82;transition:opacity .3s ease}
+  .p-series-item:hover .p-series-img,.p-series-item:focus-visible .p-series-img{opacity:1}
+  .p-series-item:hover{color:#22272A}
+  .p-series-year{font-size:14px;line-height:1}
+  .p-series-name{font-size:13px;line-height:1.4}
+  :global(.p-dark) .p-series-item{color:#A3A6A4}
+  :global(.p-dark) .p-series-item:hover{color:#C9A27E}
+  :global(.p-dark) .p-series-img{background:#2A2F31}
+  .p-series-m{display:none;margin-top:28px}
+  @media (max-width:760px){
+    :global(.p-info) .p-series{display:none}
+    .p-series-m{display:flex}
+    .p-series-list{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+    .p-series-img{width:100%;height:auto;aspect-ratio:1 / 1}
+  }
+  @media (prefers-reduced-motion:reduce){.p-series-img{transition:none}}
+</style>

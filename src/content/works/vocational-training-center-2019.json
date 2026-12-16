@@ -1,9 +1,9 @@
 {
   "draft": false,
-  "en": "Vocational Training Center",
+  "en": "Vocational Training Bureau",
   "zh": "職訓局",
   "date": "2019",
-  "type": "commercial",
+  "type": "public",
   "location": "花蓮市",
   "yearLabel": "2019",
   "yearField": "Year",
@@ -53,5 +53,6 @@
       "file": "12",
       "s": 1238
     }
-  ]
+  ],
+  "cover": "04"
 }
