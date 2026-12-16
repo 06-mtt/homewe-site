@@ -297,7 +297,21 @@ const years = [...new Set(works.map((w) => w.data.yearLabel))];
     const li = items().find((li) => li.getBoundingClientRect().bottom > t);
     if (li?.dataset.year) markYear(li.dataset.year);
   }
+  // 導軌的上下端對齊中間捲動區（列表：表頭下方到畫面底；圖庫：扣掉上方留白），年份平均分布在這段高度內
+  function placeRail() {
+    const sc = scroller();
+    const box = rail.offsetParent;
+    if (!desk.matches || !sc || !box) return;
+    const r = sc.getBoundingClientRect();
+    const p = box.getBoundingClientRect();
+    const pad = parseFloat(getComputedStyle(sc).paddingTop) || 0;
+    rail.style.top = `${r.top + pad - p.top}px`;
+    rail.style.bottom = `${p.bottom - r.bottom}px`;
+    const b = yrs.find((b) => b.dataset.year === curYear);
+    if (b) mark.style.transform = `translateY(${b.offsetTop}px)`;
+  }
   function syncYears() {
+    placeRail();
     const have = new Set(items().map((li) => li.dataset.year));
     yrs.forEach((b) => (b.disabled = !have.has(b.dataset.year)));
     curYear = '';
@@ -314,7 +328,10 @@ const years = [...new Set(works.map((w) => w.data.yearLabel))];
   };
   list.querySelector('.w-scroll')!.addEventListener('scroll', onScroll, { passive: true });
   grid.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('resize', () => {
+    placeRail();
+    onScroll();
+  });
   yrs.forEach((b) =>
     b.addEventListener('click', () => {
       const sc = scroller();
@@ -384,7 +401,7 @@ const years = [...new Set(works.map((w) => w.data.yearLabel))];
   @keyframes w-rise-b{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
   .w-ph{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
   .w-card:hover .w-ph,.w-card:focus-visible .w-ph{transform:scale(1.035)}
-  @media (prefers-reduced-motion:reduce){.w-vbtn,.w-opt,.w-opt::before,.w-row,.w-pv,.w-ph{transition:none}.w-card.ra,.w-card.rb{animation:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.w-vbtn,.w-opt,.w-opt::before,.w-row,.w-pv,.w-ph,.w-cardimg{transition:none}.w-card.ra,.w-card.rb{animation:none;opacity:1}}
   @media (max-width:760px){
   .w-aside{flex:1 1 100%!important;padding:28px 20px 0!important;gap:16px!important;border-right:0!important}
   .w-aside h1 .en{font-size:44px!important}
@@ -451,9 +468,11 @@ const years = [...new Set(works.map((w) => w.data.yearLabel))];
   .w-type{font-size:13px;font-weight:400;color:#5B6165}
   .w-year{font-size:15px;color:#5B6165}
   .w-pvfig{flex:0 1 340px;min-width:260px;margin:0;position:sticky;top:24px;display:flex;flex-direction:column;gap:14px}
-  .w-pvlink{display:block;position:relative;aspect-ratio:1 / 1;overflow:hidden;background:#D6D4CD}
+  .w-pvlink{display:block;position:relative;aspect-ratio:1 / 1;overflow:hidden;background:#D6D4CD;box-shadow:0 1px 3px rgba(34,39,42,.08),0 36px 48px -30px rgba(34,39,42,.5)}
   .w-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));align-items:start;gap:72px 40px}
-  .w-cardimg{aspect-ratio:1 / 1;overflow:hidden;background:#D6D4CD}
+  /* 圖庫卡片：柔和的下方陰影，滑過時陰影加深、像微微浮起（卡片有 content-visibility，陰影不往左右擴散以免被裁切） */
+  .w-cardimg{aspect-ratio:1 / 1;overflow:hidden;background:#D6D4CD;box-shadow:0 1px 2px rgba(34,39,42,.07),0 24px 26px -24px rgba(34,39,42,.5);transition:box-shadow .6s cubic-bezier(.2,.7,.2,1)}
+  .w-card:hover .w-cardimg,.w-card:focus-visible .w-cardimg{box-shadow:0 1px 2px rgba(34,39,42,.09),0 32px 30px -28px rgba(34,39,42,.62)}
   .w-cardmeta{display:grid;grid-template-columns:auto minmax(0, 1fr) auto;align-items:baseline;gap:12px}
   .w-cardno{font-size:14px;color:#5B6165}
   .w-cardname{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -475,7 +494,7 @@ const years = [...new Set(works.map((w) => w.data.yearLabel))];
   .w-cardyear{font-size:14px}
   }
   /* 年份導軌（桌機）：作品區左邊的細線上列出年份，捲動時標記滑到目前的年份 */
-  .w-rail{position:absolute;left:300px;top:60px;z-index:1;display:flex;flex-direction:column;border-left:1px solid rgba(34,39,42,.14)}
+  .w-rail{position:absolute;left:300px;top:98px;bottom:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid rgba(34,39,42,.14)}
   .w-rail-mark{position:absolute;left:-1px;top:0;width:1px;height:24px;background:#7A5C45;transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
   .w-yr{display:block;height:24px;padding:0 0 0 9px;background:transparent;border:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:14px;line-height:24px;color:#5B6165;cursor:pointer;text-align:left;transition:color .3s ease}
   .w-yr:hover{color:#22272A}
