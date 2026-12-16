@@ -1,0 +1,40 @@
+{
+  "draft": false,
+  "en": "Sales Gallery",
+  "zh": "建案接待中心",
+  "date": "2026-12",
+  "note": "只知道 2026 年完工、沒有月份；date 暫填 2026-12，讓它排在美崙之星（2026-09）之後，待確認。",
+  "type": "commercial",
+  "typeLabel": "商業空間",
+  "location": "花蓮市",
+  "scope": "模型展示區、洽談區、辦公區",
+  "yearLabel": "2026",
+  "yearField": "Completed",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01.jpg",
+      "alt": "模型展示"
+    },
+    {
+      "file": "02.jpg",
+      "alt": "入口"
+    },
+    {
+      "file": "03.jpg",
+      "alt": "展示與洽談"
+    },
+    {
+      "file": "04.jpg",
+      "alt": "洽談區"
+    },
+    {
+      "file": "05.jpg",
+      "alt": "洽談區"
+    },
+    {
+      "file": "06.jpg",
+      "alt": "辦公區"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# 推送到 main 分支時自動建置並部署到 GitHub Pages
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 設定網址與路徑
+        id: paths
+        run: |
+          OWNER="$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')"
+          REPO="${{ github.event.repository.name }}"
+          if [ -n "${{ vars.CUSTOM_DOMAIN }}" ]; then
+            echo "site=https://${{ vars.CUSTOM_DOMAIN }}" >> "$GITHUB_OUTPUT"; echo "base=/" >> "$GITHUB_OUTPUT"
+          elif [ "$(echo "$REPO" | tr '[:upper:]' '[:lower:]')" = "$OWNER.github.io" ]; then
+            echo "site=https://$OWNER.github.io" >> "$GITHUB_OUTPUT"; echo "base=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "site=https://$OWNER.github.io" >> "$GITHUB_OUTPUT"; echo "base=/$REPO" >> "$GITHUB_OUTPUT"
+          fi
+      - run: npm run build
+        env:
+          SITE_URL: ${{ steps.paths.outputs.site }}
+          BASE_PATH: ${{ steps.paths.outputs.base }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

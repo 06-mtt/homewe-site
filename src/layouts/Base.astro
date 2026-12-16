@@ -1,0 +1,80 @@
+---
+import { url } from '../lib/url';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { COMPANY, DEFAULT_DESCRIPTION } from '../site.config';
+import ogDefault from '../assets/home/01.jpg';
+
+interface Props {
+  title?: string; // 不含網站名稱的頁面標題；首頁留空
+  description?: string;
+  rootClass?: string; // 加在最外層 .pg 上的 class
+  rootStyle?: string;
+  bodyBg?: string;
+}
+const { title, description = DEFAULT_DESCRIPTION, rootClass = '', rootStyle = '', bodyBg } = Astro.props;
+const fullTitle = title ? `${title}｜${COMPANY.en} ${COMPANY.zh}` : `${COMPANY.en} ${COMPANY.zh}`;
+const og = await getImage({ src: ogDefault, width: 1200, format: 'jpg', quality: 85 });
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${COMPANY.en} ${COMPANY.zh}`} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={abs(og.src)} />
+    <meta property="og:locale" content="zh_TW" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={bodyBg || '#E4E3DE'} />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('/favicon-32.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Chiron+Sung+HK:wght@400;600&family=Chiron+Hei+HK:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    {bodyBg && <style set:html={`body{background:${bodyBg}!important}`} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <div id="pg" class:list={['pg', rootClass]} style={rootStyle}>
+      <slot />
+    </div>
+    <script>
+      // 換頁：點站內連結時目前頁 0.32s 淡出，再前往新頁（新頁 0.5s 淡入由 CSS 處理）
+      const root = document.getElementById('pg')!;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let timer: number | undefined;
+      root.addEventListener('click', (e) => {
+        if (reduce || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+        if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin) return;
+        const norm = (p: string) => p.replace(/index\.html$/, '').replace(/\/?$/, '/');
+        if (norm(url.pathname) === norm(location.pathname)) return;
+        e.preventDefault();
+        document.dispatchEvent(new CustomEvent('pg:leave'));
+        root.classList.add('leaving');
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          location.href = url.href;
+        }, 320);
+      });
+      // 從上一頁返回（bfcache）時恢復顯示
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) root.classList.remove('leaving');
+      });
+    </script>
+  </body>
+</html>

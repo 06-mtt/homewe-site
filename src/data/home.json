@@ -1,0 +1,24 @@
+{
+  "slides": [
+    {
+      "image": "01.jpg",
+      "work": "sales-gallery",
+      "alt": "建案接待中心模型展示區（3D 渲染圖）"
+    },
+    {
+      "image": "02.jpg",
+      "work": "residential-lobby",
+      "alt": "集合住宅大廳接待櫃台（3D 渲染圖）"
+    },
+    {
+      "image": "03.jpg",
+      "work": "sales-gallery",
+      "alt": "建案接待中心展示與洽談區（3D 渲染圖）"
+    },
+    {
+      "image": "04.jpg",
+      "work": "residential-lobby",
+      "alt": "集合住宅大廳落地窗（3D 渲染圖）"
+    }
+  ]
+}

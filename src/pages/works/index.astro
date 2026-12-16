@@ -1,0 +1,236 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { getWorks, photoMeta, photoAlt, responsive, TYPES } from '../../lib/works';
+
+const works = await getWorks();
+const items = await Promise.all(
+  works.map(async (w) => {
+    const cover = w.data.photos.find((p) => p.file === w.coverFile);
+    const img = await responsive(photoMeta(w.slug, w.coverFile), [480, 800, 1200]);
+    return { w, img, alt: photoAlt(w, cover?.alt) };
+  }),
+);
+// 類型篩選：全部 + 有作品的類型
+const filters = [
+  { key: 'All', en: 'All', zh: '全部' },
+  ...(Object.keys(TYPES) as (keyof typeof TYPES)[])
+    .filter((t) => works.some((w) => w.data.type === t))
+    .map((t) => ({ key: TYPES[t].en, en: TYPES[t].en, zh: TYPES[t].zh })),
+];
+---
+<Base
+  title="Works 作品"
+  description="宏暐設計作品集：花蓮住宅空間與商業空間室內設計作品。"
+  rootStyle="width: 100%; min-height: 100vh; box-sizing: border-box; background: #E4E3DE; color: #22272A; display: flex; flex-direction: column; font-family: 'Chiron Hei HK', sans-serif; font-weight: 300"
+>
+  <SiteHeader current="works" />
+
+  <main style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+    <aside class="w-aside" style="flex: 0 0 280px; box-sizing: border-box; padding: 60px 56px; border-right: 1px solid rgba(34,39,42,0.1); display: flex; flex-direction: column; gap: 52px; position: relative">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h1 style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <span class="en" style="font-size: 58px; line-height: 0.9; font-weight: 400">Works</span>
+          <span class="zh" style="font-size: 15px; letter-spacing: 0.42em; font-weight: 400">作品</span>
+        </h1>
+      </div>
+
+      <div class="w-filter" role="group" aria-label="依類型篩選 Filter by type" style="display: flex; flex-direction: column; gap: 2px">
+        <span class="w-flabel" style="font-size: 12px; color: #5B6165; letter-spacing: 0.1em; margin-bottom: 6px">Type　類型</span>
+        {filters.map((f, i) => (
+          <button class="w-opt" type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.key}><span class="en" style="font-size: 17px">{f.en}</span><span class="zh" style="font-size: 12px; letter-spacing: 0.2em">{f.zh}</span></button>
+        ))}
+      </div>
+    </aside>
+
+    <section class="w-main" style="flex: 1 1 600px; min-width: 0; box-sizing: border-box; padding: 60px 80px 100px">
+      <p id="w-empty" hidden style="margin: 0; padding: 22px 0; border-top: 1px solid rgba(34,39,42,0.1); border-bottom: 1px solid rgba(34,39,42,0.1); font-size: 14px; font-weight: 300; color: #5B6165">此類別尚無作品　No projects in this category yet</p>
+
+      <div id="w-list" style="display: flex; flex-wrap: wrap; gap: 52px 64px; align-items: flex-start">
+        <div style="flex: 1 1 420px; min-width: 0">
+          <div class="w-head" aria-hidden="true" style="display: grid; grid-template-columns: 3.4em minmax(0, 1fr) 9em 4.5em; gap: 20px; padding-bottom: 10px; border-bottom: 1px solid rgba(34,39,42,0.28); font-size: 12px; color: #5B6165; letter-spacing: 0.06em">
+            <span>No.</span><span>Project　名稱</span><span>Type　類型</span><span>Year</span>
+          </div>
+          <ul style="list-style: none; margin: 0; padding: 0">
+            {items.map(({ w }, i) => (
+              <li data-type={w.typeEn}>
+                <a class="w-row" href={w.href} data-i={i} style={`opacity: ${i === 0 ? 1 : 0.42}; padding-left: ${i === 0 ? '14px' : '0px'}`}>
+                  <span class="en" style="font-size: 15px; color: #5B6165">{w.no}</span>
+                  <span style="display: flex; flex-direction: column; gap: 4px">
+                    <span class="en" style="font-size: 19px; line-height: 1.1">{w.data.en}</span>
+                    <span class="zh" style="font-size: 13px; letter-spacing: 0.16em">{w.data.zh}</span>
+                  </span>
+                  <span class="w-type" style="font-size: 13px; font-weight: 300; color: #5B6165">{w.typeEn}　{w.typeZh}</span>
+                  <span class="en" style="font-size: 15px; color: #5B6165">{w.data.yearLabel}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <figure class="w-pvfig" style="flex: 0 1 340px; min-width: 260px; margin: 0; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 14px">
+          <a id="w-pvlink" href={items[0]?.w.href} tabindex="-1" style="display: block; position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #D6D4CD">
+            {items.map(({ img, alt }, i) => (
+              <img class="w-pv" src={img.src} srcset={img.srcset} sizes="340px" alt={i === 0 ? alt : ''} data-alt={alt} data-i={i} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={`opacity: ${i === 0 ? 1 : 0}; transform: ${i === 0 ? 'scale(1)' : 'scale(1.06)'}`} />
+            ))}
+          </a>
+        </figure>
+      </div>
+
+      <ul id="w-grid" hidden style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; gap: 72px 40px">
+        {items.map(({ w, img, alt }, i) => (
+          <li data-type={w.typeEn}>
+            <a class="w-card ra" href={w.href} style={`animation-delay: ${(i * 0.08).toFixed(2)}s`}>
+              <div style="aspect-ratio: 1 / 1; overflow: hidden; background: #D6D4CD">
+                <img class="w-ph" src={img.src} srcset={img.srcset} sizes="(max-width: 760px) 100vw, (max-width: 1400px) 45vw, 33vw" alt={alt} loading="lazy" decoding="async" />
+              </div>
+              <div style="display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 12px">
+                <span class="en" style="font-size: 14px; color: #5B6165">{w.no}</span>
+                <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                  <span class="en" style="font-size: 19px; line-height: 1.15">{w.data.en}</span>
+                  <span class="zh" style="font-size: 12px; letter-spacing: 0.16em">{w.data.zh}</span>
+                </span>
+                <span style="font-size: 12px; font-weight: 300; color: #5B6165">{w.typeEn}　{w.typeZh}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="w-view" role="group" aria-label="顯示方式 View">
+      <button class="w-vbtn" id="w-vlist" type="button" aria-label="列表 Index" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 5h16M2 10h16M2 15h16"></path></svg></button>
+      <button class="w-vbtn" id="w-vgrid" type="button" aria-label="圖庫 Gallery" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="3.5" width="13" height="13"></rect></svg></button>
+    </div>
+  </main>
+</Base>
+
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+  const list = $('w-list');
+  const grid = $('w-grid');
+  const empty = $('w-empty');
+  const vList = $('w-vlist');
+  const vGrid = $('w-vgrid');
+  const pvLink = $('w-pvlink') as HTMLAnchorElement;
+  const rows = [...document.querySelectorAll<HTMLAnchorElement>('.w-row')];
+  const rowLis = rows.map((r) => r.parentElement as HTMLElement);
+  const pvs = [...document.querySelectorAll<HTMLImageElement>('.w-pv')];
+  const cards = [...document.querySelectorAll<HTMLAnchorElement>('.w-card')];
+  const cardLis = cards.map((c) => c.parentElement as HTMLElement);
+  const opts = [...document.querySelectorAll<HTMLButtonElement>('.w-opt')];
+
+  let view: 'list' | 'grid' = window.matchMedia('(max-width: 760px)').matches ? 'grid' : 'list';
+  let filter = 'All';
+  let cur = 0; // 目前（篩選後清單中的）第幾個
+  let run = 0;
+
+  const visible = () => rowLis.map((li, i) => (filter === 'All' || li.dataset.type === filter ? i : -1)).filter((i) => i >= 0);
+
+  function paintList() {
+    const vis = visible();
+    const c = Math.min(cur, vis.length - 1);
+    const active = vis[c];
+    rows.forEach((r, i) => {
+      const on = i === active;
+      r.style.opacity = on ? '1' : '0.42';
+      r.style.paddingLeft = on ? '14px' : '0px';
+    });
+    pvs.forEach((img, i) => {
+      const on = i === active;
+      if (on) img.loading = 'eager';
+      img.style.opacity = on ? '1' : '0';
+      img.style.transform = on ? 'scale(1)' : 'scale(1.06)';
+      img.alt = on ? img.dataset.alt || '' : '';
+    });
+    if (active != null) pvLink.href = rows[active].href;
+  }
+
+  function render() {
+    const vis = visible();
+    rowLis.forEach((li, i) => (li.hidden = !vis.includes(i)));
+    cardLis.forEach((li, i) => (li.hidden = !vis.includes(i)));
+    // 圖庫卡片依序上移淡入（重新播放動畫：在兩組同樣的 keyframes 之間切換）
+    const cls = run % 2 ? 'rb' : 'ra';
+    let k = 0;
+    cards.forEach((c, i) => {
+      c.classList.remove('ra', 'rb');
+      c.classList.add(cls);
+      if (vis.includes(i)) c.style.animationDelay = (k++ * 0.08).toFixed(2) + 's';
+    });
+    empty.hidden = vis.length > 0;
+    list.hidden = view !== 'list' || vis.length === 0;
+    grid.hidden = view !== 'grid' || vis.length === 0;
+    vList.setAttribute('aria-pressed', view === 'list' ? 'true' : 'false');
+    vGrid.setAttribute('aria-pressed', view === 'grid' ? 'true' : 'false');
+    opts.forEach((o) => o.setAttribute('aria-pressed', o.dataset.filter === filter ? 'true' : 'false'));
+    paintList();
+  }
+
+  rows.forEach((r) => {
+    const enter = () => {
+      const c = visible().indexOf(Number(r.dataset.i));
+      if (c >= 0 && c !== cur) {
+        cur = c;
+        paintList();
+      }
+    };
+    r.addEventListener('mouseenter', enter);
+    r.addEventListener('focus', enter);
+  });
+  opts.forEach((o) =>
+    o.addEventListener('click', () => {
+      filter = o.dataset.filter || 'All';
+      cur = 0;
+      run++;
+      render();
+    }),
+  );
+  vList.addEventListener('click', () => {
+    view = 'list';
+    render();
+  });
+  vGrid.addEventListener('click', () => {
+    view = 'grid';
+    run++;
+    render();
+  });
+  render();
+</script>
+
+<style is:global>
+  .w-opt{display:flex;align-items:baseline;gap:10px;background:transparent;border:0;padding:8px 0;font:inherit;color:#5B6165;cursor:pointer;text-align:left;transition:color .3s ease}
+  .w-opt::before{content:"";display:inline-block;width:0;height:1px;background:#22272A;transition:width .4s cubic-bezier(.2,.7,.2,1);align-self:center}
+  .w-opt[aria-pressed="true"]{color:#22272A}
+  .w-opt[aria-pressed="true"]::before{width:22px}
+  .w-opt:hover{color:#22272A}
+  .w-view{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:4px;background:rgba(228,227,222,.92);border:1px solid rgba(34,39,42,.12)}
+  .w-vbtn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#8A8F92;cursor:pointer;transition:color .3s ease,background .3s ease}
+  .w-vbtn:hover{color:#22272A}
+  .w-vbtn[aria-pressed="true"]{color:#22272A;background:rgba(34,39,42,.08)}
+  .w-vbtn:focus-visible{outline:1px solid #22272A;outline-offset:2px}
+  .w-row{display:grid;grid-template-columns:3.4em minmax(0,1fr) 9em 4.5em;align-items:baseline;gap:20px;padding:20px 0;text-decoration:none;border-bottom:1px solid rgba(34,39,42,.08);transition:opacity .35s ease,padding .45s cubic-bezier(.2,.7,.2,1)}
+  .w-pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .w-card{display:flex;flex-direction:column;gap:12px;text-decoration:none;opacity:0}
+  .w-card.ra{animation:w-rise-a .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .w-card.rb{animation:w-rise-b .9s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes w-rise-a{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes w-rise-b{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .w-ph{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .w-card:hover .w-ph,.w-card:focus-visible .w-ph{transform:scale(1.035)}
+  @media (prefers-reduced-motion:reduce){.w-vbtn,.w-opt,.w-opt::before,.w-row,.w-pv,.w-ph{transition:none}.w-card.ra,.w-card.rb{animation:none;opacity:1}}
+  @media (max-width:760px){
+  .w-aside{flex:1 1 100%!important;padding:28px 20px 0!important;gap:16px!important;border-right:0!important}
+  .w-aside h1 .en{font-size:44px!important}
+  .w-filter{flex-direction:row!important;flex-wrap:wrap;align-items:baseline;gap:0 20px!important}
+  .w-flabel{display:none}
+  .w-main{flex:1 1 100%!important;padding:20px 20px 120px!important}
+  .w-head,.w-type,.w-pvfig{display:none!important}
+  .w-row{grid-template-columns:2.2em minmax(0,1fr) auto!important;gap:12px!important}
+  .w-view{bottom:20px}
+  }
+  .w-opt::before{background:#7A5C45}
+  .w-vbtn[aria-pressed="true"]{color:#6B4F3B;background:rgba(122,92,69,.14)}
+  .w-row:hover .en,.w-card:hover .en{color:#6B4F3B}
+  .w-pvfig{top:72px!important}
+  #w-list[hidden],#w-grid[hidden],li[hidden]{display:none!important}
+</style>

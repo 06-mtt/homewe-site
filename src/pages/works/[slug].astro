@@ -1,0 +1,329 @@
+---
+import { url } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { getWorks, photoMeta, photoAlt, responsive, single, type Work } from '../../lib/works';
+
+export async function getStaticPaths() {
+  const works = await getWorks();
+  return works.map((w, k) => ({
+    params: { slug: w.slug },
+    // 列表由新到舊：上一個作品 = 列表中的前一個（較新），下一個作品 = 後一個（較舊）
+    props: { work: w, prev: works[k - 1] ?? null, next: works[k + 1] ?? null },
+  }));
+}
+
+interface Props {
+  work: Work;
+  prev: Work | null;
+  next: Work | null;
+}
+const { work, prev, next } = Astro.props;
+const d = work.data;
+
+const shots = await Promise.all(
+  d.photos.map(async (p, k) => {
+    const meta = photoMeta(work.slug, p.file);
+    const main = await responsive(meta, [800, 1400, 2000]);
+    const full = await single(meta, 2000, 86);
+    const thumb = await single(meta, 160, 75);
+    return { ...main, full, thumb, alt: photoAlt(work, p.alt), label: `顯示第 ${k + 1} 張` };
+  }),
+);
+const typeLabel = d.typeLabel || work.typeZh;
+const yearZh = d.yearField === 'Completed' ? '完工' : '年份';
+const fields = [
+  { en: 'Location', zh: '地點', val: d.location },
+  { en: 'Type', zh: '類型', val: typeLabel },
+  { en: 'Scope', zh: '範圍', val: d.scope },
+  { en: d.yearField, zh: yearZh, val: d.yearLabel },
+];
+const near = [
+  prev && { w: prev, en: 'Previous project', zh: '上一個作品', arrow: true },
+  next && { w: next, en: 'Next project', zh: '下一個作品', arrow: false },
+].filter(Boolean) as { w: Work; en: string; zh: string; arrow: boolean }[];
+const sizes = '(max-width: 760px) 100vw, 600px';
+---
+<Base
+  title={`${d.zh} ${d.en}`}
+  description={`${d.zh}（${d.en}）｜${d.location}・${typeLabel}・${d.scope}。宏暐設計作品。`}
+  rootClass="p-dark"
+  bodyBg="#1E2224"
+  rootStyle="width: 100%; min-height: 100vh; box-sizing: border-box; background: #E4E3DE; color: #22272A; display: flex; flex-direction: column; font-family: 'Chiron Hei HK', sans-serif; font-weight: 300"
+>
+  <SiteHeader current="works" />
+
+  <main style="flex: 1; display: flex; flex-wrap: wrap">
+    <section class="p-info" aria-label="作品資料" style="flex: 5 1 400px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px; padding: 52px 80px 68px; border-right: 1px solid rgba(34,39,42,0.1)">
+      <a href={url('/works/')} style="display: flex; align-items: center; gap: 10px; align-self: flex-start; padding: 10px 0; font-size: 13px; color: #5B6165; text-decoration: none">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 1L3 6l5 5"></path></svg>
+        <span class="en" style="font-size: 15px">All works</span><span class="zh" style="font-size: 12px; letter-spacing: 0.2em">作品列表</span>
+      </a>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h1 style="margin: 0; display: flex; flex-direction: column; gap: 10px; font-weight: 400">
+          <span class="en" style="font-size: 37px; line-height: 1">{d.en}</span>
+          <span class="zh" style="font-size: 15px; letter-spacing: 0.24em">{d.zh}</span>
+        </h1>
+      </div>
+
+      <dl class="p-dl" style="margin: 0; display: grid; grid-template-columns: 10.5em minmax(0, 1fr); align-items: baseline; gap: 12px 16px; font-size: 14px; font-weight: 300">
+        {fields.map((f) => (
+          <Fragment>
+            <dt style="display: grid; grid-template-columns: 6.5em auto; align-items: baseline; color: #5B6165"><span class="en dt-en" style="font-size: 14px">{f.en}</span><span class="zh" style="font-size: 13px; letter-spacing: 0.12em">{f.zh}</span></dt><dd style="margin: 0">{f.val}</dd>
+          </Fragment>
+        ))}
+      </dl>
+      {near.length > 0 && (
+        <div class="p-nearwrap" style="margin-top: auto; display: flex; flex-direction: column; gap: 20px">
+          {near.map((n) => (
+            <a class="p-near" href={n.w.href}><span style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #5B6165">{n.arrow && <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg>}<span class="en" style="font-size: 14px">{n.en}</span><span style="letter-spacing: 0.16em">{n.zh}</span></span><span style="display: flex; align-items: baseline; gap: 10px"><span class="en" style="font-size: 22px">{n.w.data.en}</span><span class="zh" style="font-size: 13px; letter-spacing: 0.2em">{n.w.data.zh}</span></span></a>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <section class="p-photos" aria-label="作品照片" style="flex: 7 1 480px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 52px 80px 68px">
+      <figure class="p-fig" id="p-fig" tabindex="0" aria-label="作品照片，可用左右鍵切換" style="margin: 0; position: relative; flex: none; width: 100%; aspect-ratio: 1 / 1; background: #D6D4CD; overflow: hidden">
+        {shots.map((s, k) => (
+          <img
+            class="p-main"
+            src={k === 0 ? s.src : undefined}
+            srcset={k === 0 ? s.srcset : undefined}
+            data-src={s.src}
+            data-srcset={s.srcset}
+            data-alt={s.alt}
+            sizes={sizes}
+            alt={k === 0 ? s.alt : ''}
+            decoding="async"
+            fetchpriority={k === 0 ? 'high' : undefined}
+            style={`opacity: ${k === 0 ? 1 : 0}; pointer-events: ${k === 0 ? 'auto' : 'none'}`}
+          />
+        ))}
+        {shots.length > 1 && (
+          <Fragment>
+            <button class="p-arrow" id="p-prev" type="button" aria-label="上一張 Previous" style="left: 16px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg></button>
+            <button class="p-arrow" id="p-next" type="button" aria-label="下一張 Next" style="right: 16px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 2l5 5-5 5"></path></svg></button>
+          </Fragment>
+        )}
+      </figure>
+      <div class="p-thumbs" id="p-thumbs" role="group" aria-label="選擇照片" style="display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 8px; height: 68px; box-sizing: border-box; flex: none; overflow-x: auto; overflow-y: hidden">
+        {shots.map((t, k) => (
+          <button class="p-thumb" type="button" aria-label={t.label} aria-pressed={k === 0 ? 'true' : 'false'} data-i={k} style={`opacity: ${k === 0 ? 1 : 0.55}`}>
+            <img src={t.thumb} alt="" loading="lazy" decoding="async" width="160" height="160" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" />
+          </button>
+        ))}
+      </div>
+      {near.length > 0 && (
+        <div class="p-nearwrap-m" style="display: none; flex-direction: column; gap: 20px; margin-top: 24px">
+          {near.map((n) => (
+            <a class="p-near" href={n.w.href}><span style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #5B6165">{n.arrow && <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg>}<span class="en" style="font-size: 14px">{n.en}</span><span style="letter-spacing: 0.16em">{n.zh}</span></span><span style="display: flex; align-items: baseline; gap: 10px"><span class="en" style="font-size: 22px">{n.w.data.en}</span><span class="zh" style="font-size: 13px; letter-spacing: 0.2em">{n.w.data.zh}</span></span></a>
+          ))}
+        </div>
+      )}
+    </section>
+  </main>
+
+  <div class="p-lb" id="p-lb" role="dialog" aria-modal="true" aria-label={`放大檢視 ${d.zh}`} tabindex="-1" hidden>
+    <div style="position: absolute; top: 8px; right: 8px; z-index: 1"><button class="p-lbbtn" id="p-lb-close" type="button" aria-label="關閉 Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 2l14 14M16 2L2 16"></path></svg></button></div>
+    <div class="p-lb-stage">
+      {shots.map((z) => (
+        <img data-src={z.full} data-alt={z.alt} alt="" decoding="async" style="opacity: 0" />
+      ))}
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 16px 20px">
+      <button class="p-lbbtn" id="p-lb-prev" type="button" aria-label="上一張 Previous"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2L4 7l5 5"></path></svg></button>
+      <span aria-hidden="true"></span>
+      <button class="p-lbbtn" id="p-lb-next" type="button" aria-label="下一張 Next"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 2l5 5-5 5"></path></svg></button>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const fig = document.getElementById('p-fig')!;
+  const mains = [...fig.querySelectorAll<HTMLImageElement>('.p-main')];
+  const thumbs = [...document.querySelectorAll<HTMLButtonElement>('.p-thumb')];
+  const row = document.getElementById('p-thumbs')!;
+  const lb = document.getElementById('p-lb')!;
+  const lbImgs = [...lb.querySelectorAll<HTMLImageElement>('.p-lb-stage img')];
+  const n = mains.length;
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = new Set<number>([0]);
+  let i = 0;
+  let lbOpen = false;
+  let lbTimer: number | undefined;
+
+  // 只載入目前與前後一張；看過的保留
+  function ensure(img: HTMLImageElement) {
+    if (img.dataset.srcset && !img.getAttribute('srcset')) img.srcset = img.dataset.srcset;
+    if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src;
+  }
+  function paint() {
+    seen.add(i);
+    mains.forEach((img, k) => {
+      const on = k === i;
+      if (seen.has(k) || Math.abs(k - i) <= 1) ensure(img);
+      img.style.opacity = on ? '1' : '0';
+      img.style.pointerEvents = on ? 'auto' : 'none';
+      img.alt = on ? img.dataset.alt || '' : '';
+    });
+    thumbs.forEach((t, k) => {
+      t.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+      t.style.opacity = k === i ? '1' : '0.55';
+    });
+    if (lbOpen) paintLb();
+    // 縮圖列自動捲到目前那張
+    const t = thumbs[i];
+    if (t) {
+      const l = t.offsetLeft - row.offsetLeft;
+      const r = l + t.offsetWidth;
+      if (l < row.scrollLeft) row.scrollLeft = l;
+      else if (r > row.scrollLeft + row.clientWidth) row.scrollLeft = r - row.clientWidth;
+    }
+  }
+  function paintLb() {
+    lbImgs.forEach((img, k) => {
+      if (seen.has(k) || Math.abs(k - i) <= 1) ensure(img);
+      img.style.opacity = k === i ? '1' : '0';
+      img.alt = k === i ? img.dataset.alt || '' : '';
+    });
+  }
+  const go = (dlt: number) => {
+    i = (i + dlt + n) % n;
+    paint();
+  };
+  const keyNav = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      go(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      go(1);
+    }
+  };
+  let tx: number | null = null;
+  const touchStart = (e: TouchEvent) => {
+    tx = e.touches[0] ? e.touches[0].clientX : null;
+  };
+  const touchEnd = (e: TouchEvent) => {
+    if (tx == null || !e.changedTouches[0]) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    tx = null;
+    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+  };
+
+  // ---- 放大檢視：點主圖開啟 ----
+  function openLb() {
+    clearTimeout(lbTimer);
+    lbOpen = true;
+    lb.classList.remove('is-closing');
+    lb.hidden = false;
+    paintLb();
+    lb.focus();
+  }
+  function closeLb() {
+    if (!lbOpen) return;
+    lbOpen = false;
+    const done = () => {
+      lb.hidden = true;
+      lb.classList.remove('is-closing');
+      fig.focus({ preventScroll: true });
+    };
+    if (reduce()) return done();
+    lb.classList.add('is-closing');
+    lbTimer = window.setTimeout(done, 340);
+  }
+
+  mains.forEach((img) => img.addEventListener('click', openLb));
+  document.getElementById('p-prev')?.addEventListener('click', () => go(-1));
+  document.getElementById('p-next')?.addEventListener('click', () => go(1));
+  thumbs.forEach((t) =>
+    t.addEventListener('click', () => {
+      i = Number(t.dataset.i);
+      paint();
+    }),
+  );
+  fig.addEventListener('keydown', keyNav);
+  fig.addEventListener('touchstart', touchStart, { passive: true });
+  fig.addEventListener('touchend', touchEnd);
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLb();
+    else keyNav(e);
+  });
+  lb.addEventListener('touchstart', touchStart, { passive: true });
+  lb.addEventListener('touchend', touchEnd);
+  document.getElementById('p-lb-close')!.addEventListener('click', closeLb);
+  document.getElementById('p-lb-prev')!.addEventListener('click', () => go(-1));
+  document.getElementById('p-lb-next')!.addEventListener('click', () => go(1));
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && lbOpen) {
+      lbOpen = false;
+      lb.hidden = true;
+    }
+  });
+  paint();
+</script>
+
+<style is:global>
+  .p-thumb{position:relative;flex:0 0 76px;width:76px;height:56px;padding:0;border:1px solid transparent;background:#D6D4CD;cursor:pointer;overflow:hidden;transition:opacity .3s ease}
+  .p-thumb[aria-pressed="true"]{border-color:#22272A}
+  .p-thumbs{scrollbar-width:thin;scrollbar-color:rgba(34,39,42,.3) transparent;scroll-behavior:smooth}
+  .p-thumbs::-webkit-scrollbar{height:4px}
+  .p-thumbs::-webkit-scrollbar-thumb{background:rgba(34,39,42,.3)}
+  .p-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
+  @media (prefers-reduced-motion:reduce){.p-thumb,.p-main{transition:none}}
+  .p-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:rgba(228,227,222,.82);color:#22272A;cursor:pointer;opacity:.85;transition:opacity .3s ease}
+  .p-arrow:hover{opacity:1}
+  .p-main{cursor:zoom-in}
+  .p-lb{position:fixed;inset:0;z-index:50;background:rgba(20,22,24,.96);color:#E4E3DE;display:flex;flex-direction:column;outline:none}
+  .p-lb[hidden]{display:none}
+  .p-lb-stage{position:relative;flex:1;min-height:0;margin:64px 72px 16px}
+  .p-lb-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s ease}
+  .p-lb{animation:lb-in .4s ease both}
+  .p-lb .p-lb-stage{animation:lb-zoom .5s cubic-bezier(.2,.7,.2,1) both}
+  .p-lb.is-closing{animation:lb-out .34s ease both}
+  .p-lb.is-closing .p-lb-stage{animation:lb-unzoom .34s ease both}
+  @keyframes lb-in{from{opacity:0}to{opacity:1}}
+  @keyframes lb-out{from{opacity:1}to{opacity:0}}
+  @keyframes lb-zoom{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  @keyframes lb-unzoom{from{opacity:1;transform:none}to{opacity:0;transform:scale(.96)}}
+  @media (prefers-reduced-motion:reduce){.p-lb,.p-lb .p-lb-stage,.p-lb.is-closing,.p-lb.is-closing .p-lb-stage{animation:none}.p-lb-stage img{transition:none}}
+  .p-lbbtn{width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:#E4E3DE;cursor:pointer}
+  .p-lbbtn:focus-visible,.p-arrow:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+  .p-near{display:flex;flex-direction:column;gap:6px;padding:20px 0 0;border-top:1px solid rgba(34,39,42,.12);text-decoration:none;color:#22272A}
+  .p-near:hover{color:#000}
+  @media (max-width:760px){
+  .p-info{flex:1 1 100%!important;padding:24px 20px 8px!important;border-right:0!important;gap:24px!important}
+  .p-info h1 .en{font-size:32px!important}
+  .p-dl{grid-template-columns:3.4em minmax(0,1fr)!important}
+  .p-dl dt{grid-template-columns:auto!important}
+  .p-dl .dt-en{display:none}
+  .p-photos{flex:1 1 100%!important;padding:8px 20px 48px!important}
+  .p-fig{flex:none!important;min-height:0!important}
+  .p-thumb{flex:0 0 56px!important;width:56px!important;height:42px!important}
+  .p-thumbs{height:54px!important}
+  .p-arrow{width:36px;height:36px}
+  .p-lb-stage{margin:56px 8px 8px}
+  .p-nearwrap{display:none!important}
+  .p-nearwrap-m{display:flex!important}
+  }
+  .p-dark{background:#1E2224!important;color:#E4E3DE!important}
+  .p-dark a{color:#E4E3DE}
+  .p-dark a:hover{color:#FFFFFF}
+  .p-dark .menu-btn{color:#E4E3DE}
+  .p-dark [style*="color: #5B6165"]{color:#A3A6A4!important}
+  .p-info{border-right-color:rgba(228,227,222,.1)!important}
+  .p-near{border-top-color:rgba(228,227,222,.14)!important;color:#E4E3DE}
+  .p-near:hover{color:#C9A27E}
+  .p-dark .p-fig{background:#2A2F31!important}
+  .p-thumb{background:#2A2F31}
+  .p-thumb[aria-pressed="true"]{border-color:#C9A27E}
+  .p-thumbs{scrollbar-color:rgba(228,227,222,.3) transparent}
+  .p-thumbs::-webkit-scrollbar-thumb{background:rgba(228,227,222,.3)}
+  .p-dark a:focus-visible,.p-dark button:focus-visible,.p-dark figure:focus-visible{outline-color:#E4E3DE}
+  /* 正方形照片 */
+  .p-fig{aspect-ratio:1/1!important}
+  .p-thumb{flex:0 0 60px!important;width:60px!important;height:60px!important}
+  .p-photos{max-width:760px}
+  @media (max-width:760px){.p-thumbs{height:68px!important}}
+</style>

@@ -1,0 +1,20 @@
+---
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<Base
+  title="找不到頁面 Not found"
+  rootStyle="width: 100%; min-height: 100vh; box-sizing: border-box; background: #E4E3DE; color: #22272A; display: flex; flex-direction: column; font-family: 'Chiron Hei HK', sans-serif; font-weight: 300"
+>
+  <SiteHeader />
+  <main style="flex: 1; box-sizing: border-box; width: 100%; max-width: 1280px; margin: 0 auto; padding: 72px 80px 96px; display: flex; flex-direction: column; gap: 28px" class="ct-main">
+    <h1 style="margin: 0; display: flex; align-items: baseline; gap: 18px; font-weight: 400">
+      <span class="en" style="font-size: 50px; line-height: 1">Not found</span>
+      <span class="zh" style="font-size: 15px; letter-spacing: 0.42em">找不到頁面</span>
+    </h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.9; color: #5B6165">這個網址沒有內容，可能已經移動或刪除。</p>
+    <a href={url('/')} style="align-self: flex-start; font-size: 14px; padding: 12px 0; border-bottom: 1px solid #22272A; text-decoration: none">回到首頁　Back to home</a>
+  </main>
+</Base>
+<style is:global>@media (max-width:760px){.ct-main{padding:36px 20px 72px!important}}</style>

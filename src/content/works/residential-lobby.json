@@ -1,0 +1,59 @@
+{
+  "draft": false,
+  "en": "Residential Lobby",
+  "zh": "集合住宅大廳",
+  "date": "2027",
+  "type": "residential",
+  "typeLabel": "住宅空間（社區公設）",
+  "location": "花蓮市",
+  "scope": "入口大廳、信箱間、電梯廳",
+  "yearLabel": "2027",
+  "yearField": "Completed",
+  "rendering": true,
+  "photos": [
+    {
+      "file": "01.jpg",
+      "alt": "接待櫃台"
+    },
+    {
+      "file": "02.jpg",
+      "alt": "接待櫃台"
+    },
+    {
+      "file": "03.jpg",
+      "alt": "入口"
+    },
+    {
+      "file": "04.jpg",
+      "alt": "大廳"
+    },
+    {
+      "file": "05.jpg",
+      "alt": "廊道"
+    },
+    {
+      "file": "06.jpg",
+      "alt": "廊道"
+    },
+    {
+      "file": "07.jpg",
+      "alt": "端景牆"
+    },
+    {
+      "file": "08.jpg",
+      "alt": "端景細部"
+    },
+    {
+      "file": "09.jpg",
+      "alt": "信箱間"
+    },
+    {
+      "file": "10.jpg",
+      "alt": "廊道"
+    },
+    {
+      "file": "11.jpg",
+      "alt": "電梯廳"
+    }
+  ]
+}

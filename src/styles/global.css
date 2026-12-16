@@ -1,0 +1,54 @@
+/* ===== 全站共用（照搬設計原始檔的共用樣式） ===== */
+body{margin:0;background:#E4E3DE}
+.en{font-family:'Cormorant Garamond',serif;font-weight:500}
+.zh{font-family:'Chiron Sung HK',serif}
+a{color:#22272A}a:hover{color:#000000}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px solid #22272A;outline-offset:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* 選單按鈕與全螢幕選單 */
+.menu-btn{display:flex;align-items:center;gap:12px;min-height:44px;background:transparent;border:0;padding:0;font:inherit;color:#22272A;cursor:pointer}
+.menu-btn svg{transition:transform .4s ease}
+.menu-btn:hover svg{transform:translateX(-4px)}
+.menu-ov{animation:menu-in .45s ease both}
+.menu-ov[hidden]{display:none!important}
+.menu-item{display:grid;grid-template-columns:minmax(0,1fr);align-items:baseline;gap:8px 32px;padding:22px 0;border-bottom:1px solid rgba(34,39,42,.08);text-decoration:none;color:#5B6165;opacity:0;animation:menu-item .7s cubic-bezier(.2,.7,.2,1) forwards;transition:color .3s ease}
+.menu-item:hover,.menu-item[aria-current="page"]{color:#22272A}
+@keyframes menu-in{from{opacity:0}to{opacity:1}}
+@keyframes menu-item{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.menu-ov,.menu-item{animation:none;opacity:1}.menu-btn svg{transition:none}}
+@media (max-width:760px){
+.site-hd{padding-inline:20px!important}
+.hd-en,.mb-en{display:none!important}
+.hd-zh{font-size:13px!important;letter-spacing:.3em!important}
+.menu-ov{padding-inline:20px!important}
+.menu-item{padding:18px 0!important}
+.menu-item .en{font-size:28px!important}
+}
+a:hover{color:#6B4F3B}
+.menu-ov{background:#1E2224!important;color:#E4E3DE!important}
+.menu-ov .menu-btn,.menu-ov a{color:#E4E3DE}
+.menu-ov a:hover{color:#FFFFFF}
+.menu-item{color:#9DA09F!important;border-bottom-color:rgba(228,227,222,.12)!important}
+.menu-item:hover{color:#E4E3DE!important}
+.menu-item[aria-current="page"]{color:#C9A27E!important}
+.menu-ov a:focus-visible,.menu-ov button:focus-visible{outline-color:#E4E3DE}
+
+/* 黏在頂端的頂欄 */
+.site-hd{position:sticky;top:0;z-index:25;background:#E4E3DE}
+.p-dark .site-hd{background:#1E2224}
+
+/* 選單關閉、換頁淡入淡出 */
+.menu-ov.is-closing{animation:menu-out .38s ease both}
+.menu-ov.is-closing .menu-item{animation:menu-item-out .3s ease both}
+@keyframes menu-out{from{opacity:1}to{opacity:0}}
+@keyframes menu-item-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px)}}
+.pg{animation:pg-in .5s ease both}
+.pg.leaving{animation:pg-out .32s ease both}
+@keyframes pg-out{from{opacity:1}to{opacity:0}}
+@keyframes pg-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.menu-ov.is-closing,.menu-ov.is-closing .menu-item,.pg,.pg.leaving{animation:none}}
+
+/* Logo：淺底用綠色、深底用米白 */
+.p-dark .site-hd .lg-d,.menu-ov .lg-d{display:none!important}
+.p-dark .site-hd .lg-l,.menu-ov .lg-l{display:block!important}
