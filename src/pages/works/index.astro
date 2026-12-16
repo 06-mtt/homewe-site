@@ -494,11 +494,11 @@ const years = [...new Set(works.map((w) => w.data.yearLabel))];
   .w-cardyear{font-size:14px}
   }
   /* 年份導軌（桌機）：作品區左邊的細線上列出年份，捲動時標記滑到目前的年份 */
-  .w-rail{position:absolute;left:300px;top:98px;bottom:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid rgba(34,39,42,.14)}
-  .w-rail-mark{position:absolute;left:-1px;top:0;width:1px;height:24px;background:#7A5C45;transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-  .w-yr{display:block;height:24px;padding:0 0 0 9px;background:transparent;border:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:14px;line-height:24px;color:#5B6165;cursor:pointer;text-align:left;transition:color .3s ease}
-  .w-yr:hover{color:#22272A}
-  .w-yr[aria-current="true"]{color:#6B4F3B}
+  .w-rail{position:absolute;left:300px;top:98px;bottom:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;border-left:3px solid rgba(36,82,42,.5)}
+  .w-rail-mark{position:absolute;left:-3px;top:0;width:3px;height:24px;background:#24522A;transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  .w-yr{display:block;height:24px;padding:0 0 0 11px;background:transparent;border:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:14px;line-height:24px;color:#24522A;cursor:pointer;text-align:left;transition:color .3s ease}
+  .w-yr:hover{color:#163A1B}
+  .w-yr[aria-current="true"]{color:#24522A;font-weight:700}
   .w-yr:disabled{opacity:.35;cursor:default}
   .w-yr:focus-visible{outline-offset:0}
   /* 1180px 以下側欄和列表之間的空間不夠，不顯示導軌 */
